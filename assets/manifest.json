@@ -1,0 +1,703 @@
+{
+  "baseline_commit": "b9cae9c8ddbe1ae2e8ba8e2f910607dbbde087b5",
+  "baseline_file": "streets_of_chain_test_04_marimba.html",
+  "baseline_sha256": "7726e00d7182ea53611ae0d4fd6e23fbaf45949f98c74b14b1407aa420a02899",
+  "assets": [
+    {
+      "path": "assets/runtime/pavel/idle-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18149,
+      "sha256": "37528863a211cf5e83296e7d3a90f478c3b98bbf72925d41969d13a963457ada"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18456,
+      "sha256": "48407a2f506290b27cc4f0c31c8061c66b57c588df1b02e9a065b880db6c0236"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17269,
+      "sha256": "ce08097d41c23bffc32b898417b9fb853500e928aa2deca64cea499d3f946058"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17455,
+      "sha256": "ee6aec73a0106d3cbd915d536accf27b4abbc892a7a67e9797be0e39fb14389e"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18185,
+      "sha256": "e4ad26050acb0301ce89fa9f51df5ba026cb893066ad9a0747b3e643b55b8d06"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-06.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17667,
+      "sha256": "0fd6ad2066aa6f8924d31e49765c5f947275f05ab6ca9188d6b55b040e6f1c89"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-07.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17545,
+      "sha256": "c3ca02aa109b17979b0e14a3ec8b3bd509a9079e42733a2ab73e27b2818dbbc3"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-08.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17720,
+      "sha256": "1b670bdd6383dd264ff7b524f1e33e4c937f3f24336e39806b8833a3a74fbb16"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 16979,
+      "sha256": "61332b716c73fcd0a7e2badff3fa0ed65eae9a98c81a1ac8ecdd8eb05a7b37e2"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 16940,
+      "sha256": "bb8e6e1414ccc38677f56dd7b54868ec5769803b942f56c58a50fa616c9411e0"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 16170,
+      "sha256": "2041ae78a5774332c6dd4d81bdd9541854abc9a265d049be0cb2989613fd8219"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 16465,
+      "sha256": "75d03efcd036b168061a2a31ca2e3af73f9ef6340bbe044f92a5da2dff1c71ec"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17753,
+      "sha256": "bd2b41b5fed2e0b730a7235bee1d225f00ffb7a5b79ed0fe04da58d7faa72e16"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-06.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 16678,
+      "sha256": "761d1a249c2d1e2d7e32afc41889390f69a144c1dd82113aa7c1b96d7db0c51a"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-07.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20943,
+      "sha256": "f9d9a160fc305e857bc46749c12dc5c8357b423b19b8811c23e45c266b3119c4"
+    },
+    {
+      "path": "assets/runtime/pavel/run-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20077,
+      "sha256": "db0014eea5ae3932a9fac115dc7eb7a1ce8aa84c62c7f8bd5a5e39b5cdfe4e3a"
+    },
+    {
+      "path": "assets/runtime/pavel/run-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20196,
+      "sha256": "c29c6c05c5b07788a718e490f8dd7638cefd2ca93bb98956b9a30c6d41242146"
+    },
+    {
+      "path": "assets/runtime/pavel/run-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 13049,
+      "sha256": "70f09e1bc0e8d5e5b5f6d2fc93895b4fb8645611781f6cf0c32b8598f2c2c758"
+    },
+    {
+      "path": "assets/runtime/pavel/run-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18007,
+      "sha256": "286390b1757823c69af724f1e877ef3974256d2a37773cd4a76d237cb7fe9b74"
+    },
+    {
+      "path": "assets/runtime/pavel/run-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19392,
+      "sha256": "e566f7cfc5953f47949fe419228eb720895fdbd96643d77c15379ca76eb1c528"
+    },
+    {
+      "path": "assets/runtime/pavel/run-06.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19442,
+      "sha256": "720e7f8fc1b0f9d476f50505fc4da06b9fa470ef873d54bef4c9e9ca16bcf5d2"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20816,
+      "sha256": "f79368e430dec02b306af27a74d0b4f60d992b20193b060d45c94153dc9ca8ca"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20792,
+      "sha256": "62af7947c0afbf70984012f65675b55ef976f4cddc6250a74dc7255d8f001c55"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 21259,
+      "sha256": "150c8aa9d44003148282c2968ca675de992c44c45e7be1e03a06b6602cc5ef73"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20607,
+      "sha256": "8bcc5de4f340ac6ed9ce7e477d819961d15a1cf0a387e7d6498a3b60d4796748"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19777,
+      "sha256": "b446280592efd7d03544ae97dc16342af24cd80c0beea2dcc04359d14acfb1ed"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-06.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18148,
+      "sha256": "141d3e0cbcfc629faf7e88e16e9c8194e4db06b85f6364a175dcf9be8f9eb2f8"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 21329,
+      "sha256": "710398341d69fde0630d6c1206a2c5878b6e11c5dccb04884907c620f4219a63"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19995,
+      "sha256": "7037d188e21308bda96eec2a30139f55e8de80e983a947587b1657f2ba92828e"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 17248,
+      "sha256": "ff062cb1ab4d8c491ddeaf4ce86aaa6254f5c9b720a143410e6b0ca66bd3f513"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19489,
+      "sha256": "2c2a73293bb22865e6b0c288425ab5c93a4e6a1883c970de487d7b22e06bcc29"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20317,
+      "sha256": "98ec4d85db3ac893aa3af2f2fad502920090d6268bf2102fcb3c5987a4f646f0"
+    },
+    {
+      "path": "assets/runtime/pavel/special-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20532,
+      "sha256": "33a014671c96a69292b75fccfebb3497c81d9db50f7f521a75a1813b8c7c246c"
+    },
+    {
+      "path": "assets/runtime/pavel/special-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 22356,
+      "sha256": "c4fcc0048443f9e2b60aa20a9d79d2db7b16e6063db6aaee995f4bd9e52b5938"
+    },
+    {
+      "path": "assets/runtime/pavel/special-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 22001,
+      "sha256": "4079480507722bd5a3ba37225273cf1355671bbd05781b4ece42ce72d15f9731"
+    },
+    {
+      "path": "assets/runtime/pavel/special-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20865,
+      "sha256": "e6f13c68c65d8a68f4d2c18109dd1e741c968ac6c3c1dda44f1972ce5705fd02"
+    },
+    {
+      "path": "assets/runtime/pavel/special-05.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 23148,
+      "sha256": "368fed3af882c85c9ea98e0a69cb7e496323b72d624715df1d7372a7f67fb371"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 22546,
+      "sha256": "5b642ef95d745ccdd75d6bb1c901c1758ecf36eda50c6e6b6e258516693f695b"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 20450,
+      "sha256": "f9752c5f237f4546ce6ccda73e979a11a13b2324d6d059eaa0d1a612d301e6a2"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 19927,
+      "sha256": "146915877cca4b8636be530b73cf70423ccde671821458d59c3d32386bdf760e"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-04.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 24480,
+      "sha256": "03134caac053ec5c8329e38e073832c058ddfe7c561184b841bb049bc5c34c9b"
+    },
+    {
+      "path": "assets/runtime/pavel/fall-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18676,
+      "sha256": "8471449478d876b396aa3164a02a376f2a93b26a9c7f15b0d2a2d9bd361ca552"
+    },
+    {
+      "path": "assets/runtime/pavel/fall-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 15533,
+      "sha256": "4b540af8ebc775bc27d8cc26559d4bfe90da1c522b637d7e6b4da82d429a3370"
+    },
+    {
+      "path": "assets/runtime/pavel/fall-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 15362,
+      "sha256": "43e8c91b4027a6b13c3af984448b38bf33f90b8df83b26baaa01bae724c9ffd3"
+    },
+    {
+      "path": "assets/runtime/pavel/jump-01.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 13777,
+      "sha256": "29437b393d08a320600c6c4cf043c6d3dcb3d1e262f5e7a20cc1a05a2bc89e9e"
+    },
+    {
+      "path": "assets/runtime/pavel/jump-02.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 13527,
+      "sha256": "fcb2107df2e0ef73749f86917f484f429a94c42f0d159035c201f8b6ae1f0bb3"
+    },
+    {
+      "path": "assets/runtime/pavel/jump-03.png",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 15896,
+      "sha256": "794c1d4b2c91a1d0d7b54608e147d494797fc489b7d9656c3f072c7ce976d023"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-01.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 81328,
+      "sha256": "5a709ad9d1e5d831a3f90aa91f0076b6fb650374a4135eba3b51608eaadfb8da"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-02.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 72250,
+      "sha256": "989869341157bf9db89e8190354a8be33eb4de7b857d1542989245a5ceb45246"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-03.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 68976,
+      "sha256": "a3c21e4ad0c541eeba275d648b101e307d7879d1184f4ca1e4b30f05f1bff541"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-04.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 79756,
+      "sha256": "f5ca338db68a36fbd0d8b524ed83999fbea8459c9b63daf87c838fd68b30329a"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-05.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 71278,
+      "sha256": "189d2a15ed77d097aa9d8baec55041843e99cd1e01d76e9cd172648053ae18f2"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-06.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 71118,
+      "sha256": "6e8996fb011b36484c1087fc19c4c0354767d6970285030d92477a809e80d31d"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-07.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 81612,
+      "sha256": "a40b17b12b457e17b466c61b3692e7f3fcd9b49aef52a824b59fdea63fbbfdf4"
+    },
+    {
+      "path": "assets/runtime/backgrounds/section-08.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 78034,
+      "sha256": "d6f10aaf3c2df204f93bc8a0c8c053d1907d4516bcb1a804ba06683f4c01d9d6"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-01.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 7324,
+      "sha256": "f4991245118014488bf9b81806be54708ab3d1b321098b087d1e5f08cb95c9c9"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-02.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 11810,
+      "sha256": "3f9b71f4b04d22909eef2c9df5f7bfd62b9186d586346899dbc1d7e49306a9f3"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-03.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 10992,
+      "sha256": "3c217e6f5a6b1a246c6c854c75f144d8466303cf007a7c8f8405376c72e4622e"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-04.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 12194,
+      "sha256": "303a10953e1b887b45004623dce8f9e225ebabe1f4d52899210f072be5ec0b3d"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-05.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 18826,
+      "sha256": "0fd8ce4d3d15747e78f8eabd3dc7551133d89f9ef988254f1878a6511071de27"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-06.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 4382,
+      "sha256": "77ff5c52b5670afac796364c39f4a155e8eb64cbb8c850a2c7ea8178169cc268"
+    },
+    {
+      "path": "assets/runtime/enemies/enemy-07.webp",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 21490,
+      "sha256": "8c6d4319211351a9d51cb77d3f6717f6b7317567f4fffe6df606e588d5633164"
+    },
+    {
+      "path": "assets/music/Final_Resistance_Marimba.mp3",
+      "kind": "embedded TEST 04",
+      "source": "streets_of_chain_test_04_marimba.html",
+      "status": "runtime copy; not proof of visual approval",
+      "bytes": 1393774,
+      "sha256": "35200c32794625a81444b192fef9472477f4ca8f61babb2778e2fe2327a839ac"
+    },
+    {
+      "path": "assets/music/First_Connection.mp3",
+      "kind": "music",
+      "source": "First_Connection.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1393756,
+      "sha256": "e8daf6b297ec3de2640e602d90e61ff621bdd3e1419bbe01f7fd3968d350596c"
+    },
+    {
+      "path": "assets/music/Digital_Horizon.mp3",
+      "kind": "music",
+      "source": "Machine_Pulse.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1070121,
+      "sha256": "9c72ce821a8b0d928a2632f6a0a424d550efa7ca81e37ba141db97a683cac597"
+    },
+    {
+      "path": "assets/music/Signal_Breaker_Keys.mp3",
+      "kind": "music",
+      "source": "Signal_Breaker_Keys.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1295298,
+      "sha256": "f804f20272c670c86f92b28431573f0e937dc55d07b7042615d28c5b9c31fe2a"
+    },
+    {
+      "path": "assets/music/Industrial_Core.mp3",
+      "kind": "music",
+      "source": "Industrial_Core.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1347334,
+      "sha256": "6277e64c0ce41e3116c00ff52b8b53d7049e21750fbf72ae794577f31ed5036f"
+    },
+    {
+      "path": "assets/music/Crypto_Fever.mp3",
+      "kind": "music",
+      "source": "Crypto_Fever.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1445763,
+      "sha256": "9fb0158d98ab72f80205be5f34366ba313c1a58a3aaa0a16aa87a0e4996f2ce5"
+    },
+    {
+      "path": "assets/music/Golden_Rush.mp3",
+      "kind": "music",
+      "source": "Golden_Rush.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1405012,
+      "sha256": "0607504fcedc2850c7fd54f6056a6eb17fc346552e5af5a1b6320b4b14b37f8b"
+    },
+    {
+      "path": "assets/music/Hamster_Races.mp3",
+      "kind": "music",
+      "source": "Infinite_Combo_Instrumental.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1321630,
+      "sha256": "f009afea6936e166a3d9a765f917e08b83f9078c740284fc420bccc3264c698f"
+    },
+    {
+      "path": "assets/music/Digital_Ghosts.mp3",
+      "kind": "music",
+      "source": "Digital_Ghosts.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1513531,
+      "sha256": "1d23e15ccd08a0d83919449d715d1b2212608a4ddc5455af603f5224b38042b3"
+    },
+    {
+      "path": "assets/music/Phantom_Hook.mp3",
+      "kind": "music",
+      "source": "Phantom_Hook.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 1369904,
+      "sha256": "2faeddffd09c505ac5a375457e5cd8df2d878087017f98869477c4ec772b7ace"
+    },
+    {
+      "path": "assets/music/Zero_Gravity_115.mp3",
+      "kind": "music",
+      "source": "Zero_Gravity_Boss_115.mp3",
+      "status": "approved direction or version in 2026-12-09 chat",
+      "bytes": 496922,
+      "sha256": "a0a65a9e78df1c710efd41eeda0e6837ba01be1962115e92740499a314b7faa2"
+    },
+    {
+      "path": "assets/music/Zero_Gravity_Boss_120_candidate.mp3",
+      "kind": "music",
+      "source": "Zero_Gravity_Boss_Edition.mp3",
+      "status": "approved original; boss variant candidate verify tempo",
+      "bytes": 889251,
+      "sha256": "5d7b2fb0be4f9a884fb2e365e6afb81f5eec5279ee0f50c0585dddd668247b05"
+    },
+    {
+      "path": "assets/references/characters/pavel-production-sheet.png",
+      "kind": "design reference",
+      "source": "Пиксельный герой Павел Дуров: Telegram-боец.png",
+      "status": "latest sheet before production approval; visually 3 fall frames; exact game animation not verified",
+      "bytes": 2185965,
+      "sha256": "b6c6bdf194ac6e4bfda7e5977b1b1db9dba5c320eb9c55a6526f5b8feb046b78"
+    },
+    {
+      "path": "assets/references/characters/pavel-base-reference.webp",
+      "kind": "design reference",
+      "source": "AAE84CFF-A6E5-4415-93C0-139809A1AC75(3).webp",
+      "status": "user-selected base, 2026-12-10",
+      "bytes": 217092,
+      "sha256": "a57e6c7f2425eea81c1ec1c9a46bb341d6061e838fe3010269a623e2bd37cb24"
+    },
+    {
+      "path": "assets/references/characters/level10-enemy-designs.png",
+      "kind": "design reference",
+      "source": "Пиксельная энциклопедия врагов STREETS OF CHAIN.png",
+      "status": "seven concepts approved 2026-12-12",
+      "bytes": 2417797,
+      "sha256": "bcca87587d4d3ebe12a1e694fc53e8ad0b71a9430b9cae9a6e0de8fdb7613747"
+    },
+    {
+      "path": "assets/references/characters/ton-dev-reference.png",
+      "kind": "design reference",
+      "source": "Пиксельный спрайт-лист TON Dev с анимациями.png",
+      "status": "working candidate, NPC only; not production-approved",
+      "bytes": 2709967,
+      "sha256": "ab1e1cd93fbe0825e6dca39e403a1b847ab80a383d20116986516358fab9dd5b"
+    },
+    {
+      "path": "assets/references/ui/controller-test03-preview.png",
+      "kind": "design reference",
+      "source": "controller_fix_preview.png",
+      "status": "test preview; prior controller fix, confirm physical layout",
+      "bytes": 39922,
+      "sha256": "33aa966cfc47ff8db2d46fa6046590562e6804caa627f4722eec636c0574f0a3"
+    },
+    {
+      "path": "assets/references/levels/bridge-route.png",
+      "kind": "design reference",
+      "source": "Улицы цепи: последний рывок к мосту.png",
+      "status": "candidate/reference, not production art",
+      "bytes": 3302331,
+      "sha256": "d7d883ebb11a5b56c7506e0967b927036fbf7c57d770078a58cf264a6bf2dff0"
+    },
+    {
+      "path": "assets/references/levels/pre-bridge-street.png",
+      "kind": "design reference",
+      "source": "Киберпанк-улицы перед мостом.png",
+      "status": "candidate/reference, not production art",
+      "bytes": 3194617,
+      "sha256": "383909a523952ae49b4464f962405f58bed9c534c0ee9322e86207a50efd207d"
+    },
+    {
+      "path": "assets/references/levels/eight-districts.png",
+      "kind": "design reference",
+      "source": "Неоновые улицы: восемь районов города.png",
+      "status": "candidate/reference, not production art",
+      "bytes": 3581566,
+      "sha256": "45f13121f1ef88288155be71a89785c63fb3e0a85c1e094afaccb09f0c1db915"
+    },
+    {
+      "path": "assets/references/levels/neon-street.png",
+      "kind": "design reference",
+      "source": "Киберпанк-улица: Неоновый город будущего.png",
+      "status": "candidate/reference, not production art",
+      "bytes": 3693026,
+      "sha256": "cb2081f6f1da6c05e119beb07852741f55b9c1a1de5c7a1a2e90633f01d142a2"
+    },
+    {
+      "path": "assets/references/characters/claude-v034.png",
+      "kind": "historical runtime reference",
+      "source": "index.html v0.34 boss",
+      "status": "existing boss sprite; not a new approval",
+      "bytes": 55055,
+      "sha256": "3d36879d30dc93ff8e5433b3831c367f3055a682799160488cc7901270123080"
+    },
+    {
+      "path": "assets/references/characters/claude-battle-reference.gif",
+      "kind": "historical concept",
+      "source": "2026-12-08 Киберпанк-битва: герой против ИИ-осьминога.gif",
+      "status": "reference only, not production animation",
+      "bytes": 983396,
+      "sha256": "212fffc107df15244fb49dc008b2b214c5b5d1aa2d32e055ab86b65b33acece1"
+    },
+    {
+      "path": "assets/references/characters/ban-hammer-reference.gif",
+      "kind": "historical concept",
+      "source": "2026-12-08 Киберпанк-удар синим молотом.gif",
+      "status": "reference only, not production animation",
+      "bytes": 971436,
+      "sha256": "ebcd5a4b02fa56cf3431686ba853ced9833dad7c42347d75826220bc87767380"
+    },
+    {
+      "path": "archive/streets-of-chain-prompts.pdf",
+      "kind": "historical brief",
+      "source": "initial design PDF",
+      "status": "historical; current DESIGN.md supersedes old conflicting details",
+      "bytes": 72367,
+      "sha256": "facdc6ec7392e9bd4c88ca2c6ecee6320a98f4fb60fa7d93dd132cf807334880"
+    }
+  ]
+}

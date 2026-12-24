@@ -16,8 +16,17 @@ class MigrationTests(unittest.TestCase):
                 b=(ROOT/a['path']).read_bytes()
                 self.assertEqual(len(b),a['bytes'])
                 self.assertEqual(hashlib.sha256(b).hexdigest(),a['sha256'])
-    def test_exact_offline_baseline(self):
-        self.assertEqual(build(),(ROOT/'archive/builds/streets_of_chain_test_04_marimba.html').read_bytes())
+    def test_archived_baseline_checksum(self):
+        manifest = json.loads((ROOT/'assets/manifest.json').read_text())
+        baseline = ROOT/'archive/builds'/manifest['baseline_file']
+        self.assertEqual(hashlib.sha256(baseline.read_bytes()).hexdigest(), manifest['baseline_sha256'])
+    def test_current_build_is_self_contained(self):
+        html = build()
+        self.assertNotIn(b'../assets/', html)
+        self.assertNotIn(b'<script src="game.js">', html)
+        self.assertNotIn(b'href="style.css"', html)
+        self.assertIn(b'data:audio/mpeg;base64,', html)
+        self.assertIn(b'data:image/webp;base64,', html)
     def test_preserve_old_paths(self):
         for p in (ROOT/'archive/builds').glob('*.html'):
             self.assertEqual(p.read_bytes(),(ROOT/p.name).read_bytes())

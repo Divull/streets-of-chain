@@ -698,6 +698,38 @@
       "status": "historical; current DESIGN.md supersedes old conflicting details",
       "bytes": 72367,
       "sha256": "facdc6ec7392e9bd4c88ca2c6ecee6320a98f4fb60fa7d93dd132cf807334880"
+    },
+    {
+      "path": "assets/music/Bridge_Night.mp3",
+      "kind": "original TEST 05 music",
+      "source": "Sound, original instrumental generated for Streets of Chain",
+      "status": "runtime soundtrack",
+      "bytes": 1126581,
+      "sha256": "932e3014617785610a3db98fe5f43b034e08ecaf918f276ce52628a80de5ebaa"
+    },
+    {
+      "path": "assets/music/Final_Resistance_Game_Mix.mp3",
+      "kind": "TEST 05 music mix",
+      "source": "EQ and loudness master of assets/music/Final_Resistance_Marimba.mp3",
+      "status": "runtime",
+      "bytes": 1580443,
+      "sha256": "c6a65c0cde42dfc57e7208f20bcf92d7a7a729da3f0fefb4d035d599fd1f3ec6"
+    },
+    {
+      "path": "assets/runtime/props/parked-sedan.webp",
+      "kind": "TEST 05 street prop",
+      "source": "Original ImageGen sedan for Streets of Chain",
+      "status": "runtime",
+      "bytes": 29106,
+      "sha256": "2c48f65c8e418b0b15e534c9d3c4e3c43e01f1428879afc4d79bc286a2277e57"
+    },
+    {
+      "path": "assets/runtime/ui/pavel-avatar.png",
+      "kind": "TEST 05 HUD portrait",
+      "source": "assets/references/characters/pavel-production-sheet.png, main portrait",
+      "status": "runtime",
+      "bytes": 14467,
+      "sha256": "449b775a8811be28b4bce331a1bfd94002bd3d843e8508ad6752d580b746ced0"
     }
   ]
 }

@@ -5,7 +5,7 @@ const ctx=new Proxy({}, {get(t,k){if(k==='createLinearGradient')return ()=>({add
 function node(){return {style:{},children:[],textContent:'',naturalWidth:100,naturalHeight:100,getContext:()=>ctx,append(n){this.children.push(n)},addEventListener(){},setPointerCapture(){},getBoundingClientRect(){return {left:0,top:0,width:100,height:100}}}}
 function get(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)}
 class Audio {constructor(src){this.src=src;this.paused=true;this.currentTime=0}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}
-const box={document:{querySelector:get,querySelectorAll:()=>[],createElement:node},Image:class{naturalWidth=100;naturalHeight=100},Audio,localStorage:{getItem(){return null},setItem(){}},navigator:{getGamepads(){return box.fakePads||[]}},addEventListener(){},performance:{now:()=>1000},requestAnimationFrame(){},console,window:{},Math};
+const box={document:{querySelector:get,querySelectorAll:()=>[],createElement:node,body:node(),addEventListener(){}},Image:class{naturalWidth=100;naturalHeight=100},Audio,localStorage:{getItem(){return null},setItem(){}},navigator:{getGamepads(){return box.fakePads||[]}},addEventListener(){},performance:{now:()=>1000},requestAnimationFrame(){},console,window:{},Math};
 vm.createContext(box);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8'),box);
 const run=code=>vm.runInContext(code,box);
@@ -93,5 +93,27 @@ test('weather lightning is rare, single, bounded and visual-only',()=>{
  setup();run('spawnBoss();t=4.21');const snapshot=run('JSON.stringify({p,boss,keys})');
  run('drawBridgeWeather(false);drawBridgeWeather(true);drawBridgeLightning()');
  assert.equal(run('JSON.stringify({p,boss,keys})'),snapshot);
+});
+test('one authorized media element survives boss cue changes and mute',()=>{
+  setup();run('settings.sound=settings.music=true;syncMusic();let playerBefore=musicPlayer;');
+  assert.equal(run('musicPlayer.paused'),false);
+  run('p.x=es.find(e=>e.type===6).x-500;update(.01)');
+  assert.equal(run('musicPlayer===playerBefore'),true);
+  assert.ok(run("musicPlayer.src.endsWith('Industrial_Core.mp3')"));
+  assert.equal(run('musicPlayer.paused'),false);
+  run('settings.music=false;syncMusic()');assert.equal(run('musicPlayer.paused'),true);
+  run('settings.music=true;syncMusic();spawnBoss()');
+  assert.ok(run("musicPlayer.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+  assert.equal(run('musicPlayer.paused'),false);
+});
+test('five distinct vehicles keep the same depth scale as Pavel',()=>{
+  assert.equal(run('new Set(parkingPlaces.map(c=>c.model)).size'),5);
+  assert.ok(run('parkingPlaces.every(c=>c.perspective===depthScale(c.y))'));
+  assert.ok(run('carModels.sedan.h>=133*.88*.8&&carModels.suv.h>carModels.sedan.h'));
+  assert.ok(run('parkingPlaces.every(c=>c.hx>0&&c.hy>0)'));
+  run('parkingPlaces.forEach(drawParkedCar)');
+});
+test('harbor backdrop and bridge render independently of street background',()=>{
+  setup();run('spawnBoss();drawBridge()');assert.ok(run('harborBackdrop.width===W'));
 });
 console.log(results.length+' playability checks passed');

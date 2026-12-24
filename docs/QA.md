@@ -62,3 +62,9 @@
 - 14 проверок логики и 5 проверок сборки проходят; физический контроллер и восприятие звука остаются ручными проверками.
 - На мосту добавлены наклонный дождь (два сгруппированных слоя линий), ветер и редкий пролёт одной бумажки/пакета. Только визуальный эффект, без воздействия на персонажей; звук не добавлялся.
 - Редкая одиночная молния с плавной краткой засветкой всей игровой области; при системной настройке уменьшенной анимации засветка отключена. Проверка ограничивает интенсивность и исключает влияние на игровое состояние.
+
+### Test 05B r3 — music, coastal bridge and vehicles (2026-12-24 UTC)
+- Music uses one persistent HTMLAudioElement (browser media permission remains attached to the same element). Street cue stays the original Final Resistance Game Mix. Industrial Core starts when Pepe enters the viewport and remains during encounter; music resumes on next input if browser blocks playback. Claude cue unchanged. Browser Chrome: street 58 s media playing; Pepe 56.08 s media active, time advanced 1.03 → 4.93 s; Claude 58 s media active. No game audio playback error observed. Audible device output and iOS Safari NOT TESTED.
+- Bridge arena now looks across actual water toward an independently drawn coastal city, with only the current bridge deck and railing in foreground. Rain/litter/lightning remain unchanged; leaves deferred at owner's request.
+- Sedan, hatchback, SUV, station wagon, van: distinct body sizes/paint and cached canvas vehicle shapes (existing sedan sprite unchanged). All share character depth scale and consistent collision footprint. Browser visual: start, parking, Pepe, Claude tested. New parking entry in test menu allows direct comparison of foreground/background cars.
+- PASS: 18 playability + 5 migration tests. Existing source art and audio byte integrity verified. iPhone/physical controller NOT TESTED.

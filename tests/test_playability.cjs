@@ -21,9 +21,9 @@ test('backtracking works across sections',()=>{
  assert.ok(run('p.x<L'),String(run('p.x')));
 });
 test('car solid on road but can be bypassed and escaped after landing',()=>{
- setup();assert.equal(run('canMove(410,312,305,312)'),false);
- assert.equal(run('canMove(410,275,300,275)'),true);
- run('p.x=410;p.y=312;p.z=0;');assert.equal(run('canMove(410,318,410,312)'),true);
+ setup();assert.equal(run('canMove(410,282,305,282)'),false);
+ assert.equal(run('canMove(410,322,300,322)'),true);
+ run('p.x=410;p.y=282;p.z=0;');assert.equal(run('canMove(410,288,410,282)'),true);
 });
 test('enemy flips when Pavel passes to other side',()=>{
  setup();run('let e0=es[0];e0.x=300;e0.y=305;e0.cd=5;p.x=200;p.y=305;updateEnemy(e0,.05);');
@@ -61,5 +61,37 @@ test('physical controller standard mapping mirrors touch labels',()=>{
  setup();box.fakePads=[{id:'test',buttons:Array.from({length:17},()=>({pressed:false})),axes:[0,0,0,0]}];
  box.fakePads[0].buttons[4].pressed=true;run('pollPad()');assert.ok(run('keys.run'));assert.equal(run('p.vz'),0);
  box.fakePads[0].buttons[4].pressed=false;box.fakePads[0].buttons[5].pressed=true;run('pollPad()');assert.equal(run('keys.run'),false);assert.ok(run('p.vz>0'));box.fakePads=[];
+});
+test('two aligned parking rows; foreground cars larger',()=>{
+ assert.equal(run("new Set(parkingPlaces.filter(c=>c.row==='far').map(c=>c.y)).size"),1);
+ assert.equal(run("new Set(parkingPlaces.filter(c=>c.row==='near').map(c=>c.y)).size"),1);
+ assert.ok(run("parkingPlaces.find(c=>c.row==='near').perspective>parkingPlaces.find(c=>c.row==='far').perspective"));
+});
+test('street music restored without changing either boss track',()=>{
+ assert.ok(run("musicTracks.street.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+ assert.ok(run("musicTracks.pepe.src.endsWith('Industrial_Core.mp3')"));
+ assert.ok(run("musicTracks.claude.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+ assert.equal(run('musicTracks.street.volume'),.72);
+});
+test('Pepe backs away after smoke, then returns toward Pavel',()=>{
+ setup();run("let pe=es.find(e=>e.type===6);p.x=pe.x-160;p.y=pe.y;pe.cd=0;updateEnemy(pe,.05);for(let i=0;i<16;i++)updateEnemy(pe,.05);");
+ const x=run('pe.x');run('for(let i=0;i<24;i++)updateEnemy(pe,.05)');assert.ok(run('pe.x')>x+35);
+ const away=run('pe.x');run('p.x=pe.x-275;for(let i=0;i<30;i++)updateEnemy(pe,.05)');assert.ok(run('pe.x')<away-20);
+});
+test('Claude retreats after strike and reapproaches',()=>{
+ setup();run("spawnBoss();p.x=410;boss.x=580;boss.cd=0;bossAI(.05);");
+ assert.equal(run('boss.st'),'wind');
+ run('for(let i=0;i<26;i++)bossAI(.05)');
+ const x=run('boss.x');assert.equal(run('boss.st'),'retreat');
+ run('for(let i=0;i<10;i++)bossAI(.05)');assert.ok(run('boss.x')>x+30);
+ const away=run('boss.x');run('for(let i=0;i<35;i++)bossAI(.05)');assert.ok(run('boss.x')<away-20);
+});
+test('weather lightning is rare, single, bounded and visual-only',()=>{
+ assert.equal(run('lightningFlash(1)'),0);assert.ok(run('lightningFlash(4.21)')>.4);
+ assert.equal(run('lightningFlash(4.5)'),0);assert.equal(run('lightningFlash(10)'),0);
+ assert.ok(run('lightningFlash(21.21)')>.4);
+ setup();run('spawnBoss();t=4.21');const snapshot=run('JSON.stringify({p,boss,keys})');
+ run('drawBridgeWeather(false);drawBridgeWeather(true);drawBridgeLightning()');
+ assert.equal(run('JSON.stringify({p,boss,keys})'),snapshot);
 });
 console.log(results.length+' playability checks passed');

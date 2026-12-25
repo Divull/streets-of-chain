@@ -67,10 +67,10 @@ test('two aligned parking rows; foreground cars larger',()=>{
  assert.equal(run("new Set(parkingPlaces.filter(c=>c.row==='near').map(c=>c.y)).size"),1);
  assert.ok(run("parkingPlaces.find(c=>c.row==='near').perspective>parkingPlaces.find(c=>c.row==='far').perspective"));
 });
-test('street music restored without changing either boss track',()=>{
+test('street music retained and separate cue on Claude',()=>{
  assert.ok(run("musicTracks.street.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
  assert.ok(run("musicTracks.pepe.src.endsWith('Industrial_Core.mp3')"));
- assert.ok(run("musicTracks.claude.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+ assert.ok(run("musicTracks.claude.src.endsWith('Bridge_Night.mp3')"));
  assert.equal(run('musicTracks.street.volume'),.72);
 });
 test('Pepe backs away after smoke, then returns toward Pavel',()=>{
@@ -103,7 +103,7 @@ test('one authorized media element survives boss cue changes and mute',()=>{
   assert.equal(run('musicPlayer.paused'),false);
   run('settings.music=false;syncMusic()');assert.equal(run('musicPlayer.paused'),true);
   run('settings.music=true;syncMusic();spawnBoss(false)');
-  assert.ok(run("musicPlayer.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+  assert.ok(run("musicPlayer.src.endsWith('Bridge_Night.mp3')"));
   assert.equal(run('musicPlayer.paused'),false);
 });
 test('five distinct vehicles keep the same depth scale as Pavel',()=>{
@@ -221,5 +221,35 @@ test('legacy touch prevention preserves menu clicks and scrolling, suppresses pl
     assert.equal(canceled('game'),true);assert.equal(canceled('menu'),false);
     assert.equal(canceled('click'),name==='touchmove');
   }
+});
+test('boss music begins with first dialogue panel and continues without resetting after it',()=>{
+ setup();run('settings.sound=settings.music=true;syncMusic();p.x=es.find(e=>e.type===6).x-500;update(.01)');
+ assert.equal(run('intro.key'),'pepe');assert.equal(run('musicKey'),'pepe');
+ assert.ok(run("musicPlayer.src.endsWith('Industrial_Core.mp3')"));
+ run('musicPlayer.currentTime=3;finishIntro()');assert.equal(run('musicPlayer.currentTime'),3);
+ run('spawnBoss()');assert.equal(run('intro.key'),'claude');assert.equal(run('musicKey'),'claude');
+ assert.ok(run("musicPlayer.src.endsWith('Bridge_Night.mp3')"));assert.equal(run('musicPlayer.paused'),false);
+ run('musicPlayer.currentTime=4;finishIntro()');assert.equal(run('musicPlayer.currentTime'),4);
+});
+test('Claude drops a collectible after four damaging hits, not misses or death',()=>{
+ setup();run("spawnBoss(false);p.hp=40;energy=95;p.x=100;p.dir=1;strike({...moves.a,name:'a',dir:1});");
+ assert.equal(run('boss.dropHits'),0);
+ run('for(let i=0;i<3;i++)hitBoss(17)');assert.equal(run('pickups.length'),0);
+ run('hitBoss(17)');assert.equal(run('pickups.length'),1);assert.equal(run('pickups[0].kind'),'health');
+ assert.equal(run('pickups[0].originX'),run('boss.x'));
+ assert.equal(run('p.hp'),40);run('hitBoss(999)');assert.equal(run('pickups.length'),1);
+ run('hitBoss(10)');assert.equal(run('pickups.length'),1);
+});
+test('Claude reward flies to bridge floor, can be collected on the duel lane and replenishes energy',()=>{
+ setup();run('spawnBoss(false);p.hp=100;energy=20;for(let i=0;i<4;i++)hitBoss(17)');
+ assert.equal(run('pickups[0].kind'),'energy');assert.equal(run('pickups[0].y'),350);
+ run('draw();p.x=pickups[0].x;updatePickups(.2)');assert.equal(run('energy'),20);
+ run('updatePickups(.25)');assert.equal(run('pickups.length'),0);assert.equal(run('energy'),50);
+ run('p.hp=50;energy=100;for(let i=0;i<4;i++)hitBoss(17);p.x=pickups[0].x;updatePickups(.45)');
+ assert.equal(run('p.hp'),70);assert.equal(run('pickups.length'),0);
+});
+test('Claude drops are bounded and cleared when arena resets',()=>{
+ setup();run('spawnBoss(false);p.hp=60;for(let i=0;i<12;i++)hitBoss(1)');
+ assert.equal(run('pickups.length'),2);run('spawnBoss(false)');assert.equal(run('pickups.length'),0);assert.equal(run('boss.dropHits'),0);
 });
 console.log(results.length+' playability checks passed');

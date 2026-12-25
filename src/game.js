@@ -75,7 +75,7 @@ const finalMusicSrc="../assets/music/Final_Resistance_Game_Mix.mp3";
 const musicTracks={
   street:{src:finalMusicSrc,volume:.72},
   pepe:{src:"../assets/music/Industrial_Core.mp3",volume:.65},
-  claude:{src:finalMusicSrc,volume:.65}
+  claude:{src:"../assets/music/Bridge_Night.mp3",volume:.72}
 };
 // Reuse one media element: Safari grants autoplay permission per element,
 // so creating a separate one for the boss can leave the battle silent.
@@ -146,7 +146,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r8';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
+function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r9';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
 function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
 function jump(){if(mode!=='play'||intro||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
 function press(k){if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
@@ -178,12 +178,28 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function hitEnemy(e, damage, dir 
   }
 }
 
-function hitBoss(d){if(boss.dying)return;boss.hp-=d;boss.hit=.2;score+=10;tone(300,.1,'square');if(boss.hp<=0){boss.hp=0;boss.dying=.8;score+=1500;fx.push({x:boss.x,y:boss.y,life:.8,duration:.8,kind:'ring',dir:1});tone(150,.6,'triangle')}}
+const BOSS_DROP_HITS=4;
+function dropBossReward(){
+  if(pickups.length>=2)return; // keep the arena clear; no endless piles
+  const hpNeed=(100-p.hp)/20, energyNeed=(100-energy)/30;
+  const kind=hpNeed===energyNeed?(boss.dropNumber%2?'energy':'health'):hpNeed>energyNeed?'health':'energy';
+  const toward=Math.sign(p.x-boss.x)||-boss.dir||-1;
+  pickups.push({x:clamp(boss.x+toward*108,85,W-85),y:boss.y,kind,age:0,originX:boss.x,bossDrop:true});
+  boss.dropNumber++;
+  tone(610,.12,'triangle');
+}
+function hitBoss(d){
+  if(!boss||boss.dying||boss.hp<=0||d<=0)return;
+  boss.hp-=d;boss.hit=.2;score+=10;tone(300,.1,'square');
+  if(boss.hp<=0){boss.hp=0;boss.dying=.8;score+=1500;fx.push({x:boss.x,y:boss.y,life:.8,duration:.8,kind:'ring',dir:1});tone(150,.6,'triangle');return}
+  boss.dropHits++;
+  if(boss.dropHits>=BOSS_DROP_HITS){boss.dropHits=0;dropBossReward()}
+}
 function spawnBoss(withIntro=true){
   duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
   p.x=215;p.y=350;p.z=p.vz=p.cd=p.at=p.hurt=0;p.atk=null;p.anim='idle';p.dir=1;p.walkPhase=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;
   keys={};stickX=stickY=runUntil=0;
-  boss={x:730,y:350,hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0};
+  boss={x:730,y:350,hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0};
   changeMusic('claude');tone(70,.5,'sawtooth');if(withIntro)beginIntro('claude')
 }const moves = {
   a: {anim:'punch', open:.12, duration:.34, range:77, lane:33, damage:17},
@@ -243,7 +259,7 @@ const rewardSpecs={
 function updatePickups(dt){
   for(const prize of pickups){
     prize.age+=dt;
-    if(prize.age<.28||p.z>15||Math.abs(prize.x-p.x)>29||Math.abs(prize.y-p.y)>21)continue;
+    if(prize.age<(prize.bossDrop?.44:.28)||p.z>15||Math.abs(prize.x-p.x)>29||Math.abs(prize.y-p.y)>21)continue;
     if(prize.kind==='health'&&p.hp>=100||prize.kind==='energy'&&energy>=100)continue;
     if(prize.kind==='gram'){grams+=10;score+=10}
     else if(prize.kind==='health')p.hp=Math.min(100,p.hp+20);
@@ -433,6 +449,7 @@ const bossComics={
 };
 const INTRO_PANEL_SECONDS=4.1;
 function beginIntro(key){
+  changeMusic(key); // start the encounter cue before the first panel
   intro={key,elapsed:0};
   keys={};stickX=stickY=runUntil=0;p.atk=null;p.cd=0;p.anim='idle';p.guard=false;p.guardRelease=false;
 }
@@ -507,7 +524,8 @@ function update(dt) {
     }
   }
   for (const key of ['a','b','x','y']) if (!p.guard&&keys[key]&&!(p.guardRelease&&(key==='a'||key==='b'))) attack(key);
-  if(!duel){updatePickups(dt);for (const e of es) updateEnemy(e,dt);updateSmoke(dt);updateEnemyBolts(dt);}
+  updatePickups(dt);
+  if(!duel){for (const e of es) updateEnemy(e,dt);updateSmoke(dt);updateEnemyBolts(dt);}
   for (const shot of shots) {
     shot.x+=shot.dir*420*dt;
     shot.life-=dt;
@@ -956,7 +974,7 @@ function drawEnemy(e) {
   if (e.type===6) {text('BOSS PEPE',-32,shoulders-19,'#ffd5a3',11);if(e.wind>0)text('ДЫМ!',-18,shoulders-32,'#ffb26c',10)}
 }
 function drawPickup(prize){
-  const age=prize.age, hop=age<.28?Math.sin(age/.28*Math.PI)*23:2+Math.sin(age*4)*2;
+  const age=prize.age, u=clamp(age/.44,0,1), hop=prize.bossDrop&&u<1?54*(1-u)+Math.sin(u*Math.PI)*28:age<.28?Math.sin(age/.28*Math.PI)*23:2+Math.sin(age*4)*2;
   shadow(11,3,.65);g.save();g.translate(0,-10-hop);
   const col=rewardSpecs[prize.kind].color;
   g.fillStyle=col+'30';g.beginPath();g.ellipse(0,0,15,13,0,0,7);g.fill();
@@ -1254,14 +1272,14 @@ function draw() {
   const items=[
     ...(duel?[]:props.filter(o=>o.hp>0).map(o=>({...o,tag:'prop'}))),
     ...(duel?[]:parkingPlaces.map(o=>({...o,tag:'car'}))),
-    ...(duel?[]:pickups.map(o=>({...o,tag:'pickup'}))),
+    ...pickups.map(o=>({...o,tag:'pickup'})),
     ...(duel?[]:es.filter(e=>e.hp>0||e.death>0).map(e=>({...e,tag:'enemy'}))),
     ...(boss?[{...boss,tag:'boss'}]:[]), {...p,tag:'hero'}
   ].sort((a,b)=>a.y-b.y);
   for (const o of items) {
-    const x=o.x-cam;
+    const x=(o.tag==='pickup'&&o.bossDrop?o.originX+(o.x-o.originX)*clamp(o.age/.44,0,1):o.x)-cam;
     if (x<-170||x>1130) continue;
-    const scale=duel?(o.tag==='boss'?1.15:1.48):depthScale(o.y);
+    const scale=duel?(o.tag==='boss'||o.tag==='pickup'?1.15:1.48):depthScale(o.y);
     g.save();g.translate(Math.round(x),Math.round(o.y));g.scale(scale,scale);
     if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?48:o.tag==='prop'?21:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
     if(o.tag==='car')drawParkedCar(o);

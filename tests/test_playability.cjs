@@ -130,9 +130,8 @@ test('robot bolt can be dodged, hits parked car, and clears on duel',()=>{
   run('p.x=320;p.y=300;p.z=50;enemyBolts=[{x:195,y:300,dir:1,life:1,type:4}];for(let i=0;i<20;i++)updateEnemyBolts(.05)');
   assert.equal(run('p.hp'),100);run('spawnBoss(false)');assert.equal(run('enemyBolts.length'),0);
 });
-test('walk alternates both feet with actual displacement; running frames unchanged',()=>{
-  setup();assert.equal(run('walkFoot(0).planted'),true);assert.equal(run('walkFoot(.75).planted'),false);
-  assert.ok(run('walkFoot(.8).lift>0'));assert.ok(run('walkFoot(.3).x<walkFoot(.1).x'));
+test('ordinary movement uses intact approved whole frames; running frames unchanged',()=>{
+  setup();assert.equal(run('jogFrame(0)'),0);assert.equal(run('jogFrame(.75)'),3);assert.equal(run('jogFrame(1)'),0);
   run('p.x=100;p.y=310;keys.right=true;update(.05)');
   assert.equal(run('p.anim'),'walk');assert.ok(run('p.walkPhase>0'));run('drawHero()');
   run('p.x=parkingPlaces[0].x-parkingPlaces[0].hx-.1;p.y=282;keys.right=true;update(.05)');
@@ -140,12 +139,11 @@ test('walk alternates both feet with actual displacement; running frames unchang
   run('p.x=100;p.y=310;keys.run=true;update(.05)');assert.equal(run('p.anim'),'run');
   assert.deepEqual(JSON.parse(run('JSON.stringify(FRAMES.run)')),["../assets/runtime/pavel/walk-07.png","../assets/runtime/pavel/run-01.png","../assets/runtime/pavel/run-05.png","../assets/runtime/pavel/walk-06.png"]);
 });
-test('walking stance is flat and stride matches displacement; swing stays low',()=>{
-  assert.equal(run('walkFoot(.2).lift'),0);assert.ok(run('walkFoot(.8).lift<=6'));
-  for(const y of [232,282,350,370]){
-    assert.ok(Math.abs(run(`WALK_STRIDE*.88*depthScale(${y})-WALK_STANCE*walkCycleDistance(${y})`))<1e-6);
-  }
-  assert.ok(run('walkFoot(.2).planted&&walkFoot(.8).planted===false'));
+test('jog pace is between previous walk and unchanged run; frame timing tied to distance',()=>{
+  assert.ok(run('WALK_SPEED>125&&WALK_SPEED<RUN_SPEED'));
+  assert.equal(run('RUN_SPEED'),216);
+  assert.ok(run('WALK_SPEED/walkCycleDistance()*hero.run.length<12'));
+  assert.equal(run('new Set([0,.25,.5,.75].map(jogFrame)).size'),4);
 });
 test('Pepe smoke visual origin is at cigar height without changing hit lane',()=>{
   setup();run('let puff=es.find(e=>e.type===6);p.x=puff.x-160;p.y=puff.y;puff.cd=0;updateEnemy(puff,.05);for(let i=0;i<16;i++)updateEnemy(puff,.05)');
@@ -191,10 +189,16 @@ test('right edge is not entrance: approach marked bridge ramp after Pepe',()=>{
  assert.equal(run('duel'),false);
  run('p.x=bridgeGate.x;p.y=bridgeGate.y;update(.01)');
  assert.equal(run('duel'),true);assert.equal(run('intro.key'),'claude');assert.equal(run('musicKey'),'claude');
- run('for(let i=0;i<130;i++)update(.05)');assert.equal(run('intro'),null);
+ run('for(let i=0;i<170;i++)update(.05)');assert.equal(run('intro'),null);
 });
 test('comic skip clears input and does not open pause',()=>{
  setup();run("beginIntro('pepe');keys.right=true;press('a')");
  assert.equal(run('intro'),null);assert.equal(run('mode'),'play');assert.equal(run('keys.right'),undefined);
+});
+test('comic shows each line a second longer without advancing battle',()=>{
+ setup();run("beginIntro('pepe');for(let i=0;i<70;i++)update(.05)");
+ assert.equal(run('INTRO_PANEL_SECONDS'),4.1);assert.equal(run('intro.key'),'pepe');
+ assert.ok(run('intro.elapsed<INTRO_PANEL_SECONDS'));run("drawIntro();intro.elapsed=4.4;drawIntro();finishIntro();beginIntro('claude');drawIntro()");
+ assert.equal(run('t'),0);
 });
 console.log(results.length+' playability checks passed');

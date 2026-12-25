@@ -86,3 +86,8 @@
 - Pepe and Claude get two short animated portrait panels, alternating speaker focus and letter-by-letter text. Simulation pauses (boss soundtrack continues), and A or START skips the sequence. Pepe intro triggers once at first reveal; Claude uses the intro on arena entry. Browser Chrome: both dialogues visibly rendered, then fights started automatically; no game console errors observed.
 - After Pepe is defeated, walk to the marked НА МОСТ entrance on the far lane at the end of the map. Walking into the right screen edge alone does not start the Claude fight. Gate/lock/transition and intro pause/skip covered by automated tests; full manual level traversal NOT TESTED.
 - PASS: 30 playability checks + 5 migration checks. All source art and audio retained unchanged.
+
+### Test 05B r7 — light jog and longer expressive dialogues
+- Retired the articulated walk entirely at owner's request (the in-between gait should feel like a light jog). Ordinary movement uses the exact approved intact run sequence at 156 world units/sec, distance-timed at ~8.7 frames/sec. Run remains 216 and 12 frames/sec with identical art. Chrome movement checked; subjective gait on iPhone remains for owner review.
+- Each speech panel now lasts 4.1 seconds instead of 3.1, text revealed at 39 characters/sec. Pavel nods, blinks and moves his mouth; Pepe moves lips and cigar smoke with a subtle lean; Claude squints and reacts with animated eyes/jaw. Runtime composite only; approved source sprites preserved and reduced-motion disables character motion. Both dialogues and transition verified in Chrome.
+- PASS: 31 playability + 5 migration tests. Physical controller and iPhone not tested.

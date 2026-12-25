@@ -126,7 +126,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r6';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
+function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r7';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
 function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
 function jump(){if(mode!=='play'||intro||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
 function press(k){if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});$('#controller').addEventListener('contextmenu',event=>event.preventDefault());let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
@@ -411,7 +411,7 @@ const bossComics={
     {speaker:'hero',lines:['Тогда пора открыть','следующий блок.']}
   ]}
 };
-const INTRO_PANEL_SECONDS=3.1;
+const INTRO_PANEL_SECONDS=4.1;
 function beginIntro(key){
   intro={key,elapsed:0};
   keys={};stickX=stickY=runUntil=0;p.atk=null;p.cd=0;p.anim='idle';p.guard=false;p.guardRelease=false;
@@ -464,7 +464,7 @@ function update(dt) {
   if (!p.atk && Math.abs(dx)>.12) p.dir=Math.sign(dx);
   const running=keys.run||runUntil>t||Math.abs(stickX)>.94;
   if (!p.atk && !p.guard && p.hurt<.26) {
-    const speed=running?216:125;
+    const speed=running?RUN_SPEED:WALK_SPEED;
     const oldX=p.x,oldY=p.y;
     let nx=clamp(p.x+dx*speed*dt,duel?65:35,duel?W-65:N*L-45);
     let ny=duel?350:clamp(p.y+dy*speed*.7*dt,232,370);
@@ -795,48 +795,16 @@ function shadow(width, height, strength=.52) {
   g.ellipse(0,0,width,height,0,0,Math.PI*2);
   g.fill();
 }
-// Walk uses the approved sprite's torso and painted leg textures. The
-// two feet alternate stance/swing, tied to actual displacement rather than time.
-const WALK_STRIDE=48,WALK_STANCE=.61;
-function walkCycleDistance(y,inDuel=false){
-  return WALK_STRIDE*.88*(inDuel?1.48:depthScale(y))/WALK_STANCE;
-}
-function walkFoot(phase){
-  const u=((phase%1)+1)%1;
-  // Flat contact from the front of the stride to the back; the toe never
-  // rotates into the road. Low swing clearance keeps the walk casual.
-  if(u<WALK_STANCE)return {x:WALK_STRIDE/2-WALK_STRIDE*u/WALK_STANCE,lift:0,planted:true};
-  const v=(u-WALK_STANCE)/(1-WALK_STANCE),ease=v*v*(3-2*v);
-  return {x:-WALK_STRIDE/2+WALK_STRIDE*ease,lift:6*Math.sin(Math.PI*v),planted:false};
-}
-function paintedBone(im,polygon,from,to,start,end){
-  const sdx=to[0]-from[0],sdy=to[1]-from[1],dx=end[0]-start[0],dy=end[1]-start[1];
-  const stretch=Math.hypot(dx,dy)/Math.max(1,Math.hypot(sdx,sdy));
-  g.save();g.translate(start[0],start[1]);g.rotate(Math.atan2(dy,dx));g.scale(stretch,1);g.rotate(-Math.atan2(sdy,sdx));g.translate(-from[0],-from[1]);
-  g.beginPath();g.moveTo(...polygon[0]);for(const pt of polygon.slice(1))g.lineTo(...pt);g.closePath();g.clip();g.drawImage(im,0,0);g.restore();
-}
-function drawWalkLeg(im,phase,far,bob){
-  const f=walkFoot(phase),hip=[far?-3:2,-68+bob],ankle=[f.x+(far?-3:2),-15-f.lift];
-  // Knee bends forward in profile; compute a smooth two-part leg from the planted foot.
-  const dx=ankle[0]-hip[0],dy=ankle[1]-hip[1],len=Math.hypot(dx,dy);
-  const bend=Math.sqrt(Math.max(0,29*29-(len*.5)**2))*(f.planted?.25:.65);
-  const knee=[(hip[0]+ankle[0])*.5+dy/Math.max(1,len)*bend,(hip[1]+ankle[1])*.5-dx/Math.max(1,len)*bend];
-  g.save();
-  if(far)g.filter='brightness(.66)';
-  paintedBone(im,[[30,60],[46,62],[54,79],[57,93],[44,98],[35,86],[29,72]],[38,66],[49,91],hip,knee);
-  paintedBone(im,[[44,86],[56,88],[58,112],[60,118],[45,121],[42,104]],[49,91],[52,117],knee,ankle);
-  g.save();g.translate(ankle[0]-52,ankle[1]-117);g.beginPath();g.moveTo(44,112);g.lineTo(57,112);g.lineTo(60,120);g.lineTo(67,123);g.lineTo(68,132);g.lineTo(45,132);g.lineTo(43,125);g.closePath();g.clip();g.drawImage(im,0,0);g.restore();
-  g.restore();
-}
+// The approved whole-frame run cycle already has the alternating legs the
+// player likes. Ordinary movement is a purposeful light jog, not a skeletal
+// walk or a reconstruction of the art. Run stays exactly as before.
+const WALK_SPEED=156,RUN_SPEED=216;
+function walkCycleDistance(){return RUN_SPEED/12*hero.run.length;}
+function jogFrame(phase){return Math.min(hero.run.length-1,Math.floor((((phase%1)+1)%1)*hero.run.length));}
 function drawWalk(){
-  const phase=p.walkPhase||0, leg=hero.walk[2], frame=phase<.5?hero.walk[0]:hero.walk[2];
-  if(!leg?.naturalWidth||!frame?.naturalWidth)return;
-  const bob=-.65*Math.cos(phase*4*Math.PI);
-  g.save();g.scale(.88,.88);
-  drawWalkLeg(leg,phase+.5,true,bob);drawWalkLeg(leg,phase,false,bob);
-  const anchor=phase<.5?35:34;
-  g.drawImage(frame,0,0,frame.naturalWidth,68,-anchor,-132+bob,frame.naturalWidth,68);
-  g.restore();
+  const frame=hero.run[jogFrame(p.walkPhase||0)];
+  if(!frame?.naturalWidth)return;
+  const k=.88;g.drawImage(frame,-frame.naturalWidth*k*.5,-frame.naturalHeight*k,frame.naturalWidth*k,frame.naturalHeight*k);
 }
 function drawHero() {
   const anim=mode==='lose'?'fall':p.hurt>0&&!p.atk?'hurt':p.anim;
@@ -1175,18 +1143,63 @@ function drawSmoke(cloud){
   }
   g.restore();
 }
-function comicPortrait(heroSide,kind,x,y,w,h,active){
+function comicExpression(im,heroSide,kind,active,local,speaking){
+  // Animated expressions are drawn in original sprite coordinates. Never
+  // modify source images or the in-game combat sprite.
+  const mouth=active&&speaking?Math.max(0,Math.sin(local*19)*.75+.25*Math.sin(local*31)):0;
+  const blink=(local+(heroSide?.38:.81))%2.2>.0&&((local+(heroSide?.38:.81))%2.2)<.10;
+  if(heroSide){
+    // Pavel: a short squint, a measured mouth movement and a raised brow.
+    if(blink){
+      g.strokeStyle='#523122';g.lineWidth=.9;g.beginPath();g.moveTo(33,44);g.lineTo(44,44.5);g.moveTo(52,43);g.lineTo(62,43.1);g.stroke();
+    }
+    if(active){
+      g.strokeStyle='#38251f';g.lineWidth=.65;g.beginPath();g.moveTo(34,41);g.lineTo(43,39.5-Math.sin(local*3)*.4);g.stroke();
+      if(mouth>.06){g.fillStyle='rgba(64,33,28,.76)';g.beginPath();g.ellipse(48,66,6.2,1.15+mouth*.75,0,0,Math.PI*2);g.fill();}
+    }
+  }else if(kind==='pepe'){
+    // Pepe: lower lip moves around the painted cigar, glint in the glasses,
+    // and an occasional small exhalation. His identity and clothing stay intact.
+    if(mouth>.06){
+      g.save();g.beginPath();g.rect(91,94,91,14);g.clip();
+      g.drawImage(im,91,94,91,13,91,94,91,13+mouth*3);g.restore();
+    }
+    const shine=.16+.22*(.5+.5*Math.sin(local*3.1));
+    g.strokeStyle='rgba(166,233,255,'+shine+')';g.lineWidth=2;
+    g.beginPath();g.moveTo(107,50);g.lineTo(116,60);g.moveTo(162,53);g.lineTo(170,62);g.stroke();
+    if(active){for(let i=0;i<3;i++){const u=(local*.6+i/3)%1;g.fillStyle='rgba(207,219,222,'+((1-u)*.24)+')';g.beginPath();g.ellipse(232+u*12,95-u*28,3+u*5,2+u*4,0,0,7);g.fill();}}
+  }else{
+    // Claude: angry, tracking eyes; expressive jagged jaw opens while speaking.
+    const squint=active?1.3+1.0*Math.sin(local*5):.6;
+    const eyes=[[69,69,5.2],[94,67,6.5]];
+    for(const [ex,ey,r] of eyes){
+      g.fillStyle='#fff1db';g.beginPath();g.ellipse(ex,ey,r,blink?1.2:Math.max(2,4.5-squint),-.13,0,7);g.fill();
+      if(!blink){g.fillStyle='#23182b';g.beginPath();g.ellipse(ex-1.7,ey+.4,2.2,2.8,0,0,7);g.fill();}
+    }
+    g.strokeStyle='#812923';g.lineWidth=2;g.beginPath();g.moveTo(61,61);g.lineTo(74,66);g.moveTo(89,65);g.lineTo(100,57);g.stroke();
+    if(mouth>.06){
+      g.save();g.beginPath();g.rect(63,83,49,25);g.clip();g.drawImage(im,63,83,49,23,63,82,49,23+mouth*4);g.restore();
+    }
+  }
+}
+function comicPortrait(heroSide,kind,x,y,w,h,active,local,speaking){
   const im=heroSide?pavelAvatar:kind==='pepe'?sp[6]:claudeImg;
-  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha=active?1:.54;
+  const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha=active?1:.66;
   rect(x,y,w,h,heroSide?'#10354f':'#422c51');
-  // Restrained comic halftone background, not new character art.
   for(let yy=y+8;yy<y+h;yy+=16)for(let xx=x+8;xx<x+w;xx+=16){
     g.fillStyle=heroSide?'#5aa4b92a':'#d39cb129';g.beginPath();g.arc(xx,yy,1.4,0,7);g.fill();
   }
   if(im?.naturalWidth){
-    const iw=im.naturalWidth,ih=im.naturalHeight;
-    const scale=Math.min((w-18)/iw,(h-13)/ih),dw=iw*scale,dh=ih*scale;
-    g.drawImage(im,x+(w-dw)/2,y+h-dh-3,dw,dh);
+    const iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.min((w-18)/iw,(h-20)/ih);
+    // Individual reaction: Pavel steady nod, Pepe smug lean, Claude annoyed shudder.
+    const nod=reduced?0:active?Math.sin(local*(heroSide?3.2:kind==='pepe'?4.5:7))* (heroSide?1.1:kind==='pepe'?1.5:2.5):Math.sin(local*2)*.8;
+    const turn=reduced?0:heroSide?-.009*nod:kind==='pepe'?.012*nod:.013*nod;
+    const react=reduced?1:active?1.018+Math.max(0,Math.sin(local*3))*.018:1;
+    g.save();g.translate(x+w/2,y+h-6+nod);g.rotate(turn);g.scale(scale*react,scale*react);g.translate(-iw/2,-ih);
+    g.drawImage(im,0,0);
+    if(!reduced)comicExpression(im,heroSide,kind,active,local,speaking);
+    g.restore();
   }
   g.restore();
 }
@@ -1194,6 +1207,7 @@ function drawIntro(){
   if(!intro)return;
   const scene=bossComics[intro.key],n=Math.min(scene.lines.length-1,Math.floor(intro.elapsed/INTRO_PANEL_SECONDS)),part=scene.lines[n],local=intro.elapsed-n*INTRO_PANEL_SECONDS;
   const heroActive=part.speaker==='hero';
+  const speaking=local<part.lines.reduce((n,line)=>n+line.length,0)/39+.18;
   const slide=16*Math.max(0,1-local/.23);
   g.save();rect(0,0,W,420,'#071020df');
   rect(35,22,890,376,'#0c1427');rect(39,26,882,368,'#202b42');
@@ -1202,14 +1216,14 @@ function drawIntro(){
   for(const p of panels){
     const y=p.y+(p.active?slide:0),color=p.who==='hero'?'#6dddf8':'#ffb28a';
     rect(p.x,y,p.w,p.h,p.active?color:'#48536b');rect(p.x+3,y+3,p.w-6,p.h-6,'#0f172a');
-    comicPortrait(p.who==='hero',intro.key,p.x+5,y+5,p.w-10,207,p.active);
+    comicPortrait(p.who==='hero',intro.key,p.x+5,y+5,p.w-10,207,p.active,local,speaking);
     rect(p.x+5,y+212,p.w-10,23,'#11182b');text(p.name,p.x+14,y+228,color,14);
   }
   const panelX=heroActive?55:503, bubbleX=heroActive?85:472, bubbleW=403, bubbleY=310;
   // Speech balloon with tail pointing at the active panel.
   g.fillStyle='#eaf4f5';g.beginPath();g.moveTo(panelX+190,298);g.lineTo(panelX+218,318);g.lineTo(panelX+169,318);g.closePath();g.fill();
   rect(bubbleX,bubbleY,bubbleW,61,'#eaf4f5');rect(bubbleX+3,bubbleY+3,bubbleW-6,55,'#f3f7f8');
-  let reveal=Math.floor(local*55);
+  let reveal=Math.floor(local*39);
   for(let i=0;i<part.lines.length;i++){const line=part.lines[i];text(line.slice(0,Math.max(0,reveal)),bubbleX+12,bubbleY+23+i*20,'#14243c',14);reveal-=line.length;}
   rect(55,380,850,3,'#263c55');rect(55,380,850*clamp(local/INTRO_PANEL_SECONDS,0,1),3,heroActive?'#6dddf8':'#ffb28a');
   text('A / START — ПРОПУСТИТЬ',369,393,'#c0cfda',11);

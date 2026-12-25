@@ -15,14 +15,16 @@ header span:last-child{color:#7a92a8;font-size:11px}
 #panel button{background:#1c2e46;border-color:#3e617d}
 #pad button:active,#act button:active,#mid button:active{filter:brightness(1.45)}
 
-#controller{position:relative;align-items:flex-end;--dir:clamp(42px,12vw,47px);--action:clamp(54px,16vw,64px);padding:10px 8px 58px;touch-action:none;-webkit-touch-callout:none}
+#controller{position:relative;align-items:flex-end;--dir:clamp(42px,12vw,47px);--action:clamp(60px,18vw,76px);padding:10px 8px 58px;touch-action:none;-webkit-touch-callout:none}
 .rail{display:grid;justify-items:center;gap:6px}
 .trigger{min-height:46px;width:100%;background:#1a374b;border:1px solid #72bdcc;border-radius:10px}
 .rail:last-child .trigger{background:#553646;border-color:#d194a9}
 #pad{grid-template-columns:repeat(3,var(--dir));grid-template-rows:repeat(3,var(--dir))}
 #stick{width:calc(3 * var(--dir))}
-#act{grid-template-columns:repeat(2,var(--action));grid-template-rows:repeat(2,var(--action));gap:5px}
-#act small{display:block;font-size:10px;font-weight:normal}
+#act{grid-template-columns:repeat(2,var(--action));grid-template-rows:repeat(2,var(--action));gap:7px}
+#act button{font-size:clamp(19px,3vw,23px)}
+.rail:last-child .trigger{min-height:50px}
+#act small{display:block;font-size:11px;font-weight:normal}
 #mid{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:auto;height:auto;gap:7px}
 #mid span{display:none}
 #mid button{height:44px;width:auto;padding:0 12px;color:#eee;font-size:12px}
@@ -31,7 +33,7 @@ header span:last-child{color:#7a92a8;font-size:11px}
  #wrap{display:flex;justify-content:center;padding:0;position:relative}
  header{display:none}
  canvas{height:100%;max-height:100dvh;object-fit:contain}
- #controller{position:absolute;inset:0;align-items:flex-end;background:none;border:none;box-shadow:none;padding:0 12px 10px;pointer-events:none;--dir:54px;--action:54px}
+ #controller{position:absolute;inset:0;align-items:flex-end;background:none;border:none;box-shadow:none;padding:0 12px 10px;pointer-events:none;--dir:54px;--action:clamp(62px,18dvh,70px)}
  #controller button,#stick{pointer-events:auto}
  #mid{bottom:9px}
  #pad button,#mid button,.trigger{background:rgba(17,35,56,.48);border-color:rgba(165,206,230,.76);text-shadow:0 1px 3px #081120}

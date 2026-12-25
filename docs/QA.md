@@ -102,3 +102,8 @@
 - Every four successful nonlethal hits on Claude, a health (+20 HP) or energy (+30 energy) pickup flies from the boss onto the arena floor on Pavel's side; priority based on the actual shortage, two items maximum on screen. Pick up by approaching after landing, not an automatic refund. Misses, killing blow and already defeated boss cannot drop new loot. Existing street drops unchanged.
 - Physical iPhone and subjective suitability of the bridge music remain for owner review.
 - PASS 37 playability + 5 migration tests. Chrome Claude cue advanced from 0.16s to 7.05s during the two panels and 15.69s in battle, 48s track. Actual projectiles/specials yielded visible health and energy; moved over energy and saw ENERGY +30 with HUD replenishing. No game console errors.
+
+### Test 05B r10 — larger right-side touch controls
+- ABXY landscape buttons increased from 54 CSS px each to 62–70 px depending on viewport height; portrait/desktop from 54–64 to 60–76 px. Gap increased from 5 to 7 px; labels larger and R trigger wider with minimum height 50. Left d-pad, center buttons, gamepad mappings, touch handling, music and gameplay unchanged.
+- Physical iPhone remains for owner verification.
+- PASS 37 playability + 5 migration tests. Chrome actual game within 844×390 and 568×320 viewports: ABXY measured 70×70 and 62×62, respectively, with 7 px gaps; no overlap of controller controls; X action verified. Physical iOS not tested.

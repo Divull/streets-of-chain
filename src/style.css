@@ -39,3 +39,10 @@ header span:last-child{color:#7a92a8;font-size:11px}
  #stick{background:#172f436b}
  #knob{background:#45678396}
 }
+
+/* Suppress iOS long-press callouts and text selection on every game layer,
+   including controls, HUD, menu, and the body behind transparent overlays. */
+html,body,body *,body *::before,body *::after{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+ -webkit-user-drag:none;
+}

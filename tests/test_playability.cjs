@@ -1,11 +1,11 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
-const nodes=new Map();
+const nodes=new Map(),documentListeners=new Map();
 const ctx=new Proxy({}, {get(t,k){if(k==='createLinearGradient')return ()=>({addColorStop(){}});return t[k]??(()=>{})}});
 function node(){return {style:{},children:[],textContent:'',naturalWidth:100,naturalHeight:100,getContext:()=>ctx,append(n){this.children.push(n)},addEventListener(){},setPointerCapture(){},getBoundingClientRect(){return {left:0,top:0,width:100,height:100}}}}
 function get(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)}
 class Audio {constructor(src){this.src=src;this.paused=true;this.currentTime=0}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}
-const box={document:{querySelector:get,querySelectorAll:()=>[],createElement:node,body:node(),addEventListener(){}},Image:class{naturalWidth=100;naturalHeight=100},Audio,localStorage:{getItem(){return null},setItem(){}},navigator:{getGamepads(){return box.fakePads||[]}},addEventListener(){},performance:{now:()=>1000},requestAnimationFrame(){},console,window:{},Math};
+const box={document:{querySelector:get,querySelectorAll:()=>[],createElement:node,body:node(),addEventListener(name,fn,options){documentListeners.set(name,{fn,options})}},Image:class{naturalWidth=100;naturalHeight=100},Audio,localStorage:{getItem(){return null},setItem(){}},navigator:{getGamepads(){return box.fakePads||[]}},addEventListener(){},performance:{now:()=>1000},requestAnimationFrame(){},console,window:{},Math};
 vm.createContext(box);
 vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/game.js'),'utf8'),box);
 const run=code=>vm.runInContext(code,box);
@@ -200,5 +200,26 @@ test('comic shows each line a second longer without advancing battle',()=>{
  assert.equal(run('INTRO_PANEL_SECONDS'),4.1);assert.equal(run('intro.key'),'pepe');
  assert.ok(run('intro.elapsed<INTRO_PANEL_SECONDS'));run("drawIntro();intro.elapsed=4.4;drawIntro();finishIntro();beginIntro('claude');drawIntro()");
  assert.equal(run('t'),0);
+});
+test('native selection and context menus blocked throughout the game',()=>{
+  for(const name of ['contextmenu','selectstart','dragstart']){
+    const listener=documentListeners.get(name);assert.equal(listener.options.capture,true);
+    let canceled=false;listener.fn({cancelable:true,preventDefault(){canceled=true}});
+    assert.ok(canceled,name);
+  }
+  let cleared=false;box.window.getSelection=()=>({isCollapsed:false,removeAllRanges(){cleared=true}});
+  documentListeners.get('selectionchange').fn();assert.ok(cleared);
+  delete box.window.getSelection;
+  const css=fs.readFileSync(path.join(__dirname,'../src/style.css'),'utf8');
+  assert.match(css,/body \*,body \*::before,body \*::after\s*\{[^}]*-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;/);
+});
+test('legacy touch prevention preserves menu clicks and scrolling, suppresses playfield gestures',()=>{
+  for(const name of ['touchstart','touchmove']){
+    const listener=documentListeners.get(name);assert.equal(listener.options.passive,false);
+    assert.equal(listener.options.capture,true);
+    function canceled(kind){let hit=false;listener.fn({cancelable:true,target:{closest(selector){return kind==='menu'?{}:kind==='click'&&selector.includes('button:not([data-k])')?{}:null}},preventDefault(){hit=true}});return hit}
+    assert.equal(canceled('game'),true);assert.equal(canceled('menu'),false);
+    assert.equal(canceled('click'),name==='touchmove');
+  }
 });
 console.log(results.length+' playability checks passed');

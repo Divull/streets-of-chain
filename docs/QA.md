@@ -91,3 +91,8 @@
 - Retired the articulated walk entirely at owner's request (the in-between gait should feel like a light jog). Ordinary movement uses the exact approved intact run sequence at 156 world units/sec, distance-timed at ~8.7 frames/sec. Run remains 216 and 12 frames/sec with identical art. Chrome movement checked; subjective gait on iPhone remains for owner review.
 - Each speech panel now lasts 4.1 seconds instead of 3.1, text revealed at 39 characters/sec. Pavel nods, blinks and moves his mouth; Pepe moves lips and cigar smoke with a subtle lean; Claude squints and reacts with animated eyes/jaw. Runtime composite only; approved source sprites preserved and reduced-motion disables character motion. Both dialogues and transition verified in Chrome.
 - PASS: 31 playability + 5 migration tests. Physical controller and iPhone not tested.
+
+### Test 05B r8 — iOS long-press browser menus
+- Disable WebKit text selection/callouts and native dragging on all game layers, including controls, menu and transparent playfield. Capture and cancel contextmenu/selectstart/dragstart; clear accidental selections. Non-passive touch handlers cancel native gestures on the playfield and pointer-driven controls, while Start/Select and menu buttons retain click behavior and menu scrolling is not canceled.
+- Gameplay, dialogue, approved sprite and music assets unchanged from r7. Physical iPhone Safari long-press and multitouch remain NOT TESTED.
+- PASS: 33 playability + 5 migration tests. Chrome: start, right-click without native menu, held direction, weapon switch, pause/resume; no game console errors (browser extension messages excluded). iOS Safari requires physical verification.

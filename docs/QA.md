@@ -68,3 +68,9 @@
 - Bridge arena now looks across actual water toward an independently drawn coastal city, with only the current bridge deck and railing in foreground. Rain/litter/lightning remain unchanged; leaves deferred at owner's request.
 - Sedan, hatchback, SUV, station wagon, van: distinct body sizes/paint and cached canvas vehicle shapes (existing sedan sprite unchanged). All share character depth scale and consistent collision footprint. Browser visual: start, parking, Pepe, Claude tested. New parking entry in test menu allows direct comparison of foreground/background cars.
 - PASS: 18 playability + 5 migration tests. Existing source art and audio byte integrity verified. iPhone/physical controller NOT TESTED.
+
+### Test 05B r4 — walk, robots, cars and portrait (2026-12-25 UTC)
+- Native three-quarter vehicle art redrawn with distinct body profiles, windshield/door/trim and wheel arches; broad underbody/contact shadows anchor tires to pavement. Same parking positions, scales and collision dimensions. Existing sedan and source images unchanged; generated new raster art unavailable due to image quota.
+- Walk uses distance-driven alternating planted/swing legs, painted from existing approved texture segments with torso intact. No walking in place against an obstacle. Original run frames untouched. All four phases inspected in Chrome QA canvas; actual touch movement and parking scene verified. Visual naturalness on physical iPhone remains for owner review.
+- Pixelverse and Mechaversus now signal, launch dodgeable arcade energy shots, and cool down; parked vehicles stop projectiles. Player health changes only on contact. Run, bosses, approved music and bridge weather preserved.
+- Portrait now fits full approved 80x80 image instead of cutting off bottom of face. PASS 21 playability + 5 migration checks. No game console errors observed; physical controller and iPhone remain NOT TESTED.

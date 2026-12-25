@@ -116,4 +116,28 @@ test('five distinct vehicles keep the same depth scale as Pavel',()=>{
 test('harbor backdrop and bridge render independently of street background',()=>{
   setup();run('spawnBoss();drawBridge()');assert.ok(run('harborBackdrop.width===W'));
 });
+test('robot winds up, releases moving bolt, threatens Pavel from distance',()=>{
+  setup();run('let robot=es.find(e=>e.type===3);robot.x=3*L+500;robot.y=310;robot.cd=0;p.x=robot.x-220;p.y=310;updateEnemy(robot,.05)');
+  assert.ok(run('robot.wind>0&&robot.windKind==="bolt"'));
+  run('for(let i=0;i<12;i++)updateEnemy(robot,.05)');
+  assert.equal(run('enemyBolts.length'),1);
+  run('for(let i=0;i<40;i++)updateEnemyBolts(.05)');
+  assert.equal(run('p.hp'),93);
+});
+test('robot bolt can be dodged, hits parked car, and clears on duel',()=>{
+  setup();run('p.x=550;p.y=310;enemyBolts=[{x:420,y:280,dir:1,life:2,type:3}];for(let i=0;i<20;i++)updateEnemyBolts(.05)');
+  assert.equal(run('enemyBolts.length'),0);assert.equal(run('p.hp'),100);
+  run('p.x=320;p.y=300;p.z=50;enemyBolts=[{x:195,y:300,dir:1,life:1,type:4}];for(let i=0;i<20;i++)updateEnemyBolts(.05)');
+  assert.equal(run('p.hp'),100);run('spawnBoss()');assert.equal(run('enemyBolts.length'),0);
+});
+test('walk alternates both feet with actual displacement; running frames unchanged',()=>{
+  setup();assert.equal(run('walkFoot(0).planted'),true);assert.equal(run('walkFoot(.75).planted'),false);
+  assert.ok(run('walkFoot(.8).lift>0'));assert.ok(run('walkFoot(.3).x<walkFoot(.1).x'));
+  run('p.x=100;p.y=310;keys.right=true;update(.05)');
+  assert.equal(run('p.anim'),'walk');assert.ok(run('p.walkPhase>0'));run('drawHero()');
+  run('p.x=310;p.y=282;keys.right=true;update(.05)');
+  assert.equal(run('p.anim'),'idle');
+  run('p.x=100;p.y=310;keys.run=true;update(.05)');assert.equal(run('p.anim'),'run');
+  assert.deepEqual(JSON.parse(run('JSON.stringify(FRAMES.run)')),["../assets/runtime/pavel/walk-07.png","../assets/runtime/pavel/run-01.png","../assets/runtime/pavel/run-05.png","../assets/runtime/pavel/walk-06.png"]);
+});
 console.log(results.length+' playability checks passed');

@@ -74,3 +74,10 @@
 - Walk uses distance-driven alternating planted/swing legs, painted from existing approved texture segments with torso intact. No walking in place against an obstacle. Original run frames untouched. All four phases inspected in Chrome QA canvas; actual touch movement and parking scene verified. Visual naturalness on physical iPhone remains for owner review.
 - Pixelverse and Mechaversus now signal, launch dodgeable arcade energy shots, and cool down; parked vehicles stop projectiles. Player health changes only on contact. Run, bosses, approved music and bridge weather preserved.
 - Portrait now fits full approved 80x80 image instead of cutting off bottom of face. PASS 21 playability + 5 migration checks. No game console errors observed; physical controller and iPhone remain NOT TESTED.
+
+### Test 05B r5 — flatter gait, cigar smoke, guard and crate rewards
+- Walk: low swing clearance, straight stance leg, foot remains flat. Moved phase proportional to actual displacement and depth; normal speed 125, original running speed/frames unchanged. Six visual poses checked in Chrome.
+- Pepe smoke raised to cigar-tip level and visible combat cloud grows from that point; gameplay damage lane unchanged. Rendered mouth alignment verified.
+- Hold A+B (keyboard J+K) for frontal forearm guard; chip damage remains, rear attacks and smoke bypass guard; dedicated R/RB/RT still jump. Footer updated. Logic tested; physical multi-touch/gamepad chord NOT TESTED.
+- Props drop visible Gram (+10 local score currency), health (+20) or energy (+30). Approach to collect; unavailable health/energy at full remain on ground. Chrome: broke first crate with X, golden pickup appeared; walked over it and GRAM counter changed 0 → 10. No network economy or purchases.
+- PASS: 27 playability + 5 migration checks; approved art/audio unchanged. iPhone and physical controller NOT TESTED.

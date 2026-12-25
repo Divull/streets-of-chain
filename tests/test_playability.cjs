@@ -135,9 +135,48 @@ test('walk alternates both feet with actual displacement; running frames unchang
   assert.ok(run('walkFoot(.8).lift>0'));assert.ok(run('walkFoot(.3).x<walkFoot(.1).x'));
   run('p.x=100;p.y=310;keys.right=true;update(.05)');
   assert.equal(run('p.anim'),'walk');assert.ok(run('p.walkPhase>0'));run('drawHero()');
-  run('p.x=310;p.y=282;keys.right=true;update(.05)');
+  run('p.x=parkingPlaces[0].x-parkingPlaces[0].hx-.1;p.y=282;keys.right=true;update(.05)');
   assert.equal(run('p.anim'),'idle');
   run('p.x=100;p.y=310;keys.run=true;update(.05)');assert.equal(run('p.anim'),'run');
   assert.deepEqual(JSON.parse(run('JSON.stringify(FRAMES.run)')),["../assets/runtime/pavel/walk-07.png","../assets/runtime/pavel/run-01.png","../assets/runtime/pavel/run-05.png","../assets/runtime/pavel/walk-06.png"]);
+});
+test('walking stance is flat and stride matches displacement; swing stays low',()=>{
+  assert.equal(run('walkFoot(.2).lift'),0);assert.ok(run('walkFoot(.8).lift<=6'));
+  for(const y of [232,282,350,370]){
+    assert.ok(Math.abs(run(`WALK_STRIDE*.88*depthScale(${y})-WALK_STANCE*walkCycleDistance(${y})`))<1e-6);
+  }
+  assert.ok(run('walkFoot(.2).planted&&walkFoot(.8).planted===false'));
+});
+test('Pepe smoke visual origin is at cigar height without changing hit lane',()=>{
+  setup();run('let puff=es.find(e=>e.type===6);p.x=puff.x-160;p.y=puff.y;puff.cd=0;updateEnemy(puff,.05);for(let i=0;i<16;i++)updateEnemy(puff,.05)');
+  assert.ok(run('smokeClouds.length>0'));
+  assert.equal(run('smokeClouds[0].y'),run('puff.y'));
+  assert.ok(run('smokeClouds[0].visualY<smokeClouds[0].y-75'));
+  run('drawSmoke(smokeClouds[0])');
+});
+test('A+B guards front attacks, ignores smoke protection and rear attacks',()=>{
+ setup();run('keys.a=keys.b=true;update(.01);');
+ assert.equal(run('p.guard'),true);assert.equal(run('p.atk'),null);
+ run('hurtPlayer(10,false,p.x+100)');assert.equal(run('p.hp'),97);
+ run('hurtPlayer(10,false,p.x-100)');assert.equal(run('p.hp'),87);
+ run('p.hurt=0;updateGuard();hurtPlayer(12)');assert.equal(run('p.hp'),75);
+});
+test('guard chord cancels only early normal attacks and releasing both avoids accidental attacks',()=>{
+ setup();run("keys.a=true;update(.01);keys.b=true;update(.01)");
+ assert.equal(run('p.guard'),true);assert.equal(run('p.atk'),null);
+ run('keys.b=false;update(.01)');assert.equal(run('p.guard'),false);assert.equal(run('p.atk'),null);
+ run('keys.a=false;update(.01);keys.a=true;update(.01)');assert.equal(run('p.atk.name'),'a');
+});
+test('breaking a crate produces one visible pickup, not an instant hidden reward',()=>{
+  setup();run("let crate=props[0];p.x=crate.x-50;p.y=crate.y;p.dir=1;p.hp=65;energy=55;strike({...moves.a,name:'a',dir:1});strike({...moves.a,name:'a',dir:1});");
+  assert.equal(run('pickups.length'),1);assert.equal(run('grams'),0);assert.equal(run('p.hp'),65);
+  run("strike({...moves.a,name:'a',dir:1});");assert.equal(run('pickups.length'),1);
+  run('p.x=pickups[0].x;p.y=pickups[0].y;updatePickups(.35)');assert.equal(run('pickups.length'),0);assert.equal(run('grams'),10);
+});
+test('health and energy are capped and require approaching the visible drop',()=>{
+  setup();run("p.x=10;p.y=300;p.hp=95;energy=90;pickups=[{x:100,y:300,kind:'health',age:0},{x:140,y:300,kind:'energy',age:0}];updatePickups(.5)");
+  assert.equal(run('pickups.length'),2);run('p.x=100;updatePickups(.01)');assert.equal(run('p.hp'),100);
+  run('p.x=140;updatePickups(.01)');assert.equal(run('energy'),100);assert.equal(run('pickups.length'),0);
+  run("pickups=[{x:100,y:300,kind:'gram',age:1}];drawPickup(pickups[0]);spawnBoss()");assert.equal(run('pickups.length'),0);
 });
 console.log(results.length+' playability checks passed');

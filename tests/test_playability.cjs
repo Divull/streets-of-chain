@@ -42,17 +42,17 @@ test('jump or lane change avoids smoke',()=>{
  assert.equal(run('p.hp'),100);run('p.z=0;p.y=370;updateSmoke(.05)');assert.equal(run('p.hp'),100);
 });
 test('music shifts street -> Pepe -> Claude',()=>{
- setup();assert.equal(run('musicKey'),'street');run('p.x=es.find(e=>e.type===6).x-500;update(.01)');assert.equal(run('musicKey'),'pepe');run('spawnBoss()');assert.equal(run('musicKey'),'claude');
+ setup();assert.equal(run('musicKey'),'street');run('p.x=es.find(e=>e.type===6).x-500;update(.01);finishIntro()');assert.equal(run('musicKey'),'pepe');run('spawnBoss(false)');assert.equal(run('musicKey'),'claude');
 });
 test('bridge requires Pepe but not optional street enemies; 2D arena, no old props',()=>{
- setup();run('p.x=N*L-80;p.y=305;update(.01)');assert.equal(run('duel'),false);
- run('es.find(e=>e.type===6).hp=0;update(.01)');assert.equal(run('duel'),true);assert.equal(run('cam'),0);
+ setup();run('p.x=bridgeGate.x;p.y=bridgeGate.y;update(.01)');assert.equal(run('duel'),false);
+ run('es.find(e=>e.type===6).hp=0;finishIntro();update(.01);finishIntro()');assert.equal(run('duel'),true);assert.equal(run('cam'),0);
  assert.ok(run('es.some(e=>e.hp>0)'));run('keys.down=true;keys.right=true;for(let i=0;i<10;i++)update(.05)');
  assert.equal(run('p.y'),350);assert.ok(run('p.x>215'));assert.equal(run('cam'),0);
  assert.equal(run('canMove(410,312,300,312)'),true);
 });
 test('bridge attacks and existing tentacle state transitions',()=>{
- setup();run("spawnBoss();p.x=boss.x-100;p.dir=1;attack('b');for(let i=0;i<4;i++)update(.05)");
+ setup();run("spawnBoss(false);p.x=boss.x-100;p.dir=1;attack('b');for(let i=0;i<4;i++)update(.05)");
  assert.ok(run('boss.hp<boss.max'));
  run("p.atk=null;p.cd=0;p.hurt=0;p.z=0;p.x=boss.x-110;boss.cd=0;boss.st='idle';for(let i=0;i<20;i++)update(.05)");
  assert.ok(run('p.hp<100'));
@@ -79,7 +79,7 @@ test('Pepe backs away after smoke, then returns toward Pavel',()=>{
  const away=run('pe.x');run('p.x=pe.x-275;for(let i=0;i<30;i++)updateEnemy(pe,.05)');assert.ok(run('pe.x')<away-20);
 });
 test('Claude retreats after strike and reapproaches',()=>{
- setup();run("spawnBoss();p.x=410;boss.x=580;boss.cd=0;bossAI(.05);");
+ setup();run("spawnBoss(false);p.x=410;boss.x=580;boss.cd=0;bossAI(.05);");
  assert.equal(run('boss.st'),'wind');
  run('for(let i=0;i<26;i++)bossAI(.05)');
  const x=run('boss.x');assert.equal(run('boss.st'),'retreat');
@@ -90,19 +90,19 @@ test('weather lightning is rare, single, bounded and visual-only',()=>{
  assert.equal(run('lightningFlash(1)'),0);assert.ok(run('lightningFlash(4.21)')>.4);
  assert.equal(run('lightningFlash(4.5)'),0);assert.equal(run('lightningFlash(10)'),0);
  assert.ok(run('lightningFlash(21.21)')>.4);
- setup();run('spawnBoss();t=4.21');const snapshot=run('JSON.stringify({p,boss,keys})');
+ setup();run('spawnBoss(false);t=4.21');const snapshot=run('JSON.stringify({p,boss,keys})');
  run('drawBridgeWeather(false);drawBridgeWeather(true);drawBridgeLightning()');
  assert.equal(run('JSON.stringify({p,boss,keys})'),snapshot);
 });
 test('one authorized media element survives boss cue changes and mute',()=>{
   setup();run('settings.sound=settings.music=true;syncMusic();let playerBefore=musicPlayer;');
   assert.equal(run('musicPlayer.paused'),false);
-  run('p.x=es.find(e=>e.type===6).x-500;update(.01)');
+  run('p.x=es.find(e=>e.type===6).x-500;update(.01);finishIntro()');
   assert.equal(run('musicPlayer===playerBefore'),true);
   assert.ok(run("musicPlayer.src.endsWith('Industrial_Core.mp3')"));
   assert.equal(run('musicPlayer.paused'),false);
   run('settings.music=false;syncMusic()');assert.equal(run('musicPlayer.paused'),true);
-  run('settings.music=true;syncMusic();spawnBoss()');
+  run('settings.music=true;syncMusic();spawnBoss(false)');
   assert.ok(run("musicPlayer.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
   assert.equal(run('musicPlayer.paused'),false);
 });
@@ -114,7 +114,7 @@ test('five distinct vehicles keep the same depth scale as Pavel',()=>{
   run('parkingPlaces.forEach(drawParkedCar)');
 });
 test('harbor backdrop and bridge render independently of street background',()=>{
-  setup();run('spawnBoss();drawBridge()');assert.ok(run('harborBackdrop.width===W'));
+  setup();run('spawnBoss(false);drawBridge()');assert.ok(run('harborBackdrop.width===W'));
 });
 test('robot winds up, releases moving bolt, threatens Pavel from distance',()=>{
   setup();run('let robot=es.find(e=>e.type===3);robot.x=3*L+500;robot.y=310;robot.cd=0;p.x=robot.x-220;p.y=310;updateEnemy(robot,.05)');
@@ -128,7 +128,7 @@ test('robot bolt can be dodged, hits parked car, and clears on duel',()=>{
   setup();run('p.x=550;p.y=310;enemyBolts=[{x:420,y:280,dir:1,life:2,type:3}];for(let i=0;i<20;i++)updateEnemyBolts(.05)');
   assert.equal(run('enemyBolts.length'),0);assert.equal(run('p.hp'),100);
   run('p.x=320;p.y=300;p.z=50;enemyBolts=[{x:195,y:300,dir:1,life:1,type:4}];for(let i=0;i<20;i++)updateEnemyBolts(.05)');
-  assert.equal(run('p.hp'),100);run('spawnBoss()');assert.equal(run('enemyBolts.length'),0);
+  assert.equal(run('p.hp'),100);run('spawnBoss(false)');assert.equal(run('enemyBolts.length'),0);
 });
 test('walk alternates both feet with actual displacement; running frames unchanged',()=>{
   setup();assert.equal(run('walkFoot(0).planted'),true);assert.equal(run('walkFoot(.75).planted'),false);
@@ -177,6 +177,24 @@ test('health and energy are capped and require approaching the visible drop',()=
   setup();run("p.x=10;p.y=300;p.hp=95;energy=90;pickups=[{x:100,y:300,kind:'health',age:0},{x:140,y:300,kind:'energy',age:0}];updatePickups(.5)");
   assert.equal(run('pickups.length'),2);run('p.x=100;updatePickups(.01)');assert.equal(run('p.hp'),100);
   run('p.x=140;updatePickups(.01)');assert.equal(run('energy'),100);assert.equal(run('pickups.length'),0);
-  run("pickups=[{x:100,y:300,kind:'gram',age:1}];drawPickup(pickups[0]);spawnBoss()");assert.equal(run('pickups.length'),0);
+  run("pickups=[{x:100,y:300,kind:'gram',age:1}];drawPickup(pickups[0]);spawnBoss(false)");assert.equal(run('pickups.length'),0);
+});
+test('Pepe comic starts once at first reveal and pauses combat while cue stays active',()=>{
+ setup();run('p.x=es.find(e=>e.type===6).x-500;update(.01)');
+ assert.equal(run('intro.key'),'pepe');assert.equal(run('musicKey'),'pepe');
+ const before=run('JSON.stringify({p,es,t})');run('for(let i=0;i<20;i++)update(.05)');
+ assert.equal(run('JSON.stringify({p,es,t})'),before);
+ run('finishIntro();update(.01)');assert.equal(run('intro'),null);assert.equal(run('pepeIntroSeen'),true);
+});
+test('right edge is not entrance: approach marked bridge ramp after Pepe',()=>{
+ setup();run('es.find(e=>e.type===6).hp=0;p.x=N*L-50;p.y=305;update(.01)');
+ assert.equal(run('duel'),false);
+ run('p.x=bridgeGate.x;p.y=bridgeGate.y;update(.01)');
+ assert.equal(run('duel'),true);assert.equal(run('intro.key'),'claude');assert.equal(run('musicKey'),'claude');
+ run('for(let i=0;i<130;i++)update(.05)');assert.equal(run('intro'),null);
+});
+test('comic skip clears input and does not open pause',()=>{
+ setup();run("beginIntro('pepe');keys.right=true;press('a')");
+ assert.equal(run('intro'),null);assert.equal(run('mode'),'play');assert.equal(run('keys.right'),undefined);
 });
 console.log(results.length+' playability checks passed');

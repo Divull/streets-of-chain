@@ -81,3 +81,8 @@
 - Hold A+B (keyboard J+K) for frontal forearm guard; chip damage remains, rear attacks and smoke bypass guard; dedicated R/RB/RT still jump. Footer updated. Logic tested; physical multi-touch/gamepad chord NOT TESTED.
 - Props drop visible Gram (+10 local score currency), health (+20) or energy (+30). Approach to collect; unavailable health/energy at full remain on ground. Chrome: broke first crate with X, golden pickup appeared; walked over it and GRAM counter changed 0 → 10. No network economy or purchases.
 - PASS: 27 playability + 5 migration checks; approved art/audio unchanged. iPhone and physical controller NOT TESTED.
+
+### Test 05B r6 — comic encounters and bridge gate
+- Pepe and Claude get two short animated portrait panels, alternating speaker focus and letter-by-letter text. Simulation pauses (boss soundtrack continues), and A or START skips the sequence. Pepe intro triggers once at first reveal; Claude uses the intro on arena entry. Browser Chrome: both dialogues visibly rendered, then fights started automatically; no game console errors observed.
+- After Pepe is defeated, walk to the marked НА МОСТ entrance on the far lane at the end of the map. Walking into the right screen edge alone does not start the Claude fight. Gate/lock/transition and intro pause/skip covered by automated tests; full manual level traversal NOT TESTED.
+- PASS: 30 playability checks + 5 migration checks. All source art and audio retained unchanged.

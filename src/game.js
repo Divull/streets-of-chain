@@ -110,7 +110,7 @@ function retryMusic(){
 document.addEventListener('pointerdown',retryMusic,true);
 document.addEventListener('keydown',retryMusic,true);
 function audio(){if(!settings.sound)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch(e){}}function tone(f,d=.1,type='square',v=.035){if(!settings.sound||!settings.fx||!ac||ac.state!=='running')return;try{let o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.7,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
-const L=1160,N=8,W=960,names=['Набережная','Магазины','Подземный переход','Стройка','Индустриальный квартал','Парковка','Сквер','Выход на мост'], types=['GangsterLand','Lost Dogs','Bombie','Pixelverse','Mechaversus','Мем-бандит','Boss Pepe'], FACE=[1,1,1,1,1,1,1];let p,es,props,pickups,shots,fx,stage,cam,t,score,grams,energy,mode='menu',selection=0,weapon=0,keys={},stickX=0,stickY=0,runUntil=0,lastDir='',lastTap=0,lastUpTap=0,beat=0,menuItems=[],boss=null,bossDone=false,duel=false,smokeClouds=[],enemyBolts=[],pepeSeen=false;function reset(){musicPlayer.pause();if(musicTracks[musicKey].src!==finalMusicSrc)musicPlayer.src=finalMusicSrc;musicKey='street';musicPlayer.currentTime=0;musicPlayer.volume=musicTracks.street.volume;musicNeedsGesture=false;boss=null;bossDone=false;duel=false;smokeClouds=[];enemyBolts=[];pepeSeen=false;p={x:100,y:305,hp:100,dir:1,cd:0,anim:'idle',at:0,hurt:0,z:0,vz:0,walkPhase:0,guard:false,guardRelease:false,guardFlash:0};es=[];props=[];pickups=[];shots=[];fx=[];stage=cam=t=score=grams=beat=0;energy=100;for (let j = 0; j < N; j++) {
+const L=1160,N=8,W=960,names=['Набережная','Магазины','Подземный переход','Стройка','Индустриальный квартал','Парковка','Сквер','Выход на мост'], types=['GangsterLand','Lost Dogs','Bombie','Pixelverse','Mechaversus','Мем-бандит','Boss Pepe'], FACE=[1,1,1,1,1,1,1];let p,es,props,pickups,shots,fx,stage,cam,t,score,grams,energy,mode='menu',selection=0,weapon=0,keys={},stickX=0,stickY=0,runUntil=0,lastDir='',lastTap=0,lastUpTap=0,beat=0,menuItems=[],boss=null,bossDone=false,duel=false,smokeClouds=[],enemyBolts=[],pepeSeen=false,pepeIntroSeen=false,intro=null;function reset(){musicPlayer.pause();if(musicTracks[musicKey].src!==finalMusicSrc)musicPlayer.src=finalMusicSrc;musicKey='street';musicPlayer.currentTime=0;musicPlayer.volume=musicTracks.street.volume;musicNeedsGesture=false;boss=null;bossDone=false;duel=false;smokeClouds=[];enemyBolts=[];pepeSeen=false;pepeIntroSeen=false;intro=null;p={x:100,y:305,hp:100,dir:1,cd:0,anim:'idle',at:0,hurt:0,z:0,vz:0,walkPhase:0,guard:false,guardRelease:false,guardFlash:0};es=[];props=[];pickups=[];shots=[];fx=[];stage=cam=t=score=grams=beat=0;energy=100;for (let j = 0; j < N; j++) {
   const wave = [
     [0, 1], [1, 2, 0], [2, 3, 1], [2, 4, 3],
     [4, 3, 2], [0, 4, 5], [5, 1, 3], [6],
@@ -126,10 +126,10 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r5';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
-function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
-function jump(){if(mode!=='play'||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
-function press(k){if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});$('#controller').addEventListener('contextmenu',event=>event.preventDefault());let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
+function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r6';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
+function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
+function jump(){if(mode!=='play'||intro||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
+function press(k){if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});$('#controller').addEventListener('contextmenu',event=>event.preventDefault());let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
 let gp={},padName='';
 function hold(k,v){if(v&&!gp[k])press(k);else if(!v&&gp[k])release(k);gp[k]=v}
 function padReleaseAll(){for(let k of ['left','right','up','down','a','b','x','y','run'])if(gp[k])release(k);gp={}}
@@ -159,12 +159,12 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function hitEnemy(e, damage, dir 
 }
 
 function hitBoss(d){if(boss.dying)return;boss.hp-=d;boss.hit=.2;score+=10;tone(300,.1,'square');if(boss.hp<=0){boss.hp=0;boss.dying=.8;score+=1500;fx.push({x:boss.x,y:boss.y,life:.8,duration:.8,kind:'ring',dir:1});tone(150,.6,'triangle')}}
-function spawnBoss(){
+function spawnBoss(withIntro=true){
   duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
   p.x=215;p.y=350;p.z=p.vz=p.cd=p.at=p.hurt=0;p.atk=null;p.anim='idle';p.dir=1;p.walkPhase=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;
   keys={};stickX=stickY=runUntil=0;
   boss={x:730,y:350,hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0};
-  changeMusic('claude');tone(70,.5,'sawtooth')
+  changeMusic('claude');tone(70,.5,'sawtooth');if(withIntro)beginIntro('claude')
 }const moves = {
   a: {anim:'punch', open:.12, duration:.34, range:77, lane:33, damage:17},
   b: {anim:'kick', open:.16, duration:.44, range:100, lane:38, damage:24},
@@ -398,6 +398,36 @@ function canMove(x,y,oldX,oldY){
     return n===0||n<o-1e-6||(o>0&&n<=o&&Math.hypot(x-box.x,y-box.y)>Math.hypot(oldX-box.x,oldY-box.y));
   });
 }
+// Short, non-blocking-for-the-browser comic panels before each boss.
+// Only simulation is paused; the requested boss music continues.
+const bridgeGate={x:N*L-260,y:260,hx:92,yMax:285};
+const bossComics={
+  pepe:{title:'ПЕРЕД МОСТОМ',name:'BOSS PEPE',lines:[
+    {speaker:'boss',lines:['Дальше не пройдёшь, Павел.','Это мой мост!']},
+    {speaker:'hero',lines:['Я не привык спрашивать','разрешения на свободный проход.']}
+  ]},
+  claude:{title:'ПОСЛЕДНИЙ РУБЕЖ',name:'ANTROPIC CLAUDE',lines:[
+    {speaker:'boss',lines:['Павел, твоя цепочка','обрывается здесь.']},
+    {speaker:'hero',lines:['Тогда пора открыть','следующий блок.']}
+  ]}
+};
+const INTRO_PANEL_SECONDS=3.1;
+function beginIntro(key){
+  intro={key,elapsed:0};
+  keys={};stickX=stickY=runUntil=0;p.atk=null;p.cd=0;p.anim='idle';p.guard=false;p.guardRelease=false;
+}
+function finishIntro(){
+  intro=null;keys={};stickX=stickY=runUntil=0;
+}
+function updateIntro(dt){
+  if(!intro)return false;
+  intro.elapsed+=dt;
+  if(intro.elapsed>=INTRO_PANEL_SECONDS*bossComics[intro.key].lines.length)finishIntro();
+  return true;
+}
+function bridgeEntryReached(){
+  return Math.abs(p.x-bridgeGate.x)<bridgeGate.hx&&p.y<=bridgeGate.yMax&&p.z<8;
+}
 function updateGuard(){
   const chord=!!keys.a&&!!keys.b;
   if(chord)p.guardRelease=true;
@@ -409,6 +439,7 @@ function updateGuard(){
   if(p.guard){p.anim='guard';p.at=0;}
 }
 function update(dt) {
+  if(updateIntro(dt))return;
   t += dt;
   p.cd -= dt;
   p.hurt = Math.max(0,p.hurt-dt);
@@ -450,7 +481,7 @@ function update(dt) {
   const pepe=es.find(e=>e.type===6);
   if(!duel){
     const visible=pepe?.hp>0&&pepe.x-cam>=-35&&pepe.x-cam<=W+35;
-    if(visible){pepeSeen=true;changeMusic('pepe')}
+    if(visible){pepeSeen=true;changeMusic('pepe');if(!pepeIntroSeen){pepeIntroSeen=true;beginIntro('pepe');return}}
     else if(!pepe?.hp||!pepeSeen||pepe.x-cam < -180||pepe.x-cam>W+180){
       pepeSeen=false;changeMusic('street');
     }
@@ -471,7 +502,7 @@ function update(dt) {
   fx=fx.filter(f=>f.life>0);
   if (boss) bossAI(dt);
   if (p.hp<=0) {p.at=0;menu('lose')}
-  else if (!duel&&p.x>N*L-105&&!es.some(e=>e.type===6&&e.hp>0)&&!boss&&!bossDone) spawnBoss();
+  else if (!duel&&bridgeEntryReached()&&!es.some(e=>e.type===6&&e.hp>0)&&!boss&&!bossDone) spawnBoss();
 }
 function rect(x,y,w,h,col) {
   g.fillStyle=col;
@@ -747,6 +778,17 @@ function drawStreet() {
   }
   rect(0,394,960,26,edgeShade);
 }
+function drawBridgeEntrance(){
+  if(duel||es.some(e=>e.type===6&&e.hp>0))return;
+  const x=bridgeGate.x-cam;if(x<-100||x>W+100)return;
+  g.save();g.translate(x,bridgeGate.y);
+  g.fillStyle='rgba(76,210,236,.13)';g.beginPath();g.ellipse(0,0,55,18,0,0,Math.PI*2);g.fill();
+  g.lineWidth=2;g.strokeStyle='#7de4fa';g.beginPath();g.ellipse(0,0,55,18,0,0,Math.PI*2);g.stroke();
+  g.globalAlpha=.72+.23*Math.sin(t*3);
+  for(let y of [-4,7]){g.beginPath();g.moveTo(-19,y+7);g.lineTo(0,y-6);g.lineTo(19,y+7);g.stroke()}
+  g.globalAlpha=1;rect(-49,-42,98,20,'#0a1b30e8');text('НА МОСТ',-36,-28,'#bdf2ff',13);
+  g.restore();
+}
 function shadow(width, height, strength=.52) {
   g.fillStyle='rgba(4,8,19,'+strength+')';
   g.beginPath();
@@ -992,7 +1034,7 @@ function drawHud(){
     text(Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0'),897,24,'#dce3f0',13);
     if(mode==='play'&&stage===N-1){
       const locked=es.some(e=>e.type===6&&e.hp>0);
-      text(locked?'PEPE ОХРАНЯЕТ МОСТ':'МОСТ ОТКРЫТ →',locked?710:773,51,locked?'#ffb26c':'#aff1bc',11);
+      text(locked?'PEPE ОХРАНЯЕТ МОСТ':'НА МОСТ ↑',locked?710:773,51,locked?'#ffb26c':'#aff1bc',11);
     }
   }
   text('GRAM '+grams,268,54,'#ffcb5d',12);
@@ -1133,8 +1175,48 @@ function drawSmoke(cloud){
   }
   g.restore();
 }
+function comicPortrait(heroSide,kind,x,y,w,h,active){
+  const im=heroSide?pavelAvatar:kind==='pepe'?sp[6]:claudeImg;
+  g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha=active?1:.54;
+  rect(x,y,w,h,heroSide?'#10354f':'#422c51');
+  // Restrained comic halftone background, not new character art.
+  for(let yy=y+8;yy<y+h;yy+=16)for(let xx=x+8;xx<x+w;xx+=16){
+    g.fillStyle=heroSide?'#5aa4b92a':'#d39cb129';g.beginPath();g.arc(xx,yy,1.4,0,7);g.fill();
+  }
+  if(im?.naturalWidth){
+    const iw=im.naturalWidth,ih=im.naturalHeight;
+    const scale=Math.min((w-18)/iw,(h-13)/ih),dw=iw*scale,dh=ih*scale;
+    g.drawImage(im,x+(w-dw)/2,y+h-dh-3,dw,dh);
+  }
+  g.restore();
+}
+function drawIntro(){
+  if(!intro)return;
+  const scene=bossComics[intro.key],n=Math.min(scene.lines.length-1,Math.floor(intro.elapsed/INTRO_PANEL_SECONDS)),part=scene.lines[n],local=intro.elapsed-n*INTRO_PANEL_SECONDS;
+  const heroActive=part.speaker==='hero';
+  const slide=16*Math.max(0,1-local/.23);
+  g.save();rect(0,0,W,420,'#071020df');
+  rect(35,22,890,376,'#0c1427');rect(39,26,882,368,'#202b42');
+  text(scene.title,55,48,'#d3e7f1',15);text('ДИАЛОГ  '+(n+1)+' / '+scene.lines.length,776,48,'#91acbe',12);
+  const panels=[{x:55,y:65,w:402,h:240,who:'hero',name:'PAVEL',active:heroActive},{x:503,y:65,w:402,h:240,who:'boss',name:scene.name,active:!heroActive}];
+  for(const p of panels){
+    const y=p.y+(p.active?slide:0),color=p.who==='hero'?'#6dddf8':'#ffb28a';
+    rect(p.x,y,p.w,p.h,p.active?color:'#48536b');rect(p.x+3,y+3,p.w-6,p.h-6,'#0f172a');
+    comicPortrait(p.who==='hero',intro.key,p.x+5,y+5,p.w-10,207,p.active);
+    rect(p.x+5,y+212,p.w-10,23,'#11182b');text(p.name,p.x+14,y+228,color,14);
+  }
+  const panelX=heroActive?55:503, bubbleX=heroActive?85:472, bubbleW=403, bubbleY=310;
+  // Speech balloon with tail pointing at the active panel.
+  g.fillStyle='#eaf4f5';g.beginPath();g.moveTo(panelX+190,298);g.lineTo(panelX+218,318);g.lineTo(panelX+169,318);g.closePath();g.fill();
+  rect(bubbleX,bubbleY,bubbleW,61,'#eaf4f5');rect(bubbleX+3,bubbleY+3,bubbleW-6,55,'#f3f7f8');
+  let reveal=Math.floor(local*55);
+  for(let i=0;i<part.lines.length;i++){const line=part.lines[i];text(line.slice(0,Math.max(0,reveal)),bubbleX+12,bubbleY+23+i*20,'#14243c',14);reveal-=line.length;}
+  rect(55,380,850,3,'#263c55');rect(55,380,850*clamp(local/INTRO_PANEL_SECONDS,0,1),3,heroActive?'#6dddf8':'#ffb28a');
+  text('A / START — ПРОПУСТИТЬ',369,393,'#c0cfda',11);
+  g.restore();
+}
 function draw() {
-  if(duel){drawBridge();drawBridgeWeather(false)}else drawStreet();
+  if(duel){drawBridge();drawBridgeWeather(false)}else{drawStreet();drawBridgeEntrance()}
   const items=[
     ...(duel?[]:props.filter(o=>o.hp>0).map(o=>({...o,tag:'prop'}))),
     ...(duel?[]:parkingPlaces.map(o=>({...o,tag:'car'}))),
@@ -1171,6 +1253,7 @@ function draw() {
   for (const effect of fx) drawEffect(effect);
   if(duel)drawBridgeWeather(true);
   drawHud();
-  if(duel)drawBridgeLightning();
+  if(duel&&!intro)drawBridgeLightning();
+  if(intro)drawIntro();
 }
 let last=0;function loop(n){let dt=Math.min(.05,(n-last)/1000||0);last=n;pollPad();if(mode==='play')update(dt);else if(mode==='lose')p.at+=dt;draw();requestAnimationFrame(loop)}menu('menu');requestAnimationFrame(loop);

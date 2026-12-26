@@ -76,16 +76,21 @@ const claudeForms=[
   {name:'A · Лучи',img:images(["../assets/runtime/enemies/claude-01-r12.webp"])[0]},
   {name:'B · Иконка',img:images(["../assets/runtime/enemies/claude-02-r12.webp"])[0]},
   {name:'C · Энергия',img:images(["../assets/runtime/enemies/claude-03-r12.webp"])[0]},
-  {name:'D · Иконка · асимметрия',img:images(["../assets/runtime/enemies/claude-04-r13.webp"])[0]}
+  {name:'D · Иконка · асимметрия',img:images(["../assets/runtime/enemies/claude-04-r13.webp"])[0]},
+  {name:'F · Утверждённый Claude',img:images(["../assets/runtime/enemies/claude-approved-r14.webp"])[0]}
 ];
-const clawdImg=images(["../assets/runtime/enemies/clawd-r12.webp"])[0];
-const CLAUDE_DEFAULT_SKIN=4;
-const CLAUDE_SKIN_REVISION=13;
+const clawdImg=images(["../assets/runtime/enemies/clawd-square-r14.webp"])[0];
+const CLAUDE_DEFAULT_SKIN=5;
+const CLAUDE_FORM_ORDER=[5,1,2,3,4,0];
+const CLAUDE_SKIN_REVISION=14;
 function normalizeClaudeSkin(value){return Number.isInteger(value)&&value>=0&&value<claudeForms.length?value:CLAUDE_DEFAULT_SKIN}
-function migrateClaudeSkin(value,revision){return revision!==CLAUDE_SKIN_REVISION&&value===2?CLAUDE_DEFAULT_SKIN:normalizeClaudeSkin(value)}
+function migrateClaudeSkin(value,revision,explicit=false){
+  if(!explicit&&(revision<14&&value===4||revision<13&&value===2))return CLAUDE_DEFAULT_SKIN;
+  return normalizeClaudeSkin(value);
+}
 function activeClaudeImage(skin){const image=claudeForms[normalizeClaudeSkin(skin)].img;return image?.naturalWidth&&image?.naturalHeight?image:claudeImg}
 
-let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
+let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0,claudeSkinExplicit:false};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision,settings.claudeSkinExplicit);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
 let ac;
 const finalMusicSrc="../assets/music/Final_Resistance_Game_Mix.mp3";
 const musicTracks={
@@ -161,10 +166,10 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
   if (j !== N-1) props.push({x:j*L+815,y:354,kind:(j+1)%2,hp:2,drop:['health','energy','gram'][j%3]});
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
-function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,[1,2,3,4,0].indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r13';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r14';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
-  menuItems=[...([1,2,3,4,0].map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;save();reset();spawnBoss();menu('play')},i])),
+  menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
     ['Назад',()=>menu('menu')]];
 }else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';
@@ -635,7 +640,8 @@ g.restore();
 const reduceMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
 function claudeArtDimensions(im){
-  const h=Math.min(170,250*im.naturalHeight/im.naturalWidth);
+  const approved=im===claudeForms[CLAUDE_DEFAULT_SKIN].img;
+  const h=Math.min(approved?204:170,(approved?306:250)*im.naturalHeight/im.naturalWidth);
   return {h,w:h*im.naturalWidth/im.naturalHeight};
 }
 // Animate radial arms in the new faceless artwork with anchored center.
@@ -665,6 +671,68 @@ function drawClaudeArt(b,im){
     g.drawImage(im,cutR,y,iw-cutR,sh,-w/2+leftWidth+midWidth,dy,rightWidth+right,dh+.22);
   }
   g.restore();
+}
+// F: retain the approved painting exactly. The two true squid graspers
+// have distinct texture masks and independently bent shafts. Mask coordinates
+// refer to the unchanged 1536 x 1024 source; only the live Canvas pose changes.
+const approvedTentacles=[
+  {dir:-1,root:630,tip:28,tipY:789,mask:[[648,622],[615,627],[605,627],[590,635],[570,647],[550,663],[530,678],[510,696],[490,716],[470,725],[438,746],[388,738],[323,721],[257,695],[154,685],[0,730],[0,848],[280,823],[342,806],[423,817],[489,805],[553,767],[601,715],[665,671]]},
+  {dir:1,root:897,tip:1512,tipY:70,mask:[[875,407],[926,378],[978,351],[1027,318],[1050,269],[1067,206],[1092,154],[1149,98],[1270,25],[1536,0],[1536,179],[1322,181],[1210,202],[1163,234],[1141,290],[1123,334],[1080,383],[1035,415],[970,440],[915,466],[891,470]]}
+];
+let approvedLayers=null;
+function approvedLayerPath(ctx,polygon,iw,ih){
+  polygon.forEach(([x,y],i)=>(i?ctx.lineTo(x*iw/1536,y*ih/1024):ctx.moveTo(x*iw/1536,y*ih/1024)));ctx.closePath();
+}
+function approvedMasks(im){
+  if(approvedLayers?.image===im)return approvedLayers;
+  const iw=im.naturalWidth,ih=im.naturalHeight;
+  const create=()=>{const c=document.createElement('canvas');c.width=iw;c.height=ih;return c;};
+  const body=create(),bc=body.getContext('2d');
+  bc.drawImage(im,0,0);bc.globalCompositeOperation='destination-out';
+  const arms=approvedTentacles.map(a=>{
+    const layer=create(),lc=layer.getContext('2d');
+    lc.save();lc.beginPath();approvedLayerPath(lc,a.mask,iw,ih);lc.clip();lc.drawImage(im,0,0);lc.restore();
+    bc.beginPath();approvedLayerPath(bc,a.mask,iw,ih);bc.fill();
+    return layer;
+  });
+  bc.globalCompositeOperation='source-over';approvedLayers={image:im,body,arms};
+  return approvedLayers;
+}
+function approvedArmMotion(b,a,u,w,h,restrained=false){
+  u=clamp(u,0,1);
+  const active=b.dir===a.dir;
+  let reach=0;
+  if(active&&b.st==='wind')reach=-.16*smooth(b.stt/.45);
+  if(active&&b.st==='strike')reach=-.16+1.16*smooth(b.stt/.22);
+  if(active&&b.st==='recover')reach=1-smooth(b.stt/.35);
+  const phase=a.dir<0?0:2.1;
+  const idle=restrained?0:Math.sin(t*3.7+phase+u*4.1)*2.5*smooth(u);
+  const tipX=(a.tip/1536-.5)*w;
+  const tipY=(a.tipY/1024-1)*h;
+  const strikeX=(a.dir*b.reach/1.15-tipX);
+  // Move the grasping club toward Pavel's torso at the exact hit frame.
+  const strikeY=-h*.53-tipY;
+  return {dx:u*u*reach*strikeX,dy:u*u*reach*strikeY+idle};
+}
+function drawApprovedClaude(b,im){
+  const {w,h}=claudeArtDimensions(im),iw=im.naturalWidth,ih=im.naturalHeight;
+  const restrained=reduceMotion(),baseY=-h+(restrained?0:Math.sin(t*3)*1.8);
+  const layers=approvedMasks(im);
+  g.save();if(b.hit>0)g.globalAlpha=.65;
+  // Each column has its own bounded displacement, pinned to its attachment.
+  // The destination band widths follow the next joint to avoid visible gaps.
+  const step=Math.max(1,Math.round(iw/110));
+  approvedTentacles.forEach((a,i)=>{
+    const layer=layers.arms[i],root=a.root*iw/1536,tip=a.tip*iw/1536;
+    const warp=x=>approvedArmMotion(b,a,(x-root)/(tip-root),w,h,restrained);
+    for(let x=0;x<iw;x+=step){
+      const sw=Math.min(step,iw-x),a0=warp(x),a1=warp(x+sw);
+      const dx=-w/2+x*w/iw+a0.dx,dx1=-w/2+(x+sw)*w/iw+a1.dx;
+      const dy=baseY+(a0.dy+a1.dy)/2;
+      if(dx1>dx)g.drawImage(layer,x,0,sw,ih,dx,dy,dx1-dx+.06,h);
+    }
+  });
+  g.drawImage(layers.body,-w/2,baseY,w,h);g.restore();
 }
 function victoryPose(remaining,restrained=false){
   const elapsed=clamp(CLAUDE_OUTRO_SECONDS-remaining,0,CLAUDE_OUTRO_SECONDS);
@@ -700,6 +768,7 @@ function claude(b){
   const im=activeClaudeImage(b.skin);
   if(b.dying){drawClaudeVictory(b,im);return}
   if(im===claudeImg){claudeClassic(b);return}
+  if(im===claudeForms[CLAUDE_DEFAULT_SKIN].img){drawApprovedClaude(b,im);return}
   drawClaudeArt(b,im);
 }
 const parkedSedan=images(["../assets/runtime/props/parked-sedan.webp"])[0];

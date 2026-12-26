@@ -295,12 +295,12 @@ test('bridge panorama renders full size without replacing weather or combat',()=
  assert.deepEqual(calls[0].slice(1),[0,0,960,420]);assert.equal(run('JSON.stringify({p,boss})'),before);
 });
 
-test('Claude has four independently selectable faceless designs and a Classic fallback',()=>{
- setup();assert.equal(run('claudeForms.length'),5);
- assert.equal(run('CLAUDE_DEFAULT_SKIN'),4);assert.equal(run('normalizeClaudeSkin(999)'),4);assert.equal(run('migrateClaudeSkin(2,0)'),4);assert.equal(run('migrateClaudeSkin(2,13)'),2);assert.equal(run('migrateClaudeSkin(1,0)'),1);
- assert.equal(run('new Set(claudeForms.map(form=>form.img)).size'),5);
- run("menu('claudeForms')");assert.equal(run('menuItems.length'),7);
- run('menuItems[0][1]()');assert.equal(run('boss.skin'),1);assert.equal(run('settings.claudeSkin'),1);
+test('Claude has six independently selectable designs, F is default, Classic remains',()=>{
+ setup();assert.equal(run('claudeForms.length'),6);
+ assert.equal(run('CLAUDE_DEFAULT_SKIN'),5);assert.equal(run('normalizeClaudeSkin(999)'),5);assert.equal(run('migrateClaudeSkin(2,0)'),5);assert.equal(run('migrateClaudeSkin(2,13)'),2);assert.equal(run('migrateClaudeSkin(1,0)'),1);assert.equal(run('migrateClaudeSkin(4,13)'),5);assert.equal(run('migrateClaudeSkin(4,13,true)'),4);assert.equal(run('migrateClaudeSkin(4,14)'),4);
+ assert.equal(run('new Set(claudeForms.map(form=>form.img)).size'),6);
+ run("menu('claudeForms')");assert.equal(run('menuItems.length'),8);
+ run('menuItems[1][1]()');assert.equal(run('boss.skin'),1);assert.equal(run('settings.claudeSkin'),1);assert.equal(run('settings.claudeSkinExplicit'),true);
  run('settings.claudeSkin=3');assert.equal(run('boss.skin'),1);
  run('finishIntro();spawnBoss(false)');assert.equal(run('boss.skin'),3);
  run('claudeForms[3].img.naturalWidth=0');assert.equal(run('activeClaudeImage(3)===claudeImg'),true);
@@ -337,15 +337,39 @@ test('Claude victory shrinks, crossfades to Clawd, allows local gentle glow only
  assert.equal(run('score'),1510);
 });
 test('dedicated transformation preview uses the same lethal hit and works from menu',()=>{
- setup();run("settings.claudeSkin=4;menu('claudeForms');menuItems[5][1]()");
+ setup();run("settings.claudeSkin=4;menu('claudeForms');menuItems[6][1]()");
  assert.equal(run('mode'),'play');assert.equal(run('boss.skin'),4);assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
 });
 
-test('new default asymmetric D is selectable, disposable tests retain other choices',()=>{
- setup();run('settings.claudeSkin=4;menu("claudeForms")');assert.equal(run('selection'),3);
- assert.ok(run('menuItems[3][0].includes("асимметрия")'));
- run('menuItems[3][1]()');assert.equal(run('boss.skin'),4);assert.equal(run('activeClaudeImage(4)===claudeForms[4].img'),true);
+test('approved F default selectable, D retained and disposable tests retain others',()=>{
+ setup();run('settings.claudeSkin=5;menu("claudeForms")');assert.equal(run('selection'),0);
+ assert.ok(run('menuItems[0][0].includes("Утверждённый")'));
+ assert.ok(run('menuItems[4][0].includes("асимметрия")'));
+ run('menuItems[0][1]()');assert.equal(run('boss.skin'),5);assert.equal(run('activeClaudeImage(5)===claudeForms[5].img'),true);
  run('finishIntro();hitBoss(boss.max);for(let i=0;i<90;i++)if(mode==="play")update(.05)');
  assert.equal(run('mode'),'win');assert.equal(run('bossDone'),true);
+});
+test('approved F uses two separate texture masks, pinned roots, directional strikes and no facial overlays',()=>{
+ setup();run('settings.claudeSkin=5;spawnBoss(false);t=0');
+ const oldDraw=ctx.drawImage,oldEllipse=ctx.ellipse,calls=[];let ellipses=0;
+ ctx.drawImage=(...args)=>calls.push(args);ctx.ellipse=()=>ellipses++;
+ try{
+   run('claude(boss)');
+   assert.equal(run('approvedLayers.image===claudeForms[5].img'),true);
+   assert.equal(run('new Set([approvedLayers.body,...approvedLayers.arms]).size'),3);
+   assert.equal(ellipses,0);
+   assert.ok(calls.some(call=>call[0]===run('approvedLayers.arms[0]')));
+   assert.ok(calls.some(call=>call[0]===run('approvedLayers.arms[1]')));
+   assert.equal(calls.at(-1)[0],run('approvedLayers.body'));
+   for(const direction of [-1,1]){
+     run('boss.dir='+direction+';boss.st="strike";boss.stt=.22;boss.reach=210');
+     const pose=JSON.parse(run('JSON.stringify(approvedTentacles.map(a=>({root:approvedArmMotion(boss,a,0,306,204,true),tip:approvedArmMotion(boss,a,1,306,204,true)})))'));
+     assert.deepEqual(pose[0].root,{dx:0,dy:0});assert.deepEqual(pose[1].root,{dx:0,dy:0});
+     const active=direction===-1?0:1;assert.ok(pose[active].tip.dx*direction>25);assert.equal(pose[1-active].tip.dx,0);
+   }
+ }finally{ctx.drawImage=oldDraw;ctx.ellipse=oldEllipse;}
+});
+test('R14 victory uses the corrected square pet asset',()=>{
+ assert.ok(run("clawdImg.src.endsWith('clawd-square-r14.webp')"));
 });
 console.log(results.length+' playability checks passed');

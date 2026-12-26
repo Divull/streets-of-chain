@@ -922,6 +922,38 @@
       "status": "TEST 05B R13 candidate; new default D, all earlier versions retained",
       "bytes": 179242,
       "sha256": "fbb1b01ad04bb3afd6d71ded4a84f0627101d91ce7fb7679d464da14f10f8931"
+    },
+    {
+      "path": "assets/references/generated/claude-approved-r14.png",
+      "kind": "approved source artwork",
+      "source": "ImageGen original user-approved Claude-Long-Rays-Concept.png; exact source bytes",
+      "status": "User-approved 2026-12-26; TEST 05B R14 default F; previous forms selectable",
+      "bytes": 1679060,
+      "sha256": "cdd86dbad5f1ca30f7a51b144ae469c6e9cdc6449ae397169c0a063b0b8d8934"
+    },
+    {
+      "path": "assets/runtime/enemies/claude-approved-r14.webp",
+      "kind": "approved runtime sprite",
+      "source": "assets/references/generated/claude-approved-r14.png (proportional size reduction 768x512, alpha preserved, lossless WebP)",
+      "status": "User-approved 2026-12-26; TEST 05B R14 default F; previous forms selectable",
+      "bytes": 191544,
+      "sha256": "3e79d6e80429b8f27fb4efb8cef2e1c619e297d3b42d860607bc786fb3f8d97d"
+    },
+    {
+      "path": "assets/references/generated/clawd-square-r14.png",
+      "kind": "generated square pet source",
+      "source": "ImageGen user-requested square Clawd block, exact source bytes",
+      "status": "TEST 05B R14 victory pet; prior R12 pet retained",
+      "bytes": 1050357,
+      "sha256": "702629ebca39b484ff7f5d6c0d82fcca0ad52b6066dea2987c601895b70096cb"
+    },
+    {
+      "path": "assets/runtime/enemies/clawd-square-r14.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/clawd-square-r14.png (visible alpha crop (425, 295, 1097, 746); proportional 184x123; alpha preserved; lossless WebP)",
+      "status": "TEST 05B R14 victory pet; prior R12 pet retained",
+      "bytes": 15948,
+      "sha256": "1669d612abac4cc6e3079e86e5436114491bd2a81dde1546115065d8d905ca74"
     }
   ]
 }

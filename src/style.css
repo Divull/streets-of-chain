@@ -78,3 +78,6 @@ html,body,body *,body *::before,body *::after{
  #panel.claude-form-panel .form-option{font-size:12px;gap:8px;min-height:30px;padding-block:2px}
  #panel.claude-form-panel small{line-height:1.15}
 }
+
+#panel.asset-loading-panel progress{display:block;width:100%;height:14px;accent-color:#75d6f3;margin:12px auto;border-radius:7px}
+#panel.asset-loading-panel small{display:block;line-height:1.45;margin:8px 0} #panel.asset-loading-panel p{font-size:clamp(13px,3.3vw,16px)}

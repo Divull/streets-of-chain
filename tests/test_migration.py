@@ -27,7 +27,7 @@ class MigrationTests(unittest.TestCase):
         self.assertNotIn(b'<script src="game.js">', html)
         self.assertNotIn(b'href="style.css"', html)
         self.assertIn(b'data:audio/mpeg;base64,', html)
-        voice=(ROOT/'assets/music/Fight_Announcer_Original.mp3').read_bytes()
+        voice=(ROOT/'assets/music/Fight_Announcer_Sharp.mp3').read_bytes()
         self.assertIn(b'const fightVoiceSrc="data:audio/mpeg;base64,'+base64.b64encode(voice)+b'";',html)
         self.assertIn(b'data:image/webp;base64,', html)
     def test_preserve_old_paths(self):

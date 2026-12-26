@@ -68,9 +68,9 @@ test('two aligned parking rows; foreground cars larger',()=>{
  assert.ok(run("parkingPlaces.find(c=>c.row==='near').perspective>parkingPlaces.find(c=>c.row==='far').perspective"));
 });
 test('street music retained and separate cue on Claude',()=>{
- assert.ok(run("musicTracks.street.src.endsWith('Final_Resistance_Game_Mix.mp3')"));
+ assert.ok(run("musicTracks.street.src.endsWith('Street_Resistance_Seamless.mp3')"));
  assert.ok(run("musicTracks.pepe.src.endsWith('Industrial_Core.mp3')"));
- assert.ok(run("musicTracks.claude.src.endsWith('Bridge_Night.mp3')"));
+ assert.ok(run("musicTracks.claude.src.endsWith('Bridge_Final_Showdown.mp3')"));
  assert.equal(run('musicTracks.street.volume'),.72);
 });
 test('Pepe backs away after smoke, then returns toward Pavel',()=>{
@@ -103,7 +103,7 @@ test('one authorized media element survives boss cue changes and mute',()=>{
   assert.equal(run('musicPlayer.paused'),false);
   run('settings.music=false;syncMusic()');assert.equal(run('musicPlayer.paused'),true);
   run('settings.music=true;syncMusic();spawnBoss(false)');
-  assert.ok(run("musicPlayer.src.endsWith('Bridge_Night.mp3')"));
+  assert.ok(run("musicPlayer.src.endsWith('Bridge_Final_Showdown.mp3')"));
   assert.equal(run('musicPlayer.paused'),false);
 });
 test('five distinct vehicles keep the same depth scale as Pavel',()=>{
@@ -228,7 +228,7 @@ test('boss music begins with first dialogue panel and continues without resettin
  assert.ok(run("musicPlayer.src.endsWith('Industrial_Core.mp3')"));
  run('musicPlayer.currentTime=3;finishIntro()');assert.equal(run('musicPlayer.currentTime'),3);
  run('spawnBoss()');assert.equal(run('intro.key'),'claude');assert.equal(run('musicKey'),'claude');
- assert.ok(run("musicPlayer.src.endsWith('Bridge_Night.mp3')"));assert.equal(run('musicPlayer.paused'),false);
+ assert.ok(run("musicPlayer.src.endsWith('Bridge_Final_Showdown.mp3')"));assert.equal(run('musicPlayer.paused'),false);
  run('musicPlayer.currentTime=4;finishIntro()');assert.equal(run('musicPlayer.currentTime'),4);
 });
 test('Claude drops a collectible after four damaging hits, not misses or death',()=>{
@@ -468,3 +468,23 @@ test('failed image reloads individually without discarding successful assets',()
  assert.equal(run('visualAssetsReady'),true);assert.equal(run('mode'),'menu');
 });
 console.log(results.length+' playability checks passed');
+
+test('all eleven ordinary Claude rays are separately layered, pulse independently and honor reduced motion',()=>{
+ setup();run('settings.claudeSkin=5;spawnBoss(false);claude(boss)');
+ assert.equal(run('approvedLayers.rays.length'),11);
+ assert.equal(run('new Set(approvedLayers.rays.map(r=>r.layer)).size'),11);
+ assert.ok(run('approvedRays.every((_,i)=>approvedRayPose(i,.33).length!==approvedRayPose(i,1.14).length)'));
+ assert.ok(run('approvedRays.every((_,i)=>approvedRayPose(i,4,true).length===1&&approvedRayPose(i,4,true).sway===0)'));
+ assert.ok(run('approvedRays.every((_,i)=>approvedRayPose(i,2).length>.86&&approvedRayPose(i,2).length<1.14)'));
+});
+test('physical impact and paper sounds produce different cached samples and respect mute',()=>{
+ setup();run(`let fxStarts=0;settings.sound=settings.fx=true;
+ ac={state:'running',sampleRate:8000,destination:{},createBuffer(c,n,s){const data=new Float32Array(n);return {getChannelData(){return data}}},createBufferSource(){return {connect(){return {connect(){}}},start(){fxStarts++}}},createGain(){return {gain:{value:0},connect(){return this}}}};
+ physicalFX('punch');physicalFX('heavy');physicalFX('paper');physicalFX('swing');physicalFX('block')`);
+ assert.equal(run('fxStarts'),5);
+ assert.equal(run('Object.keys(fxSamples).length'),5);
+ assert.ok(run('fxSamples.punch[0].getChannelData(0).some(x=>Math.abs(x)>.1)'));
+ assert.ok(run('fxSamples.paper[0].getChannelData(0).length>fxSamples.punch[0].getChannelData(0).length'));
+ run('settings.fx=false;physicalFX("punch")'); assert.equal(run('fxStarts'),5);
+ run('ac=undefined;settings.sound=false');
+});

@@ -962,6 +962,30 @@
       "status": "TEST 05B R15 boss start cue; 0.836s; peak -1.9 dBFS",
       "bytes": 10388,
       "sha256": "6afde30c5b1707a81f9cf5b5f0691358b016bdb7da922435bdb70fad19798613"
+    },
+    {
+      "path": "assets/music/Bridge_Final_Showdown.mp3",
+      "kind": "original audio / edit",
+      "source": "Original R16 SoundFont score, 152 BPM; user approved preview",
+      "status": "R16 test",
+      "bytes": 1012027,
+      "sha256": "2f2061fa102cd3e067516d7376457be892372789a4c66b0f5d0185e5009f8d9a"
+    },
+    {
+      "path": "assets/music/Street_Resistance_Seamless.mp3",
+      "kind": "original audio / edit",
+      "source": "Edited existing Final_Resistance_Game_Mix.mp3, removed silent tail, original additional rhythm and orchestration",
+      "status": "R16 test",
+      "bytes": 1114427,
+      "sha256": "14be8ac71ad706e65a64dc23c7c13bb52393c2987c328efe1c25b674a479741d"
+    },
+    {
+      "path": "assets/music/Fight_Announcer_Sharp.mp3",
+      "kind": "original audio / edit",
+      "source": "Original synthesized English fight cue with sharp martial delivery",
+      "status": "R16 test",
+      "bytes": 7244,
+      "sha256": "0ea5a5af317048eff5827d0a7150b72926ac363068bf288ec7d95180a1de5749"
     }
   ]
 }

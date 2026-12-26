@@ -4,8 +4,8 @@ import re,io,base64
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
 def build():
-    js=(ROOT/'src/game.js').read_text().replace('Test 05B r18','Test 05B r18 Lite')
-    html=(ROOT/'src/index.html').read_text().replace('TEST 05B R18 ·','TEST 05B R18 LITE ·').replace('Test 05B r18','Test 05B r18 Lite')
+    js=(ROOT/'src/game.js').read_text().replace('Test 05B r19','Test 05B r19 Lite')
+    html=(ROOT/'src/index.html').read_text().replace('TEST 05B R19 ·','TEST 05B R19 LITE ·').replace('Test 05B r19','Test 05B r19 Lite')
     css=(ROOT/'src/style.css').read_text()
     srcs=sorted(set(re.findall(r'\.\./(assets/[^"\'\s]+)',js)))
     image_bytes=0

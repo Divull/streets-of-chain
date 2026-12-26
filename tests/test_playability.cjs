@@ -449,8 +449,8 @@ test('enemy attack windup renders with valid canvas ellipse signature',()=>{
 });
 test('startup waits for every required visual and cannot start combat prematurely',()=>{
  run("for(const entry of visualAssets.values()){entry.image.naturalWidth=100;entry.image.naturalHeight=100;entry.image.complete=true;entry.failed=false;} visualAssetsReady=false;loadingFingerprint='';const slowEntry=visualAssets.values().next().value;slowEntry.image.complete=false;slowEntry.image.naturalWidth=0;slowEntry.image.naturalHeight=0;advanceAssetGate()");
- assert.equal(run('visualAssets.size'),77);
- assert.equal(run('visualAssetStatus().ready'),76);
+ assert.equal(run('visualAssets.size'),89);
+ assert.equal(run('visualAssetStatus().ready'),88);
  assert.equal(run('mode'),'loading');
  const before=run('t');
  run("start();select();press('right');loop(5000);menu('play')");
@@ -546,5 +546,51 @@ test('all identified battle/walk/guard sprites use cleaned R18 files',()=>{
    assert.ok(all.some(p=>p.endsWith('/'+name+'-r18.png')));assert.ok(!all.some(p=>p.endsWith('/'+name+'.png')));
  }
  assert.ok(run("hero.hammer[0].src.endsWith('run-06-r18.png')"));
+});
+
+
+test('Gram pickup charges combo without spending the total score; both moves alternate and energy unchanged',()=>{
+ setup();run('pickups=[{x:p.x,y:p.y,kind:"gram",age:1},{x:p.x,y:p.y,kind:"gram",age:1}];updatePickups(.01)');
+ assert.equal(run('grams'),20);assert.equal(run('comboCharge'),20);assert.equal(run('startCombo()'),true);
+ assert.equal(run('comboCharge'),0);assert.equal(run('grams'),20);assert.equal(run('p.combo.variant'),0);assert.equal(run('energy'),100);assert.equal(run('startCombo()'),false);
+ run('for(let i=0;i<32;i++)updateCombo(.05);comboCharge=20;p.cd=0;p.hurt=0');
+ assert.equal(run('startCombo()'),true);assert.equal(run('p.combo.variant'),1);assert.equal(run('comboNext'),0);assert.equal(run('comboCharge'),0);
+ run('reset()');assert.equal(run('comboCharge'),0);assert.equal(run('comboNext'),0);
+});
+test('three real combo hits strike at separate times and uppercut lifts enemies',()=>{
+ setup();run('es=[];props=[];let ce19={x:170,y:p.y,type:0,hp:145,max:145,section:0,dir:-1,cd:5,wind:0,hit:0,death:0,knock:0};es.push(ce19);comboNext=1;comboCharge=20;startCombo()');
+ run('for(let i=0;i<3;i++)updateCombo(.05)');assert.equal(run('ce19.hp'),145);
+ run('updateCombo(.10)');assert.equal(run('ce19.hp'),124);
+ run('for(let i=0;i<7;i++)updateCombo(.05)');assert.equal(run('ce19.hp'),101);
+ run('for(let i=0;i<8;i++)updateCombo(.05)');assert.equal(run('ce19.hp'),57);assert.equal(run('p.combo.hits'),3);assert.ok(run('ce19.launchTime>0'));
+ run('updateEnemy(ce19,.15)');assert.ok(run('ce19.launchY>0'));assert.equal(run('comboBanner.name'),'GRAM RISE');
+});
+test('combo cannot activate without charge or during another attack/intro/guard',()=>{
+ setup();assert.equal(run('startCombo()'),false);
+ run('comboCharge=20;attack("a")');assert.equal(run('startCombo()'),false);assert.equal(run('comboCharge'),20);
+ run('p.atk=null;p.cd=0;p.guard=true');assert.equal(run('startCombo()'),false);
+ run('p.guard=false;beginIntro("pepe")');assert.equal(run('startCombo()'),false);run('reset()');
+});
+test('dedicated training map contains scattered blue Gram and patrolling enemies; normal game reset restores campaign',()=>{
+ setup();run('setupComboTraining()');
+ assert.ok(run('training'));assert.equal(run('pickups.length'),12);assert.equal(run('es.length'),7);assert.ok(run("pickups.every(x=>x.kind==='gram')"));
+ const before=run('es[0].x');run('for(let i=0;i<20;i++)updateEnemy(es[0],.05)');assert.notEqual(run('es[0].x'),before);
+ assert.equal(run('grams'),0);run('p.x=pickups[0].x;p.y=pickups[0].y;updatePickups(.01)');assert.equal(run('comboCharge'),10);
+ run('reset()');assert.equal(run('training'),false);assert.ok(run('es.some(e=>e.type===6)'));
+});
+test('idle movements cycle plane, phone, coin and are cancelled immediately by input or attack; cosmetic coins never credit Gram',()=>{
+ setup();run('p.idleClock=0;es=[];props=[];for(let i=0;i<95;i++)update(.05)');
+ assert.equal(run('idleMotionPose(p.idleClock).kind'),'plane');
+ run('p.idleClock=12');assert.equal(run('idleMotionPose(p.idleClock).kind'),'phone');
+ run('p.idleClock=19');assert.equal(run('idleMotionPose(p.idleClock).kind'),'coin');
+ run('drawHero()');assert.equal(run('grams'),0);assert.equal(run('shots.length'),0);
+ run('keys.right=true;update(.05)');assert.equal(run('p.idleClock'),0);
+ run('keys.right=false;p.idleClock=6;attack("a");update(.05)');assert.equal(run('p.idleClock'),0);
+ run('reset()');
+});
+test('idle and uppercut atlases contain all approved separate poses; Gram colors cyan',()=>{
+ assert.equal(run('uppercutFrames.length'),3);assert.equal(run('Object.values(idleMotionFrames).flat().length'),9);
+ assert.equal(run('rewardSpecs.gram.color'), '#38baf4');
+ run('drawGramCoin(9,1);drawGramCoin(4,.2)');
 });
 console.log(results.length+' playability checks passed');

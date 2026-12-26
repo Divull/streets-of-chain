@@ -1290,6 +1290,134 @@
       "status": "R18 candidate; RGB and dimensions preserved; original retained",
       "bytes": 20510,
       "sha256": "5356b5e0a81559e42cdee686d4b6ca47238d6d5b31edee799fb95afb0601e68c"
+    },
+    {
+      "path": "assets/runtime/pavel/uppercut-01.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 14421,
+      "sha256": "4dc345996e8e177d8b737a6ec9a5b68b80ed8bcd67c982f6c840e2a88a8e2071"
+    },
+    {
+      "path": "assets/runtime/pavel/uppercut-02.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 15244,
+      "sha256": "43ce89f1803a85401c62da7cf99d8863b75bc6def94913ba8f092a76765af83a"
+    },
+    {
+      "path": "assets/runtime/pavel/uppercut-03.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 16732,
+      "sha256": "4bc4a515d172518ec1d3334c80006b4b700b2e5c6fd0dcd21c9d5ca6b96a2e89"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-plane-02.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 17162,
+      "sha256": "d2d57f285e2f91ac37a84c87e81f1e2c85a44048ed8781bab2964ca0067a9328"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-plane-01.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 15387,
+      "sha256": "6b3f63a0fc58b2e69454b1bec81a9bf39119ef3c7ffefab9d23dc479a7102e6a"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-plane-03.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 17810,
+      "sha256": "ad2a420b1f036d1434ada46c024f5c21d45a455ec6bb30e403c81c75f54680fd"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-phone-03.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 13517,
+      "sha256": "94a6d33b24eb03cdeaad6b7696d67cedbe3eed348e40745269069ff5d410eb82"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-phone-01.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 15345,
+      "sha256": "22798f4a692ba18ad794961910c8453df7fdd342b16c3d05dfc2861f180bd9ce"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-phone-02.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 13801,
+      "sha256": "84ac0ae9051915db5c67ded2671a23923f8dee939f48c3e0b70bcfc5bf1ae756"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-coin-02.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 16145,
+      "sha256": "05d180a78cdcf5bfcface93fc65769c1c989c70f2a61abc4fe4b19de0550f7e3"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-coin-03.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 16397,
+      "sha256": "409618e64c0c84cf65993c16dc43147643aa604662282e30208c684600c040b2"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-coin-01.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 16226,
+      "sha256": "37f0072fcc3d01a8dce1ccaec9386ab813c8a138362eacd40664324134a86032"
+    },
+    {
+      "path": "assets/references/generated/pavel-uppercut-r19.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 739605,
+      "sha256": "708a2c523cf9a456c9f63c72b66364de88434afeb72ab62dd143806e92decc30"
+    },
+    {
+      "path": "assets/references/generated/pavel-idle-plane-r19.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 778001,
+      "sha256": "1d714cf2e4822ce190d524915c4cd058571115dff3170e4166dd655994317a68"
+    },
+    {
+      "path": "assets/references/generated/pavel-idle-coin-r19.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 934089,
+      "sha256": "41d0547c84b479a103438a25b9e77d5f76cef0bbaafdda8211c38dd4490b800f"
+    },
+    {
+      "path": "assets/references/generated/pavel-idle-phone-r19.png",
+      "kind": "R19 approved ImageGen animation concept",
+      "source": "User-approved GRAM RISE and idle motion previews; transparent source strips retained",
+      "status": "R19 test",
+      "bytes": 730122,
+      "sha256": "2f8efb764d9b74920a3ce30b0b6187ed277f6ee0d8ba44826f29ac8d721cddd8"
     }
   ]
 }

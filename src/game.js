@@ -10,62 +10,62 @@ const FRAMES = {
     "../assets/runtime/pavel/idle-07-r17.png"
   ],
   "walk": [
-    "../assets/runtime/pavel/walk-01.png",
-    "../assets/runtime/pavel/walk-02.png",
-    "../assets/runtime/pavel/walk-03.png",
-    "../assets/runtime/pavel/walk-04.png",
-    "../assets/runtime/pavel/walk-06.png",
+    "../assets/runtime/pavel/walk-01-r18.png",
+    "../assets/runtime/pavel/walk-02-r18.png",
+    "../assets/runtime/pavel/walk-03-r18.png",
+    "../assets/runtime/pavel/walk-04-r18.png",
+    "../assets/runtime/pavel/walk-06-r18.png",
     "../assets/runtime/pavel/idle-08-r17.png"
   ],
   "run": [
-    "../assets/runtime/pavel/walk-07.png",
+    "../assets/runtime/pavel/walk-07-r18.png",
     "../assets/runtime/pavel/run-01.png",
     "../assets/runtime/pavel/run-05.png",
-    "../assets/runtime/pavel/walk-06.png"
+    "../assets/runtime/pavel/walk-06-r18.png"
   ],
   "punch": [
-    "../assets/runtime/pavel/punch-01.png",
-    "../assets/runtime/pavel/punch-02.png",
-    "../assets/runtime/pavel/punch-03.png",
-    "../assets/runtime/pavel/punch-04.png",
-    "../assets/runtime/pavel/punch-05.png"
+    "../assets/runtime/pavel/punch-01-r18.png",
+    "../assets/runtime/pavel/punch-02-r18.png",
+    "../assets/runtime/pavel/punch-03-r18.png",
+    "../assets/runtime/pavel/punch-04-r18.png",
+    "../assets/runtime/pavel/punch-05-r18.png"
   ],
   "kick": [
     "../assets/runtime/pavel/punch-06.png",
     "../assets/runtime/pavel/kick-01.png",
     "../assets/runtime/pavel/kick-02.png",
-    "../assets/runtime/pavel/kick-03.png",
-    "../assets/runtime/pavel/kick-04.png",
-    "../assets/runtime/pavel/kick-05.png"
+    "../assets/runtime/pavel/kick-03-r18.png",
+    "../assets/runtime/pavel/kick-04-r18.png",
+    "../assets/runtime/pavel/kick-05-r18.png"
   ],
   "special": [
-    "../assets/runtime/pavel/special-01.png",
-    "../assets/runtime/pavel/special-02.png",
-    "../assets/runtime/pavel/special-04.png",
-    "../assets/runtime/pavel/special-01.png"
+    "../assets/runtime/pavel/special-01-r18.png",
+    "../assets/runtime/pavel/special-02-r18.png",
+    "../assets/runtime/pavel/special-04-r18.png",
+    "../assets/runtime/pavel/special-01-r18.png"
   ],
   "hammer": [
-    "../assets/runtime/pavel/run-06.png",
+    "../assets/runtime/pavel/run-06-r18.png",
     "../assets/runtime/pavel/punch-06.png",
-    "../assets/runtime/pavel/punch-03.png",
-    "../assets/runtime/pavel/kick-04.png",
-    "../assets/runtime/pavel/punch-05.png"
+    "../assets/runtime/pavel/punch-03-r18.png",
+    "../assets/runtime/pavel/kick-04-r18.png",
+    "../assets/runtime/pavel/punch-05-r18.png"
   ],
   "hurt": [
-    "../assets/runtime/pavel/special-05.png",
-    "../assets/runtime/pavel/hurt-01.png",
-    "../assets/runtime/pavel/hurt-02.png"
+    "../assets/runtime/pavel/special-05-r18.png",
+    "../assets/runtime/pavel/hurt-01-r18.png",
+    "../assets/runtime/pavel/hurt-02-r18.png"
   ],
   "fall": [
-    "../assets/runtime/pavel/hurt-03.png",
+    "../assets/runtime/pavel/hurt-03-r18.png",
     "../assets/runtime/pavel/fall-01.png",
     "../assets/runtime/pavel/fall-02.png"
   ],
   "jump": [
-    "../assets/runtime/pavel/fall-03.png",
+    "../assets/runtime/pavel/fall-03-r18.png",
     "../assets/runtime/pavel/jump-01.png",
     "../assets/runtime/pavel/jump-02.png",
-    "../assets/runtime/pavel/jump-03.png"
+    "../assets/runtime/pavel/jump-03-r18.png"
   ]
 };
 const $=s=>document.querySelector(s),c=$('#c'),g=c.getContext('2d');g.imageSmoothingEnabled=false;// Network builds must not enter the game while its visual assets are missing.
@@ -311,7 +311,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(!visualAssetsReady){advanceAssetGate();return}if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r17';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r18';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
@@ -893,6 +893,48 @@ function approvedRayPose(index,time,restrained=false){
   return {length:1+.105*Math.sin(time*3.8+phase)+.024*Math.sin(time*6.1+phase*.65),
           sway:.028*Math.sin(time*3.2+phase+1.1)};
 }
+// Eye interior tracing in half-size coordinates of the approved 768×512
+// runtime sprite. The original brow, lids, silhouette and mouth stay untouched.
+// Each eye follows the player from its own asymmetric safe range.
+const approvedEyes=[
+  {outline:[[333,231],[337,235],[343,241],[349,247],[356,253],[361,256],[357,262],[351,266],[344,267],[337,263],[332,256],[330,249],[330,242],[331,236]],
+   old:[336.1,246.3,6.1,7.0],left:[336.1,246.3],right:[350.8,256.3],radius:[3.7,4.8]},
+  {outline:[[378,256],[385,251],[394,245],[405,239],[416,232],[426,226.8],[431,230],[435,237],[435,244],[432,253],[426,261],[418,266],[408,270],[398,271],[389,268],[382,262]],
+   old:[386.0,254.7,6.9,6.7],left:[386.5,255.2],right:[424.5,242.8],radius:[4.5,5.0]}
+];
+function approvedEyePath(ctx,e){
+  ctx.beginPath();e.outline.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+}
+function approvedGaze(b,player=p){
+  const dx=Number.isFinite(b.x)&&Number.isFinite(player?.x)?player.x-b.x:(b.dir||-1)*160;
+  // Target actual visual player position; locked attack direction cannot freeze gaze.
+  const side=clamp(dx/115,-1,1),k=(side+1)/2;
+  const dy=Number.isFinite(b.y)&&Number.isFinite(player?.y)?((player.y-(player.z||0)-88)-(b.y-105)):0;
+  const vertical=clamp(dy/65,-1,1);
+  return approvedEyes.map(e=>({x:e.left[0]+(e.right[0]-e.left[0])*k,y:e.left[1]+(e.right[1]-e.left[1])*k+vertical*2.6}));
+}
+function clearApprovedPupils(ctx,iw,ih){
+  ctx.save();ctx.scale(iw/768,ih/512);
+  for(const e of approvedEyes){
+    ctx.save();approvedEyePath(ctx,e);ctx.clip();
+    const [x,y,rx,ry]=e.old;
+    // Restore the warm off-white under each old pupil without touching black lids.
+    const shade=ctx.createLinearGradient(0,y-ry,0,y+ry);
+    shade.addColorStop(0,'#f4e9ed');shade.addColorStop(.52,'#eddee5');shade.addColorStop(1,'#e9dce2');
+    ctx.fillStyle=shade;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }ctx.restore();
+}
+function drawApprovedGaze(b,w,h,baseY){
+  const gaze=approvedGaze(b);
+  g.save();g.translate(-w/2,baseY);g.scale(w/768,h/512);
+  approvedEyes.forEach((e,i)=>{
+    g.save();approvedEyePath(g,e);g.clip();
+    const {x,y}=gaze[i], [rx,ry]=e.radius;
+    g.fillStyle='#151317';g.beginPath();g.ellipse(x,y,rx+.45,ry+.4,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#020204';g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.fill();
+    g.restore();
+  });g.restore();
+}
 let approvedLayers=null;
 function approvedLayerPath(ctx,polygon,iw,ih){
   polygon.forEach(([x,y],i)=>(i?ctx.lineTo(x*iw/1536,y*ih/1024):ctx.moveTo(x*iw/1536,y*ih/1024)));ctx.closePath();
@@ -927,7 +969,7 @@ function approvedMasks(im){
     bc.beginPath();approvedLayerPath(bc,a.mask,iw,ih);bc.fill();bc.restore();
     return {layer,x,y,rw,rh};
   });
-  bc.globalCompositeOperation='source-over';approvedLayers={image:im,body,arms,rays};
+  bc.globalCompositeOperation='source-over';clearApprovedPupils(bc,iw,ih);approvedLayers={image:im,body,arms,rays};
   return approvedLayers;
 }
 function approvedArmMotion(b,a,u,w,h,restrained=false,poseTime=t){
@@ -974,7 +1016,7 @@ function drawApprovedClaude(b,im,poseTime=t,dimensions=null){
     g.translate(-rx,-ry);
     g.drawImage(r.layer,-w/2+r.x*w/iw,baseY+r.y*h/ih,r.rw*w/iw,r.rh*h/ih);g.restore();
   });
-  g.drawImage(layers.body,-w/2,baseY,w,h);g.restore();
+  g.drawImage(layers.body,-w/2,baseY,w,h);drawApprovedGaze(b,w,h,baseY);g.restore();
 }
 function victoryPose(remaining,restrained=false){
   const elapsed=clamp(CLAUDE_OUTRO_SECONDS-remaining,0,CLAUDE_OUTRO_SECONDS);

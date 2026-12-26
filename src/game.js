@@ -75,14 +75,17 @@ const claudeForms=[
   {name:'Классический',img:claudeImg},
   {name:'A · Лучи',img:images(["../assets/runtime/enemies/claude-01-r12.webp"])[0]},
   {name:'B · Иконка',img:images(["../assets/runtime/enemies/claude-02-r12.webp"])[0]},
-  {name:'C · Энергия',img:images(["../assets/runtime/enemies/claude-03-r12.webp"])[0]}
+  {name:'C · Энергия',img:images(["../assets/runtime/enemies/claude-03-r12.webp"])[0]},
+  {name:'D · Иконка · асимметрия',img:images(["../assets/runtime/enemies/claude-04-r13.webp"])[0]}
 ];
 const clawdImg=images(["../assets/runtime/enemies/clawd-r12.webp"])[0];
-const CLAUDE_DEFAULT_SKIN=2;
+const CLAUDE_DEFAULT_SKIN=4;
+const CLAUDE_SKIN_REVISION=13;
 function normalizeClaudeSkin(value){return Number.isInteger(value)&&value>=0&&value<claudeForms.length?value:CLAUDE_DEFAULT_SKIN}
+function migrateClaudeSkin(value,revision){return revision!==CLAUDE_SKIN_REVISION&&value===2?CLAUDE_DEFAULT_SKIN:normalizeClaudeSkin(value)}
 function activeClaudeImage(skin){const image=claudeForms[normalizeClaudeSkin(skin)].img;return image?.naturalWidth&&image?.naturalHeight?image:claudeImg}
 
-let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=normalizeClaudeSkin(settings.claudeSkin);function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
+let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
 let ac;
 const finalMusicSrc="../assets/music/Final_Resistance_Game_Mix.mp3";
 const musicTracks={
@@ -158,10 +161,10 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
   if (j !== N-1) props.push({x:j*L+815,y:354,kind:(j+1)%2,hp:2,drop:['health','energy','gram'][j%3]});
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
-function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r12';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,[1,2,3,4,0].indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r13';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
-  menuItems=[...([1,2,3,0].map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;save();reset();spawnBoss();menu('play')},i])),
+  menuItems=[...([1,2,3,4,0].map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
     ['Назад',()=>menu('menu')]];
 }else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';

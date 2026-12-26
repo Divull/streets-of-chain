@@ -67,7 +67,14 @@ html,body,body *,body *::before,body *::after{
  #panel small{font-size:10px}
 }
 
-@media(orientation:landscape) and (max-height:380px){
+@media(orientation:landscape) and (max-height:600px){
  #panel.claude-form-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7px}
  #panel.claude-form-panel h1,#panel.claude-form-panel p,#panel.claude-form-panel small,#panel.claude-form-panel>div,#panel.claude-form-panel>button:nth-of-type(n+5){grid-column:1/-1}
+}
+@media(orientation:landscape) and (max-height:380px){
+ #panel.claude-form-panel{padding:5px 10px}
+ #panel.claude-form-panel h1{font-size:18px}
+ #panel.claude-form-panel p{margin:3px 0}
+ #panel.claude-form-panel .form-option{font-size:12px;gap:8px;min-height:30px;padding-block:2px}
+ #panel.claude-form-panel small{line-height:1.15}
 }

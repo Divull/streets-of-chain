@@ -906,6 +906,22 @@
       "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
       "bytes": 8044,
       "sha256": "d01533b9dee065e2a501ebcae9e68659256400cff34a02571eb34055f5835626"
+    },
+    {
+      "path": "assets/references/generated/claude-04-r13.png",
+      "kind": "generated source crop",
+      "source": "ImageGen, generated variant inspired by original app icon irregular alternating spoke geometry; no original app image embedded",
+      "status": "TEST 05B R13 candidate; new default D, all earlier versions retained",
+      "bytes": 309013,
+      "sha256": "5cb27f071ce22ff0b07241c63801de2868da20a85ba07b4b1778d8bfd2e1275c"
+    },
+    {
+      "path": "assets/runtime/enemies/claude-04-r13.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/claude-04-r13.png (proportional downscale; alpha preserved; lossless WebP)",
+      "status": "TEST 05B R13 candidate; new default D, all earlier versions retained",
+      "bytes": 179242,
+      "sha256": "fbb1b01ad04bb3afd6d71ded4a84f0627101d91ce7fb7679d464da14f10f8931"
     }
   ]
 }

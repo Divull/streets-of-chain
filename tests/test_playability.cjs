@@ -295,11 +295,11 @@ test('bridge panorama renders full size without replacing weather or combat',()=
  assert.deepEqual(calls[0].slice(1),[0,0,960,420]);assert.equal(run('JSON.stringify({p,boss})'),before);
 });
 
-test('Claude has three independently selectable faceless designs and a Classic fallback',()=>{
- setup();assert.equal(run('claudeForms.length'),4);
- assert.equal(run('CLAUDE_DEFAULT_SKIN'),2);assert.equal(run('normalizeClaudeSkin(999)'),2);
- assert.equal(run('new Set(claudeForms.map(form=>form.img)).size'),4);
- run("menu('claudeForms')");assert.equal(run('menuItems.length'),6);
+test('Claude has four independently selectable faceless designs and a Classic fallback',()=>{
+ setup();assert.equal(run('claudeForms.length'),5);
+ assert.equal(run('CLAUDE_DEFAULT_SKIN'),4);assert.equal(run('normalizeClaudeSkin(999)'),4);assert.equal(run('migrateClaudeSkin(2,0)'),4);assert.equal(run('migrateClaudeSkin(2,13)'),2);assert.equal(run('migrateClaudeSkin(1,0)'),1);
+ assert.equal(run('new Set(claudeForms.map(form=>form.img)).size'),5);
+ run("menu('claudeForms')");assert.equal(run('menuItems.length'),7);
  run('menuItems[0][1]()');assert.equal(run('boss.skin'),1);assert.equal(run('settings.claudeSkin'),1);
  run('settings.claudeSkin=3');assert.equal(run('boss.skin'),1);
  run('finishIntro();spawnBoss(false)');assert.equal(run('boss.skin'),3);
@@ -337,7 +337,15 @@ test('Claude victory shrinks, crossfades to Clawd, allows local gentle glow only
  assert.equal(run('score'),1510);
 });
 test('dedicated transformation preview uses the same lethal hit and works from menu',()=>{
- setup();run("settings.claudeSkin=2;menu('claudeForms');menuItems[4][1]()");
- assert.equal(run('mode'),'play');assert.equal(run('boss.skin'),2);assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
+ setup();run("settings.claudeSkin=4;menu('claudeForms');menuItems[5][1]()");
+ assert.equal(run('mode'),'play');assert.equal(run('boss.skin'),4);assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
+});
+
+test('new default asymmetric D is selectable, disposable tests retain other choices',()=>{
+ setup();run('settings.claudeSkin=4;menu("claudeForms")');assert.equal(run('selection'),3);
+ assert.ok(run('menuItems[3][0].includes("асимметрия")'));
+ run('menuItems[3][1]()');assert.equal(run('boss.skin'),4);assert.equal(run('activeClaudeImage(4)===claudeForms[4].img'),true);
+ run('finishIntro();hitBoss(boss.max);for(let i=0;i<90;i++)if(mode==="play")update(.05)');
+ assert.equal(run('mode'),'win');assert.equal(run('bossDone'),true);
 });
 console.log(results.length+' playability checks passed');

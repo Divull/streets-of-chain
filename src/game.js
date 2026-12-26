@@ -741,6 +741,24 @@ function victoryPose(remaining,restrained=false){
   const flash=restrained?0:Math.max(0,Math.sin(Math.PI*clamp((elapsed-1.23)/.66,0,1)))*.32;
   return {elapsed,shrink,mix,scale:restrained?1:.98-.80*shrink,hop,flash,shadow:48*(1-(restrained?mix:shrink))+13*(restrained?mix:shrink)};
 }
+// Momentary expressions only while the existing pet emergence hop is playing.
+function clawdExpression(elapsed,restrained=false){
+  if(restrained)return 'neutral';
+  if(elapsed>=1.84&&elapsed<2.14)return 'surprise';
+  if(elapsed>=2.23&&elapsed<2.61)return 'smile';
+  return 'neutral';
+}
+function drawClawdExpression(W,H,expression){
+  if(expression==='neutral')return;
+  // Position on the approved image's front plane, centered between the eyes.
+  const x=Math.round(-W*.029),y=Math.round(-H*.50),unit=Math.max(1,Math.round(W*.032));
+  const ink='#09090b';
+  if(expression==='surprise')rect(x-unit,y-unit,unit*2,unit*2,ink);
+  if(expression==='smile'){
+    rect(x-unit*2,y-unit,unit,unit,ink);rect(x+unit,y-unit,unit,unit,ink);
+    rect(x-unit,y,unit*2,unit,ink);
+  }
+}
 // A deliberate fold/shrink, one small local glow, then a square pixel pet.
 // Keep the glowing transition behind, not over, the pet's readable silhouette.
 function drawClaudeVictory(b,im){
@@ -760,7 +778,8 @@ function drawClaudeVictory(b,im){
   if(pose.mix>0&&clawdImg.naturalWidth){
     const H=Math.min(36,56*clawdImg.naturalHeight/clawdImg.naturalWidth),W=H*clawdImg.naturalWidth/clawdImg.naturalHeight;
     g.save();g.globalAlpha=pose.mix;g.translate(0,-pose.hop);
-    g.drawImage(clawdImg,-W/2,-H,W,H);g.restore();
+    g.drawImage(clawdImg,-W/2,-H,W,H);
+    drawClawdExpression(W,H,clawdExpression(pose.elapsed,restrained));g.restore();
     if(pose.mix>.8)text('CLAWD',-19,-H-pose.hop-13,'#ffd3ad',12);
   }
 }

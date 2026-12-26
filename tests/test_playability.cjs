@@ -372,4 +372,20 @@ test('approved F uses two separate texture masks, pinned roots, directional stri
 test('R14 victory uses the corrected square pet asset',()=>{
  assert.ok(run("clawdImg.src.endsWith('clawd-square-r14.webp')"));
 });
+test('Clawd surprise and smile are brief pixel mouths only during emergence; neutral and reduced-motion remain mouthless',()=>{
+ assert.equal(run('clawdExpression(1.80)'), 'neutral');
+ assert.equal(run('clawdExpression(1.92)'), 'surprise');
+ assert.equal(run('clawdExpression(2.30)'), 'smile');
+ assert.equal(run('clawdExpression(2.65)'), 'neutral');
+ assert.equal(run('clawdExpression(4.25)'), 'neutral');
+ assert.equal(run('clawdExpression(2,true)'), 'neutral');
+ assert.equal(run('clawdExpression(2.4,true)'), 'neutral');
+ const oldRect=ctx.fillRect,calls=[];ctx.fillRect=(...a)=>calls.push(a);
+ try{
+   run('drawClawdExpression(54,36,"neutral")');assert.equal(calls.length,0);
+   run('drawClawdExpression(54,36,"surprise")');assert.equal(calls.length,1);assert.deepEqual(calls[0],[-4,-20,4,4]);
+   calls.length=0;run('drawClawdExpression(54,36,"smile")');assert.equal(calls.length,3);assert.deepEqual(calls[2],[-4,-18,4,2]);
+   calls.length=0;run('drawClawdExpression(54,36,"neutral")');assert.equal(calls.length,0);
+ }finally{ctx.fillRect=oldRect;}
+});
 console.log(results.length+' playability checks passed');

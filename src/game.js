@@ -68,7 +68,59 @@ const FRAMES = {
     "../assets/runtime/pavel/jump-03.png"
   ]
 };
-const $=s=>document.querySelector(s),c=$('#c'),g=c.getContext('2d');g.imageSmoothingEnabled=false;const images=a=>a.map(s=>{const i=new Image;i.src=s;return i});const hero=Object.fromEntries(Object.entries(FRAMES).map(([k,v])=>[k,images(v)]));const BG=["../assets/runtime/backgrounds/section-01.webp", "../assets/runtime/backgrounds/section-02.webp", "../assets/runtime/backgrounds/section-03.webp", "../assets/runtime/backgrounds/section-04.webp", "../assets/runtime/backgrounds/section-05.webp", "../assets/runtime/backgrounds/section-06.webp", "../assets/runtime/backgrounds/section-07.webp", "../assets/runtime/backgrounds/section-08.webp"],SP=["../assets/runtime/enemies/enemy-01.webp", "../assets/runtime/enemies/enemy-02.webp", "../assets/runtime/enemies/enemy-03.webp", "../assets/runtime/enemies/enemy-04.webp", "../assets/runtime/enemies/enemy-05.webp", "../assets/runtime/enemies/enemy-06.webp", "../assets/runtime/enemies/enemy-07.webp"];const bg=images(BG),sp=images(SP),claudeImg=new Image();claudeImg.src="../assets/references/characters/claude-v034.png";
+const $=s=>document.querySelector(s),c=$('#c'),g=c.getContext('2d');g.imageSmoothingEnabled=false;// Network builds must not enter the game while its visual assets are missing.
+const visualAssets=new Map();
+let visualAssetsReady=false, loadingFingerprint='', loadingStarted=performance.now();
+function visualAsset(src){
+  if(visualAssets.has(src))return visualAssets.get(src).image;
+  const image=new Image(),entry={src,image,failed:false,attempt:0};
+  visualAssets.set(src,entry);
+  image.onload=()=>{entry.failed=false};
+  image.onerror=()=>{entry.failed=true};
+  image.src=src;
+  return image;
+}
+const images=a=>a.map(visualAsset);
+function imageReady(image){return image.complete!==false&&image.naturalWidth>0&&image.naturalHeight>0}
+function visualAssetStatus(){
+  let ready=0,failed=0;
+  for(const entry of visualAssets.values()){
+    if(imageReady(entry.image))ready++;
+    else if(entry.failed||(entry.image.complete===true&&!entry.image.naturalWidth))failed++;
+  }
+  return {ready,failed,total:visualAssets.size};
+}
+function retryVisualAssets(includePending=false){
+  loadingStarted=performance.now();loadingFingerprint='';
+  for(const entry of visualAssets.values()){
+    if(imageReady(entry.image))continue;
+    const failed=entry.failed||(entry.image.complete===true&&!entry.image.naturalWidth);
+    if(!failed&&!includePending)continue;
+    entry.failed=false;entry.attempt++;
+    const src=entry.src;
+    entry.image.src=src.startsWith('data:')?src:src+(src.includes('?')?'&':'?')+'assetRetry='+Date.now()+'-'+entry.attempt;
+  }
+}
+function renderAssetLoading(status){
+  const slow=performance.now()-loadingStarted>45000;
+  const fingerprint=[status.ready,status.failed,status.total,slow].join(':');
+  if(loadingFingerprint===fingerprint)return;
+  loadingFingerprint=fingerprint;
+  const panel=$('#panel');
+  panel.className='asset-loading-panel';
+  panel.innerHTML='<h1>STREETS OF CHAIN</h1><p>Загрузка игровых ресурсов</p><progress aria-label="Загрузка изображений" max="'+status.total+'" value="'+status.ready+'"></progress><p role="status">'+status.ready+' / '+status.total+' · '+Math.floor(status.ready/status.total*100)+'%</p><small>'+(status.failed?'Не загрузилось: '+status.failed+'. Повтори загрузку недостающих изображений.':slow?'Соединение медленное. Дождись загрузки или повтори недостающие файлы.':'Игра начнётся только после загрузки всех изображений.')+'</small>';
+  if(status.failed||slow){const retry=document.createElement('button');retry.textContent='Повторить недостающие';retry.onclick=()=>{retryVisualAssets(slow);};panel.append(retry)}
+}
+function advanceAssetGate(){
+  if(visualAssetsReady)return true;
+  const status=visualAssetStatus();
+  if(status.total>0&&status.ready===status.total){
+    visualAssetsReady=true;musicPlayer.preload='auto';menu('menu');return true;
+  }
+  mode='loading';menuItems=[];keys={};stickX=stickY=0;$('#overlay').style.display='grid';
+  renderAssetLoading(status);return false;
+}
+const hero=Object.fromEntries(Object.entries(FRAMES).map(([k,v])=>[k,images(v)]));const BG=["../assets/runtime/backgrounds/section-01.webp", "../assets/runtime/backgrounds/section-02.webp", "../assets/runtime/backgrounds/section-03.webp", "../assets/runtime/backgrounds/section-04.webp", "../assets/runtime/backgrounds/section-05.webp", "../assets/runtime/backgrounds/section-06.webp", "../assets/runtime/backgrounds/section-07.webp", "../assets/runtime/backgrounds/section-08.webp"],SP=["../assets/runtime/enemies/enemy-01.webp", "../assets/runtime/enemies/enemy-02.webp", "../assets/runtime/enemies/enemy-03.webp", "../assets/runtime/enemies/enemy-04.webp", "../assets/runtime/enemies/enemy-05.webp", "../assets/runtime/enemies/enemy-06.webp", "../assets/runtime/enemies/enemy-07.webp"];const bg=images(BG),sp=images(SP),claudeImg=visualAsset("../assets/references/characters/claude-v034.png");
 // Original character remains selectable. New icon-inspired variants are
 // faceless and use a texture-only tentacle animation rather than added eyes/mouth.
 const claudeForms=[
@@ -100,9 +152,9 @@ const musicTracks={
 };
 // Reuse one media element: Safari grants autoplay permission per element,
 // so creating a separate one for the boss can leave the battle silent.
-const musicPlayer=new Audio(finalMusicSrc);
+const musicPlayer=new Audio();musicPlayer.preload="none";musicPlayer.src=finalMusicSrc;
 musicPlayer.id="game-music";musicPlayer.hidden=true;document.body.append(musicPlayer);
-musicPlayer.loop=true;musicPlayer.preload="auto";musicPlayer.volume=musicTracks.street.volume;
+musicPlayer.loop=true;musicPlayer.volume=musicTracks.street.volume;
 let musicKey='street', musicNeedsGesture=false;
 const fightVoiceSrc="../assets/music/Fight_Announcer_Original.mp3";
 let fightVoiceBuffer=null,fightVoiceLoading=null,fightVoiceSource=null;
@@ -220,7 +272,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
   if (j !== N-1) props.push({x:j*L+815,y:354,kind:(j+1)%2,hp:2,drop:['health','energy','gram'][j%3]});
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
-function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
+function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(!visualAssetsReady){advanceAssetGate();return}if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
 function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r15';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
@@ -231,9 +283,9 @@ if(mode==='win'&&bossDone&&clawdImg.naturalWidth){const pet=document.createEleme
 menuItems.forEach(([label,fn,art],i)=>{let b=document.createElement('button');b.textContent=label;
 if(art!==undefined){const thumb=document.createElement('img');thumb.src=(art==='pet'?clawdImg:claudeForms[art].img).src;thumb.alt='';thumb.className='form-thumb';b.classList?.add('form-option');b.append(thumb)}
 b.className=(art!==undefined?'form-option ':'')+(i===selection?'selected':'');b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
-function select(){if((boss?.dying||fightCue)&&mode==='play')return;if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if((boss?.dying||fightCue)&&mode==='play')return;if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
+function select(){if(!visualAssetsReady)return;if((boss?.dying||fightCue)&&mode==='play')return;if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){if(!visualAssetsReady)return;audio();if((boss?.dying||fightCue)&&mode==='play')return;if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
 function jump(){if(mode!=='play'||intro||fightCue||boss?.dying||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
-function press(k){if((boss?.dying||fightCue)&&mode==='play')return;if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){if(intro||fightCue||boss?.dying)return;let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
+function press(k){if(!visualAssetsReady)return;if((boss?.dying||fightCue)&&mode==='play')return;if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){if(intro||fightCue||boss?.dying)return;let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
 let gp={},padName='';
 function hold(k,v){if(v&&!gp[k])press(k);else if(!v&&gp[k])release(k);gp[k]=v}
 function padReleaseAll(){for(let k of ['left','right','up','down','a','b','x','y','run'])if(gp[k])release(k);gp={}}
@@ -1679,4 +1731,4 @@ function draw() {
   if(intro)drawIntro();
   else if(fightCue)drawFightCue();
 }
-let last=0;function loop(n){let dt=Math.min(.05,(n-last)/1000||0);last=n;pollPad();if(mode==='play')update(dt);else if(mode==='lose')p.at+=dt;draw();requestAnimationFrame(loop)}menu('menu');requestAnimationFrame(loop);
+let last=0;function loop(n){let dt=Math.min(.05,(n-last)/1000||0);last=n;if(!advanceAssetGate()){requestAnimationFrame(loop);return}pollPad();if(mode==='play')update(dt);else if(mode==='lose')p.at+=dt;draw();requestAnimationFrame(loop)}advanceAssetGate();requestAnimationFrame(loop);

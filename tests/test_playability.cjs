@@ -447,4 +447,24 @@ test('original FIGHT voice is gated by the unlocked FX context, once per encount
 test('enemy attack windup renders with valid canvas ellipse signature',()=>{
  setup();run("for(const e of es){e.wind=0.5;drawEnemy(e)}");
 });
+test('startup waits for every required visual and cannot start combat prematurely',()=>{
+ run("for(const entry of visualAssets.values()){entry.image.naturalWidth=100;entry.image.naturalHeight=100;entry.image.complete=true;entry.failed=false;} visualAssetsReady=false;loadingFingerprint='';const slowEntry=visualAssets.values().next().value;slowEntry.image.complete=false;slowEntry.image.naturalWidth=0;slowEntry.image.naturalHeight=0;advanceAssetGate()");
+ assert.equal(run('visualAssets.size'),76);
+ assert.equal(run('visualAssetStatus().ready'),75);
+ assert.equal(run('mode'),'loading');
+ const before=run('t');
+ run("start();select();press('right');loop(5000);menu('play')");
+ assert.equal(run('mode'),'loading');assert.equal(run('t'),before);assert.equal(run('keys.right'),undefined);
+ run("slowEntry.image.complete=true;slowEntry.image.naturalWidth=100;slowEntry.image.naturalHeight=100;advanceAssetGate()");
+ assert.equal(run('visualAssetsReady'),true);assert.equal(run('mode'),'menu');assert.equal(run('musicPlayer.preload'),'auto');
+ run("menu('play')");assert.equal(run('mode'),'play');
+});
+test('failed image reloads individually without discarding successful assets',()=>{
+ run("visualAssetsReady=false;const brokenEntry=Array.from(visualAssets.values())[1];brokenEntry.image.complete=true;brokenEntry.image.naturalWidth=0;brokenEntry.image.naturalHeight=0;brokenEntry.failed=true;advanceAssetGate()");
+ assert.equal(run('visualAssetStatus().failed'),1);assert.equal(run('mode'),'loading');
+ const before=run('slowEntry.image.src');run('retryVisualAssets()');
+ assert.equal(run('brokenEntry.attempt'),1);assert.ok(run("brokenEntry.image.src.includes('assetRetry=')"));assert.equal(run('slowEntry.image.src'),before);
+ run("brokenEntry.image.complete=true;brokenEntry.image.naturalWidth=100;brokenEntry.image.naturalHeight=100;brokenEntry.image.onload();advanceAssetGate()");
+ assert.equal(run('visualAssetsReady'),true);assert.equal(run('mode'),'menu');
+});
 console.log(results.length+' playability checks passed');

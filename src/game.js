@@ -129,6 +129,112 @@ const idleMotionFrames={
  phone:images(["../assets/runtime/pavel/idle-phone-01.png","../assets/runtime/pavel/idle-phone-02.png","../assets/runtime/pavel/idle-phone-03.png"]),
  coin:images(["../assets/runtime/pavel/idle-coin-01.png","../assets/runtime/pavel/idle-coin-02.png","../assets/runtime/pavel/idle-coin-03.png"])
 };
+// R20: reversible, per-pose local render deformation. Source sprite pixels,
+// frame dimensions, hand/foot anchors, timing, and hitboxes remain untouched.
+// Landmarks are measured from the original contact sheets (210x205 fit).
+// Each entry: torso centre; near arm shoulder/elbow/wrist; far arm when visible.
+const pavelLeanLandmarks=[
+ [[60,91],[37,77,26,103,30,126],[81,77,87,103,94,126]],
+ [[292,91],[274,77,264,102,265,127],[314,77,322,104,331,125]],
+ [[519,89],[490,77,481,101,487,126],[542,77,548,101,552,124]],
+ [[752,89],[724,77,715,102,720,125],[773,77,779,101,784,125]],
+ [[985,91],[967,77,955,102,964,125],[1012,77,1018,103,1025,127]],
+ [[1211,91],[1189,77,1180,103,1184,125],[1231,76,1239,104,1247,127]],
+ [[59,340],[36,327,24,352,30,378],[80,327,86,351,95,377]],
+ [[306,340],[302,329,288,350,305,380],[314,344,319,364,327,381]],
+ [[541,340],[534,328,525,355,539,386]],
+ [[760,340],[758,327,751,351,783,371],[739,345,735,366,741,377]],
+ [[993,340],[982,327,969,351,966,382],[1002,343,1002,365,1014,376]],
+ [[1220,340],[1210,327,1205,349,1238,366],[1191,343,1188,366,1189,378]],
+ [[88,597],[84,577,76,603,94,636],[62,598,59,620,61,632]],
+ [[344,589],[345,567,314,581,295,606],[373,586,376,605,384,610]],
+ [[565,596],[563,571,535,580,518,608],[592,586,590,608,620,607]],
+ [[779,595],[773,571,762,591,785,612],[802,583,799,600,819,587]],
+ [[997,591],[972,574,966,595,993,601],[1022,581,1038,600,1040,584]],
+ [[1222,593],[1195,573,1189,595,1208,599],[1243,571,1271,572,1303,575]],
+ [[74,100],[80,73,112,74,156,75],[48,76,39,95,47,101]],
+ [[315,101],[290,78,277,94,297,101],[335,87,346,98,367,92]],
+ [[543,102],[527,77,517,97,555,104],[565,87,573,102,589,106]],
+ [[755,101],[717,78,710,99,727,109],[775,78,789,98,784,81]],
+ [[983,102],[952,76,946,96,962,111],[1001,75,1003,87,1016,70]],
+ [[1212,103],[1180,78,1172,96,1197,105],[1230,84,1236,91,1237,73]],
+ [[52,354],[28,327,23,345,54,349],[67,327,71,343,60,342]],
+ [[314,351],[300,326,293,345,338,354],[286,341,282,348,285,354]],
+ [[539,348],[514,327,507,347,548,346],[553,328,573,353,560,338]],
+ [[768,351],[742,328,736,351,773,346],[788,337,790,356,804,358]],
+ [[991,350],[969,327,960,353,1009,351]],
+ [[1220,350],[1183,327,1181,355,1231,357]],
+ [[68,601],[37,577,34,598,61,597],[89,578,105,599,101,580]],
+ [[294,591],[264,577,253,600,254,628],[316,574,333,594,345,609]],
+ [[535,591],[498,582,497,604,515,621],[548,569,569,584,588,595]],
+ [[753,588],[727,581,722,608,750,613],[764,567,793,579,819,586]],
+ [[1009,586],[982,568,999,624,1048,690]],
+ [[1240,601],[1254,555,1245,596,1269,629],[1307,587,1324,611,1358,624]],
+ [[143,56],[149,58,126,64,158,67]],
+ [[294,92],[278,77,263,102,263,125],[330,90,330,118,343,119]],
+ [[527,94],[507,78,487,102,484,126],[546,88,543,115,551,115]],
+ [[754,94],[738,79,725,86,704,94],[775,94,787,119,805,133]],
+ [[984,95],[972,78,956,93,959,126],[1010,91,1017,113,1035,132]],
+ [[1241,100],[1218,85,1192,102,1213,127],[1280,89,1288,114,1290,96]],
+ [[72,355],[80,335,98,347,130,321],[55,336,53,351,55,361]],
+ [[302,350],[283,335,273,351,282,360],[326,326,342,312,338,284]],
+ [[527,347],[502,328,496,348,520,344],[543,334,550,350,546,339]],
+ [[752,347],[726,330,714,353,747,358],[773,330,783,350,797,323]],
+ [[984,347],[955,330,943,356,945,385],[999,331,1019,340,1059,329]],
+ [[1210,347],[1182,328,1172,348,1190,371],[1229,329,1235,353,1243,378]],
+ [[54,597],[31,579,29,593,73,590],[76,604,84,619,88,615]],
+ [[283,597],[260,579,255,598,303,585],[305,581,314,598,309,588]],
+ [[524,600],[497,578,484,610,494,638],[541,581,546,601,550,580]],
+ [[754,599],[731,580,717,598,746,586],[774,583,782,609,789,637]],
+ [[981,599],[950,578,945,610,957,636],[995,582,1005,602,1036,575]]
+];
+const pavelLeanProfiles=new WeakMap(),pavelLeanCache=new WeakMap();
+const pavelBodyFrames=[...new Set([...Object.values(hero).flat(),...uppercutFrames,...Object.values(idleMotionFrames).flat()])];
+for(let i=0;i<pavelBodyFrames.length;i++)pavelLeanProfiles.set(pavelBodyFrames[i],{index:i,points:pavelLeanLandmarks[i]});
+function leanDisplacement(x,y,segments,torso){
+  let dx=0,dy=0;
+  if(torso&&torso[0]){
+    const [cx,cy]=torso[0],u=(x-cx)/29,v=(y-cy)/25,r=u*u+v*v;
+    if(r<2.5)dx+=(x-cx)*.105*Math.pow(Math.max(0,1-r/2.5),1.5);
+  }
+  for(const arm of segments){
+    for(let j=0;j<2;j++){
+      const [ax,ay,bx,by]=arm.slice(j*2,j*2+4);
+      const len=Math.hypot(bx-ax,by-ay);if(len<4)continue;
+      const ux=(bx-ax)/len,uy=(by-ay)/len,px=-uy,py=ux;
+      const along=(x-ax)*ux+(y-ay)*uy,perp=(x-ax)*px+(y-ay)*py;
+      const width=j===0?15:11;
+      if(along<-7||along>len+5||Math.abs(perp)>width*1.7)continue;
+      const start=Math.min(1,Math.max(0,(along+7)/9));
+      const end=Math.min(1,Math.max(0,(len+5-along)/(j===0?10:13)));
+      const taper=start*end*Math.pow(Math.max(0,1-(perp/(width*1.7))**2),1.5);
+      const d=perp*(j===0?.30:.22)*taper;
+      dx+=px*d;dy+=py*d;
+    }
+  }
+  return [Math.max(-6,Math.min(6,dx)),Math.max(-6,Math.min(6,dy))];
+}
+function pavelRenderFrame(image){
+  if(settings.athleticPavel===false||!image?.naturalWidth||!pavelLeanProfiles.has(image))return image;
+  if(pavelLeanCache.has(image))return pavelLeanCache.get(image);
+  const {index,points}=pavelLeanProfiles.get(image);if(!points)return image;
+  const w=image.naturalWidth,h=image.naturalHeight,scale=Math.min(2,210/w,205/h),ox=index%6*230+10,oy=Math.floor((index%18)/6)*250+25;
+  const local=p=>p.map((n,j)=>n-(j%2===0?ox:oy));
+  const torso=[local(points[0])],arms=points.slice(1).map(local);
+  const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
+  const cx=canvas.getContext('2d',{willReadFrequently:true});cx.imageSmoothingEnabled=false;cx.drawImage(image,0,0);
+  const source=cx.getImageData(0,0,w,h);if(!source?.data)return image;
+  const out=cx.createImageData(w,h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const [dx,dy]=leanDisplacement((x+.5)*scale,(y+.5)*scale,arms,torso);
+    const sx=Math.floor(x+.5+dx/scale),sy=Math.floor(y+.5+dy/scale);
+    if(sx<0||sx>=w||sy<0||sy>=h)continue;
+    const a=(sy*w+sx)*4,b=(y*w+x)*4;
+    out.data[b]=source.data[a];out.data[b+1]=source.data[a+1];out.data[b+2]=source.data[a+2];out.data[b+3]=source.data[a+3];
+  }
+  cx.putImageData(out,0,0);pavelLeanCache.set(image,canvas);return canvas;
+}
+
 const idleMotionAnchors={plane:[.493,.480,.406],phone:[.508,.492,.492],coin:[.493,.493,.493]};
 const claudeForms=[
   {name:'Классический',img:claudeImg},
@@ -150,7 +256,7 @@ function migrateClaudeSkin(value,revision,explicit=false){
 }
 function activeClaudeImage(skin){const image=claudeForms[normalizeClaudeSkin(skin)].img;return image?.naturalWidth&&image?.naturalHeight?image:claudeImg}
 
-let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0,claudeSkinExplicit:false};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision,settings.claudeSkinExplicit);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound||!settings.fx)stopFightVoice();if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
+let settings={athleticPavel:true,stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0,claudeSkinExplicit:false};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision,settings.claudeSkinExplicit);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound||!settings.fx)stopFightVoice();if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
 let ac;
 const finalMusicSrc="../assets/music/Street_Resistance_Seamless.mp3";
 const musicTracks={
@@ -330,12 +436,12 @@ function syncComboUI(){
 }
 
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(!visualAssetsReady){advanceAssetGate();return}if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':mode==='menu'?'main-menu-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r19';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: комбо',()=>{setupComboTraining();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':mode==='menu'?'main-menu-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r20';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: комбо',()=>{setupComboTraining();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
     ['Назад',()=>menu('menu')]];
-}else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{if(training)setupComboTraining();else reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';
+}else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Павел: '+(settings.athleticPavel?'АТЛЕТИЧНЫЙ':'КЛАССИЧЕСКИЙ'),()=>{settings.athleticPavel=!settings.athleticPavel;save();renderMenu()}],['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{if(training)setupComboTraining();else reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';
 if(mode==='win'&&bossDone&&clawdImg.naturalWidth){const pet=document.createElement('img');pet.src=clawdImg.src;pet.alt='Clawd';pet.className='victory-pet';panel.append(pet);const caption=document.createElement('p');caption.textContent='CLAUDE → CLAWD';caption.className='victory-caption';panel.append(caption)}
 menuItems.forEach(([label,fn,art],i)=>{let b=document.createElement('button');b.textContent=label;
 if(art!==undefined){const thumb=document.createElement('img');thumb.src=(art==='pet'?clawdImg:claudeForms[art].img).src;thumb.alt='';thumb.className='form-thumb';b.classList?.add('form-option');b.append(thumb)}
@@ -1459,7 +1565,7 @@ function jogFrame(phase){return Math.min(hero.run.length-1,Math.floor((((phase%1
 function drawWalk(){
   const frame=hero.run[jogFrame(p.walkPhase||0)];
   if(!frame?.naturalWidth)return;
-  const k=.88;g.drawImage(frame,-frame.naturalWidth*k*.5,-frame.naturalHeight*k,frame.naturalWidth*k,frame.naturalHeight*k);
+  const k=.88;g.drawImage(pavelRenderFrame(frame),-frame.naturalWidth*k*.5,-frame.naturalHeight*k,frame.naturalWidth*k,frame.naturalHeight*k);
 }
 function drawGramCoin(radius=9,turn=1){
   const r=radius;g.save();g.scale(Math.max(.18,Math.abs(turn)),1);
@@ -1476,7 +1582,7 @@ function drawIdleMotion(m){
   const released=m.kind==='plane'&&m.time>=2.22,im=released?hero.idle[0]:idleMotionFrames[m.kind][m.frame],k=.88;
   if(!im?.naturalWidth)return false;
   const a=released?.50:idleMotionAnchors[m.kind][m.frame];
-  g.drawImage(im,-im.naturalWidth*k*a,-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k);
+  g.drawImage(pavelRenderFrame(im),-im.naturalWidth*k*a,-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k);
   // Decorative objects are visual only, not shots or collectible currency.
   const time=m.time,scale=.88/1.55;
   if(m.kind==='plane' && time>=1.91 && time<3.15){
@@ -1494,7 +1600,7 @@ function drawIdleMotion(m){
 function drawHero() {
   if(mode==='play'&&p.combo){
     const [im,anchor]=comboPose(p.combo);g.scale(p.combo.dir,1);
-    if(im?.naturalWidth){const k=.88;g.drawImage(im,-im.naturalWidth*k*anchor,-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k)}
+    if(im?.naturalWidth){const k=.88;g.drawImage(pavelRenderFrame(im),-im.naturalWidth*k*anchor,-im.naturalHeight*k,im.naturalWidth*k,im.naturalHeight*k)}
     return;
   }
   const idle=mode==='play'&&!p.atk&&!p.guard&&!p.hurt&&!p.z&&!intro&&!fightCue?idleMotionPose(p.idleClock||0):null;
@@ -1517,7 +1623,7 @@ function drawHero() {
   if (image?.naturalWidth) {
     const k=.88, wide=['punch','kick','special','hammer'].includes(anim);
     const anchor=wide?.39:.5;
-    g.drawImage(image,-image.naturalWidth*k*anchor,-image.naturalHeight*k,
+    g.drawImage(pavelRenderFrame(image),-image.naturalWidth*k*anchor,-image.naturalHeight*k,
       image.naturalWidth*k,image.naturalHeight*k);
   }
   if(anim==='guard'&&p.guardFlash>0){

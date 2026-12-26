@@ -593,4 +593,15 @@ test('idle and uppercut atlases contain all approved separate poses; Gram colors
  assert.equal(run('rewardSpecs.gram.color'), '#38baf4');
  run('drawGramCoin(9,1);drawGramCoin(4,.2)');
 });
+test('R20 has a reversible, local render profile for every used Pavel frame',()=>{
+ assert.equal(run('pavelBodyFrames.length'),53);
+ assert.equal(run('pavelLeanLandmarks.length'),53);
+ assert.ok(run('pavelBodyFrames.every(f=>pavelLeanProfiles.has(f))'));
+ assert.equal(run('settings.athleticPavel'),true);
+ run('settings.athleticPavel=false');
+ assert.ok(run('pavelBodyFrames.every(f=>pavelRenderFrame(f)===f)'));
+ run('settings.athleticPavel=true');
+ assert.ok(run('leanDisplacement(0,205,[],[[60,91]]).every(v=>v===0)'));
+ assert.ok(run('leanDisplacement(70,90,[[50,75,50,105,50,125]],[[60,91]]).every(Number.isFinite)'));
+});
 console.log(results.length+' playability checks passed');

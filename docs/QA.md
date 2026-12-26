@@ -163,3 +163,8 @@
 - Three approved idle mini-animations (paper plane, phone, coin toss/catch) cycle after four seconds of inactivity, stop immediately on input/attack/hurt, and use cosmetic objects only. No captions in game. Source strips preserved; runtime frames have transparent alpha and asset-gate checks.
 - All Gram pickups, HUD labels and Pepe projectile bundles are blue with the classic white Toncoin triangular facet symbol (in-game currency only); distinct projectile stacking and rotation kept. Original soundtrack and other sprites unchanged.
 - PASS 71 playability + 5 migration checks. Physical iOS/audio/gamepad and full manual completion not verified.
+
+### Test 05B r20 — leaner athletic Pavel (preview)
+- User-approved comparison targets smaller upper arms, shoulder caps and slightly narrower chest, while keeping the existing face, height, clothes and movements.
+- A reversible, cached local sprite rendering profile covers all 53 gameplay frames, including combo variants, guard, falls/jumps and the three idle motions. Original art files, timing, frame dimensions, anchors, physics, audio and enemy behaviour are unchanged. The new default is athletic; settings can switch back to classic at any time.
+- NAPI Canvas QA verifies actual rendered pixels change on all 53 frames, each retains its original dimensions, and checks representative standing, running, punch, uppercut and idle poses visually. Browser/device playtest is separate.

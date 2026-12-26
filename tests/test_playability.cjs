@@ -46,7 +46,7 @@ test('music shifts street -> Pepe -> Claude',()=>{
 });
 test('bridge requires Pepe but not optional street enemies; 2D arena, no old props',()=>{
  setup();run('p.x=bridgeGate.x;p.y=bridgeGate.y;update(.01)');assert.equal(run('duel'),false);
- run('es.find(e=>e.type===6).hp=0;finishIntro();update(.01);finishIntro()');assert.equal(run('duel'),true);assert.equal(run('cam'),0);
+ run('es.find(e=>e.type===6).hp=0;finishIntro();finishFightCue();update(.01);finishIntro();finishFightCue()');assert.equal(run('duel'),true);assert.equal(run('cam'),0);
  assert.ok(run('es.some(e=>e.hp>0)'));run('keys.down=true;keys.right=true;for(let i=0;i<10;i++)update(.05)');
  assert.equal(run('p.y'),350);assert.ok(run('p.x>215'));assert.equal(run('cam'),0);
  assert.equal(run('canMove(410,312,300,312)'),true);
@@ -346,7 +346,7 @@ test('approved F default selectable, D retained and disposable tests retain othe
  assert.ok(run('menuItems[0][0].includes("Утверждённый")'));
  assert.ok(run('menuItems[4][0].includes("асимметрия")'));
  run('menuItems[0][1]()');assert.equal(run('boss.skin'),5);assert.equal(run('activeClaudeImage(5)===claudeForms[5].img'),true);
- run('finishIntro();hitBoss(boss.max);for(let i=0;i<90;i++)if(mode==="play")update(.05)');
+ run('finishIntro();finishFightCue();hitBoss(boss.max);for(let i=0;i<90;i++)if(mode==="play")update(.05)');
  assert.equal(run('mode'),'win');assert.equal(run('bossDone'),true);
 });
 test('approved F uses two separate texture masks, pinned roots, directional strikes and no facial overlays',()=>{
@@ -387,5 +387,36 @@ test('Clawd surprise and smile are brief pixel mouths only during emergence; neu
    calls.length=0;run('drawClawdExpression(54,36,"smile")');assert.equal(calls.length,3);assert.deepEqual(calls[2],[-4,-18,4,2]);
    calls.length=0;run('drawClawdExpression(54,36,"neutral")');assert.equal(calls.length,0);
  }finally{ctx.fillRect=oldRect;}
+});
+test('FIGHT! follows both boss intros once, freezes movement, combat and time for one second while music keeps playing',()=>{
+ for(const encounter of ['pepe','claude']){
+   setup();run('settings.sound=settings.music=true;syncMusic()');
+   if(encounter==='pepe')run('p.x=es.find(e=>e.type===6).x-500;update(.01)');
+   else run('spawnBoss()');
+   assert.equal(run('intro.key'),encounter);
+   run('musicPlayer.currentTime=7;press("a")');
+   assert.equal(run('intro'),null);assert.equal(run('fightCue.key'),encounter);
+   assert.equal(run('musicPlayer.currentTime'),7);assert.equal(run('musicPlayer.paused'),false);
+   const before=run('JSON.stringify({p,es,boss,t,energy,score,shots,pickups,smokeClouds})');
+   run('press("right");press("a");jump();attack("x");select();start();for(let i=0;i<10;i++)update(.05)');
+   assert.equal(run('mode'),'play');assert.equal(run('JSON.stringify({p,es,boss,t,energy,score,shots,pickups,smokeClouds})'),before);
+   assert.ok(run('fightCue.elapsed>.49'));
+   const old=ctx.fillText,calls=[];ctx.fillText=(...a)=>calls.push(a);
+   try{run('drawFightCue()');assert.equal(calls.at(-1)[0],'FIGHT!');}
+   finally{ctx.fillText=old;}
+   run('for(let i=0;i<10;i++)update(.05)');
+   assert.equal(run('fightCue'),null);assert.equal(run('JSON.stringify({p,es,boss,t,energy,score,shots,pickups,smokeClouds})'),before);
+   assert.equal(run('keys.right'),undefined);
+   run('press("right");update(.05)');
+   assert.notEqual(run('JSON.stringify({p,es,boss,t,energy,score,shots,pickups,smokeClouds})'),before);
+   assert.equal(run('fightCue'),null);
+ }
+});
+test('natural dialogue completion starts FIGHT!, reset clears it, and pet preview bypasses it',()=>{
+ setup();run('spawnBoss();for(let i=0;i<165;i++)update(.05)');
+ assert.equal(run('intro'),null);assert.equal(run('fightCue.key'),'claude');
+ run('reset()');assert.equal(run('fightCue'),null);
+ run('spawnBoss(false);hitBoss(boss.max)');assert.equal(run('fightCue'),null);
+ assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
 });
 console.log(results.length+' playability checks passed');

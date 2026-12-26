@@ -419,4 +419,26 @@ test('natural dialogue completion starts FIGHT!, reset clears it, and pet previe
  run('spawnBoss(false);hitBoss(boss.max)');assert.equal(run('fightCue'),null);
  assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
 });
+test('original FIGHT voice is gated by the unlocked FX context, once per encounter, ducks and restores the same music element',()=>{
+ setup();
+ run("let voiceStarts=0,voiceStops=0;settings.sound=settings.music=settings.fx=true;ac={state:'running',destination:{},resume(){return Promise.resolve()},suspend(){return Promise.resolve()},createGain(){return {gain:{value:0},connect(){return this}}},createBufferSource(){return {connect(){return {connect(){}}},start(){voiceStarts++},stop(){voiceStops++}}}};fightVoiceBuffer={duration:.836}");
+ try{
+   run("beginIntro('pepe');musicPlayer.currentTime=6;finishIntro()");
+   assert.equal(run('voiceStarts'),1);assert.equal(run('musicPlayer.volume'),.65*.40);assert.equal(run('musicPlayer.currentTime'),6);
+   run('finishIntro();playFightVoice(fightCue);for(let i=0;i<10;i++)update(.05)');
+   assert.equal(run('voiceStarts'),1);
+   run('fightVoiceSource.onended()');assert.equal(run('musicPlayer.volume'),.65);assert.equal(run('fightVoiceSource'),null);
+   run('finishFightCue();spawnBoss();finishIntro()');
+   assert.equal(run('voiceStarts'),2);assert.equal(run('musicPlayer.volume'),.72*.40);
+   run('settings.fx=false;save()');assert.equal(run('voiceStops'),1);assert.equal(run('musicPlayer.volume'),.72);
+   run("finishFightCue();beginIntro('pepe');finishIntro()");
+   assert.equal(run('voiceStarts'),2);
+   run("finishFightCue();settings.fx=true;settings.sound=false;beginIntro('pepe');finishIntro()");
+   assert.equal(run('voiceStarts'),2);
+   run('finishFightCue();settings.sound=true;settings.music=false;spawnBoss();finishIntro()');
+   assert.equal(run('voiceStarts'),3);assert.equal(run('musicPlayer.paused'),true);
+   run('finishFightCue();spawnBoss(false);hitBoss(boss.max)');
+   assert.equal(run('voiceStarts'),3);assert.equal(run('fightVoiceSource'),null);
+ }finally{run('stopFightVoice();fightVoiceBuffer=null;ac=undefined;settings.sound=settings.music=settings.fx=false;reset()');}
+});
 console.log(results.length+' playability checks passed');

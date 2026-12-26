@@ -954,6 +954,14 @@
       "status": "TEST 05B R14 victory pet; prior R12 pet retained",
       "bytes": 15948,
       "sha256": "1669d612abac4cc6e3079e86e5436114491bd2a81dde1546115065d8d905ca74"
+    },
+    {
+      "path": "assets/music/Fight_Announcer_Original.mp3",
+      "kind": "original voice sound effect",
+      "source": "Original English synthesized spoken Fight! line; FFmpeg libflite RMS voice, pitch/EQ/echo processing; no game recording, sample or music",
+      "status": "TEST 05B R15 boss start cue; 0.836s; peak -1.9 dBFS",
+      "bytes": 10388,
+      "sha256": "6afde30c5b1707a81f9cf5b5f0691358b016bdb7da922435bdb70fad19798613"
     }
   ]
 }

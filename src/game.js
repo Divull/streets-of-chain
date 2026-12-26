@@ -90,7 +90,7 @@ function migrateClaudeSkin(value,revision,explicit=false){
 }
 function activeClaudeImage(skin){const image=claudeForms[normalizeClaudeSkin(skin)].img;return image?.naturalWidth&&image?.naturalHeight?image:claudeImg}
 
-let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0,claudeSkinExplicit:false};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision,settings.claudeSkinExplicit);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
+let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN,claudeSkinRevision:0,claudeSkinExplicit:false};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=migrateClaudeSkin(settings.claudeSkin,settings.claudeSkinRevision,settings.claudeSkinExplicit);settings.claudeSkinRevision=CLAUDE_SKIN_REVISION;function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound||!settings.fx)stopFightVoice();if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
 let ac;
 const finalMusicSrc="../assets/music/Final_Resistance_Game_Mix.mp3";
 const musicTracks={
@@ -104,6 +104,8 @@ const musicPlayer=new Audio(finalMusicSrc);
 musicPlayer.id="game-music";musicPlayer.hidden=true;document.body.append(musicPlayer);
 musicPlayer.loop=true;musicPlayer.preload="auto";musicPlayer.volume=musicTracks.street.volume;
 let musicKey='street', musicNeedsGesture=false;
+const fightVoiceSrc="../assets/music/Fight_Announcer_Original.mp3";
+let fightVoiceBuffer=null,fightVoiceLoading=null,fightVoiceSource=null;
 function changeMusic(key){
   if(key===musicKey)return;
   const prev=musicTracks[musicKey];
@@ -112,8 +114,60 @@ function changeMusic(key){
   // A fresh cue starts at zero; retain the authorized media element.
   if(prev.src!==cue.src) musicPlayer.src=cue.src;
   else musicPlayer.currentTime=0;
-  musicPlayer.volume=cue.volume;
+  musicPlayer.volume=cue.volume*(fightVoiceSource?.buffer? .40:1);
   syncMusic();
+}
+// Decode the original voice into the already user-unlocked effects context.
+// This avoids relying on permission for a second HTML media element in iOS Safari.
+function prepareFightVoice(){
+  if(fightVoiceBuffer)return Promise.resolve(fightVoiceBuffer);
+  if(!ac||typeof ac.decodeAudioData!=='function')return Promise.resolve(null);
+  if(!fightVoiceLoading){
+    const context=ac;
+    fightVoiceLoading=(async()=>{
+      let buffer;
+      if(fightVoiceSrc.startsWith('data:')){
+        const raw=atob(fightVoiceSrc.slice(fightVoiceSrc.indexOf(',')+1));
+        const bytes=new Uint8Array(raw.length);
+        for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+        buffer=bytes.buffer;
+      }else{
+        const response=await fetch(fightVoiceSrc);
+        if(!response.ok)throw Error('Fight voice not loaded');
+        buffer=await response.arrayBuffer();
+      }
+      const decoded=await context.decodeAudioData(buffer);
+      if(context===ac)fightVoiceBuffer=decoded;
+      return fightVoiceBuffer;
+    })().catch(()=>null).finally(()=>{fightVoiceLoading=null});
+  }
+  return fightVoiceLoading;
+}
+function stopFightVoice(){
+  const previous=fightVoiceSource;fightVoiceSource=null;
+  if(previous){previous.onended=null;try{previous.stop()}catch(e){}}
+  musicPlayer.volume=musicTracks[musicKey].volume;
+}
+function playFightVoice(cue){
+  if(!cue||cue.voiceRequested)return;
+  cue.voiceRequested=true;
+  if(!settings.sound||!settings.fx||!ac)return;
+  const play=buffer=>{
+    if(!buffer||fightCue!==cue||cue.elapsed>.18||!settings.sound||!settings.fx||ac?.state!=='running')return;
+    try{
+      stopFightVoice();
+      const source=ac.createBufferSource(),volume=ac.createGain();
+      source.buffer=buffer;volume.gain.value=.88;
+      source.connect(volume).connect(ac.destination);
+      fightVoiceSource=source;
+      // Temporarily lower, never restart or replace, the existing boss music.
+      musicPlayer.volume=musicTracks[musicKey].volume*.40;
+      source.onended=()=>{if(fightVoiceSource===source){fightVoiceSource=null;musicPlayer.volume=musicTracks[musicKey].volume}};
+      source.start();
+    }catch(e){stopFightVoice()}
+  };
+  if(fightVoiceBuffer&&ac.state==='running')play(fightVoiceBuffer);
+  else prepareFightVoice().then(play);
 }
 function syncMusic(){
   if(!settings.sound||!settings.music||mode!=='play'){
@@ -150,8 +204,8 @@ document.addEventListener('touchmove',event=>{
   if(!event.target.closest?.('#overlay'))cancelNativeGameGesture(event);
 },{capture:true,passive:false});
 
-function audio(){if(!settings.sound)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{})}catch(e){}}function tone(f,d=.1,type='square',v=.035){if(!settings.sound||!settings.fx||!ac||ac.state!=='running')return;try{let o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.7,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
-const L=1160,N=8,W=960,names=['Набережная','Магазины','Подземный переход','Стройка','Индустриальный квартал','Парковка','Сквер','Выход на мост'], types=['GangsterLand','Lost Dogs','Bombie','Pixelverse','Mechaversus','Мем-бандит','Boss Pepe'], FACE=[1,1,1,1,1,1,1];let p,es,props,pickups,shots,fx,stage,cam,t,score,grams,energy,mode='menu',selection=0,weapon=0,keys={},stickX=0,stickY=0,runUntil=0,lastDir='',lastTap=0,lastUpTap=0,beat=0,menuItems=[],boss=null,bossDone=false,duel=false,smokeClouds=[],enemyBolts=[],pepeSeen=false,pepeIntroSeen=false,intro=null,fightCue=null;function reset(){musicPlayer.pause();if(musicTracks[musicKey].src!==finalMusicSrc)musicPlayer.src=finalMusicSrc;musicKey='street';musicPlayer.currentTime=0;musicPlayer.volume=musicTracks.street.volume;musicNeedsGesture=false;boss=null;bossDone=false;duel=false;smokeClouds=[];enemyBolts=[];pepeSeen=false;pepeIntroSeen=false;intro=null;fightCue=null;p={x:100,y:305,hp:100,dir:1,cd:0,anim:'idle',at:0,hurt:0,z:0,vz:0,walkPhase:0,guard:false,guardRelease:false,guardFlash:0};es=[];props=[];pickups=[];shots=[];fx=[];stage=cam=t=score=grams=beat=0;energy=100;for (let j = 0; j < N; j++) {
+function audio(){if(!settings.sound)return;try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();ac.resume().catch(()=>{});prepareFightVoice()}catch(e){}}function tone(f,d=.1,type='square',v=.035){if(!settings.sound||!settings.fx||!ac||ac.state!=='running')return;try{let o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(f*.7,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start();o.stop(n+d)}catch(e){}}
+const L=1160,N=8,W=960,names=['Набережная','Магазины','Подземный переход','Стройка','Индустриальный квартал','Парковка','Сквер','Выход на мост'], types=['GangsterLand','Lost Dogs','Bombie','Pixelverse','Mechaversus','Мем-бандит','Boss Pepe'], FACE=[1,1,1,1,1,1,1];let p,es,props,pickups,shots,fx,stage,cam,t,score,grams,energy,mode='menu',selection=0,weapon=0,keys={},stickX=0,stickY=0,runUntil=0,lastDir='',lastTap=0,lastUpTap=0,beat=0,menuItems=[],boss=null,bossDone=false,duel=false,smokeClouds=[],enemyBolts=[],pepeSeen=false,pepeIntroSeen=false,intro=null,fightCue=null;function reset(){stopFightVoice();musicPlayer.pause();if(musicTracks[musicKey].src!==finalMusicSrc)musicPlayer.src=finalMusicSrc;musicKey='street';musicPlayer.currentTime=0;musicPlayer.volume=musicTracks.street.volume;musicNeedsGesture=false;boss=null;bossDone=false;duel=false;smokeClouds=[];enemyBolts=[];pepeSeen=false;pepeIntroSeen=false;intro=null;fightCue=null;p={x:100,y:305,hp:100,dir:1,cd:0,anim:'idle',at:0,hurt:0,z:0,vz:0,walkPhase:0,guard:false,guardRelease:false,guardFlash:0};es=[];props=[];pickups=[];shots=[];fx=[];stage=cam=t=score=grams=beat=0;energy=100;for (let j = 0; j < N; j++) {
   const wave = [
     [0, 1], [1, 2, 0], [2, 3, 1], [2, 4, 3],
     [4, 3, 2], [0, 4, 5], [5, 1, 3], [6],
@@ -166,7 +220,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
   if (j !== N-1) props.push({x:j*L+815,y:354,kind:(j+1)%2,hp:2,drop:['health','energy','gram'][j%3]});
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
-function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
+function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
 function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r15';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
@@ -231,7 +285,7 @@ function hitBoss(d){
   if(boss.dropHits>=BOSS_DROP_HITS){boss.dropHits=0;dropBossReward()}
 }
 function spawnBoss(withIntro=true){
-  intro=null;fightCue=null;duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
+  stopFightVoice();intro=null;fightCue=null;duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
   p.x=215;p.y=350;p.z=p.vz=p.cd=p.at=p.hurt=0;p.atk=null;p.anim='idle';p.dir=1;p.walkPhase=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;
   keys={};stickX=stickY=runUntil=0;
   boss={x:730,y:350,skin:normalizeClaudeSkin(settings.claudeSkin),hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0};
@@ -491,10 +545,10 @@ function beginIntro(key){
 function finishIntro(){
   const key=intro?.key;
   intro=null;keys={};stickX=stickY=runUntil=0;
-  if(key&&!boss?.dying)fightCue={key,elapsed:0};
+  if(key&&!boss?.dying){fightCue={key,elapsed:0};playFightVoice(fightCue)}
 }
 function finishFightCue(){
-  fightCue=null;keys={};stickX=stickY=runUntil=0;
+  stopFightVoice();fightCue=null;keys={};stickX=stickY=runUntil=0;
   lastTap=lastUpTap=-Infinity;lastDir='';$('#knob').style.transform='translate(-50%,-50%)';
 }
 function updateFightCue(dt){

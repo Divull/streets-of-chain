@@ -1314,7 +1314,7 @@ function drawEnemy(e){
   }
   g.restore();
   if(e.death||!(e.hit>0||e.wind>0))return;
-  if(e.wind>0){g.strokeStyle='#ffbc7977';g.lineWidth=2;g.beginPath();g.ellipse(e.dir*16,1,30,9,0,Math.PI*2);g.stroke();}
+  if(e.wind>0){g.strokeStyle='#ffbc7977';g.lineWidth=2;g.beginPath();g.ellipse(e.dir*16,1,30,9,0,0,Math.PI*2);g.stroke();}
   rect(-22,-H-13,44,4,'#25182e');
   rect(-22,-H-13,44*e.hp/e.max,4,'#ef7891');
 }

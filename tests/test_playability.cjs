@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const nodes=new Map(),documentListeners=new Map();
-const ctx=new Proxy({}, {get(t,k){if(k==='ellipse')return (...args)=>assert.ok(args.length>=7,'ellipse requires seven arguments');if(k==='createLinearGradient')return ()=>({addColorStop(_offset,color){assert.match(color,/^#[0-9a-f]{3,8}$/i,'invalid canvas gradient color')}});return t[k]??(()=>{})}});
+const ctx=new Proxy({}, {get(t,k){if(k==='ellipse')return t[k]??((...args)=>assert.ok(args.length>=7,'ellipse requires seven arguments'));if(k==='createLinearGradient')return ()=>({addColorStop(_offset,color){assert.match(color,/^#[0-9a-f]{3,8}$/i,'invalid canvas gradient color')}});return t[k]??(()=>{})}});
 function node(){return {style:{},children:[],textContent:'',naturalWidth:100,naturalHeight:100,getContext:()=>ctx,append(n){this.children.push(n)},addEventListener(){},setPointerCapture(){},getBoundingClientRect(){return {left:0,top:0,width:100,height:100}}}}
 function get(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)}
 class Audio {constructor(src){this.src=src;this.paused=true;this.currentTime=0}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}
@@ -137,7 +137,7 @@ test('ordinary movement uses intact approved whole frames; running frames unchan
   run('p.x=parkingPlaces[0].x-parkingPlaces[0].hx-.1;p.y=282;keys.right=true;update(.05)');
   assert.equal(run('p.anim'),'idle');
   run('p.x=100;p.y=310;keys.run=true;update(.05)');assert.equal(run('p.anim'),'run');
-  assert.deepEqual(JSON.parse(run('JSON.stringify(FRAMES.run)')),["../assets/runtime/pavel/walk-07.png","../assets/runtime/pavel/run-01.png","../assets/runtime/pavel/run-05.png","../assets/runtime/pavel/walk-06.png"]);
+  assert.deepEqual(JSON.parse(run('JSON.stringify(FRAMES.run)')),["../assets/runtime/pavel/walk-07-r18.png","../assets/runtime/pavel/run-01.png","../assets/runtime/pavel/run-05.png","../assets/runtime/pavel/walk-06-r18.png"]);
 });
 test('jog pace is between previous walk and unchanged run; frame timing tied to distance',()=>{
   assert.ok(run('WALK_SPEED>125&&WALK_SPEED<RUN_SPEED'));
@@ -349,7 +349,7 @@ test('approved F default selectable, D retained and disposable tests retain othe
  run('finishIntro();finishFightCue();hitBoss(boss.max);for(let i=0;i<90;i++)if(mode==="play")update(.05)');
  assert.equal(run('mode'),'win');assert.equal(run('bossDone'),true);
 });
-test('approved F uses two separate texture masks, pinned roots, directional strikes and no facial overlays',()=>{
+test('approved F uses separate texture masks, pinned roots, directional strikes and moving pupils',()=>{
  setup();run('settings.claudeSkin=5;spawnBoss(false);t=0');
  const oldDraw=ctx.drawImage,oldEllipse=ctx.ellipse,calls=[];let ellipses=0;
  ctx.drawImage=(...args)=>calls.push(args);ctx.ellipse=()=>ellipses++;
@@ -357,7 +357,7 @@ test('approved F uses two separate texture masks, pinned roots, directional stri
    run('claude(boss)');
    assert.equal(run('approvedLayers.image===claudeForms[5].img'),true);
    assert.equal(run('new Set([approvedLayers.body,...approvedLayers.arms]).size'),3);
-   assert.equal(ellipses,0);
+   assert.ok(ellipses>=4);
    assert.ok(calls.some(call=>call[0]===run('approvedLayers.arms[0]')));
    assert.ok(calls.some(call=>call[0]===run('approvedLayers.arms[1]')));
    assert.equal(calls.at(-1)[0],run('approvedLayers.body'));
@@ -524,5 +524,27 @@ test('Claude intro uses the same animated rays with dialogue time and taunts per
 test('all eight repaired idle frames are used, including the walking transition',()=>{
  assert.ok(run("FRAMES.idle.every(p=>p.endsWith('-r17.png'))"));
  assert.ok(run("FRAMES.walk.some(p=>p.endsWith('idle-08-r17.png'))"));
+});
+
+
+test('Claude eyes follow Pavel on both sides independently of locked strike direction and adjust vertically on jump',()=>{
+ setup();run('settings.claudeSkin=5;spawnBoss(false);boss.dir=-1;boss.st="strike";p.x=boss.x-200;p.z=0');
+ const left=JSON.parse(run('JSON.stringify(approvedGaze(boss))'));
+ run('p.x=boss.x+200');const right=JSON.parse(run('JSON.stringify(approvedGaze(boss))'));
+ assert.equal(run('boss.dir'),-1);assert.ok(right[0].x>left[0].x+12&&right[1].x>left[1].x+30);
+ run('p.z=90');const jumping=JSON.parse(run('JSON.stringify(approvedGaze(boss))'));
+ assert.ok(jumping.every((e,i)=>e.y<right[i].y));
+ const eyeCalls=[],old=ctx.ellipse;ctx.ellipse=(...args)=>eyeCalls.push(args);
+ try{run('drawApprovedGaze(boss,306,204,-204)');assert.equal(eyeCalls.length,4);}
+ finally{ctx.ellipse=old;}
+});
+
+
+test('all identified battle/walk/guard sprites use cleaned R18 files',()=>{
+ const all=run('Object.values(FRAMES).flat()');
+ for(const name of ['fall-03','hurt-01','hurt-02','hurt-03','jump-03','kick-03','kick-04','kick-05','punch-01','punch-02','punch-03','punch-04','punch-05','run-06','special-01','special-02','special-04','special-05','walk-01','walk-02','walk-03','walk-04','walk-06','walk-07']){
+   assert.ok(all.some(p=>p.endsWith('/'+name+'-r18.png')));assert.ok(!all.some(p=>p.endsWith('/'+name+'.png')));
+ }
+ assert.ok(run("hero.hammer[0].src.endsWith('run-06-r18.png')"));
 });
 console.log(results.length+' playability checks passed');

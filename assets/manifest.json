@@ -1066,6 +1066,230 @@
       "status": "R17 test",
       "bytes": 1485841,
       "sha256": "95edacbd626193670143613deac2ea804d1dabdc4ed463a1c27c0f1d033d3d9b"
+    },
+    {
+      "path": "assets/runtime/pavel/fall-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/fall-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 15291,
+      "sha256": "c21afd4c3873be6b1669afc21e2eaba567003719fe900a48e8b645c285c77dcb"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-01-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/hurt-01.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 22127,
+      "sha256": "a1523e1c1c663872452a335471ea41bca13564d818e473d8732ac6dc92cb9e20"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-02-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/hurt-02.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20190,
+      "sha256": "d69210aa2043f8e803b06d6a1bf126c5b013b0e6b63aa9b2e71c88b5201a49c0"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/hurt-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 19774,
+      "sha256": "8eb3d3edc502a301f6ff0e2252667ac007322d0dbb7be8560b236fb117bc98da"
+    },
+    {
+      "path": "assets/runtime/pavel/hurt-04-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/hurt-04.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 24094,
+      "sha256": "ec76f5cbf34b7529155ed896dd2c49a206f836d1c3d5021942ba7fd86a5b32a8"
+    },
+    {
+      "path": "assets/runtime/pavel/jump-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/jump-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 15748,
+      "sha256": "60cb380408547ff9420bde789205cc4ba925626fd9ed55b72d7d5ba21e8ae080"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/kick-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 16948,
+      "sha256": "81dc63720169c1370fa99cf01e4a1cd3f0120e0cdbf25d649bcf4b11abd612c6"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-04-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/kick-04.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 19145,
+      "sha256": "d204802061ca10d97b886ce31b63d7ba41e08179ed6a33d9ab02f270eee72a59"
+    },
+    {
+      "path": "assets/runtime/pavel/kick-05-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/kick-05.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20004,
+      "sha256": "63fa856f2f2b16e91513c79f54fdc734346d9d1adb4fc536821829ffbe650f6b"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-01-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/punch-01.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20461,
+      "sha256": "099a02efdffed6bce909170574cd467ee5577663ff8b971ffd556eaf4cd0b16f"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-02-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/punch-02.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20431,
+      "sha256": "cd31adcc77db2f1ffc75d0c14575a9d89374da7219b8a1900e754aaff5ffef26"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/punch-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20858,
+      "sha256": "21b06460b2380dde9e201c5d6e8be72a6fa912b58a8b95cec84ddd5a82dd391d"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-04-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/punch-04.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20319,
+      "sha256": "4a499201591d36a3b8c6bb769319eb014981d15b5eb9da7a95c698c4f8407ad5"
+    },
+    {
+      "path": "assets/runtime/pavel/punch-05-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/punch-05.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 19480,
+      "sha256": "8b4414b57263f321a3bdf49239bdd4c7b01f2ee36363970a02716cb7decd9d69"
+    },
+    {
+      "path": "assets/runtime/pavel/run-02-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/run-02.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 19920,
+      "sha256": "08a0b45de6046f279025755f0ceb179c56db05babef3e6a9b9a2870fe779932b"
+    },
+    {
+      "path": "assets/runtime/pavel/run-06-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/run-06.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 19184,
+      "sha256": "bcd6c30cda8e1d3160c62aede5bea8ef95c71ff0b923285010b16d0143cf583a"
+    },
+    {
+      "path": "assets/runtime/pavel/special-01-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/special-01.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20195,
+      "sha256": "01886dc63018c78a1b21fb15479906bbf65cc1852e8f27cc01b29d21b1897613"
+    },
+    {
+      "path": "assets/runtime/pavel/special-02-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/special-02.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 22110,
+      "sha256": "b5a38087e8cc072df3cb4c7345ca05c80c5704810f53830b8b73a805bd05dec3"
+    },
+    {
+      "path": "assets/runtime/pavel/special-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/special-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 21727,
+      "sha256": "ea286f6b514fc5eb2923f93ada24a99f153a1ce1ccb09c259be99dc59d8a3894"
+    },
+    {
+      "path": "assets/runtime/pavel/special-04-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/special-04.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20721,
+      "sha256": "0018765fcedc013ce68cc4315fce51526fbf8972afbc6194b2ec6de9e9f1104e"
+    },
+    {
+      "path": "assets/runtime/pavel/special-05-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/special-05.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 22748,
+      "sha256": "cabee891538cba9ce8e39bdc9cdc7d117bed744b96e768f57c1c8369bb4c445f"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-01-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-01.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 16683,
+      "sha256": "8bc40817efed2ab93ca06a679a514f053cc08ff8b0e153b426d3acffa169048c"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-02-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-02.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 16661,
+      "sha256": "bc46d11ce710176a86f0df756ade97964f2e29bbdcfa99fbe1a78e366a0e8977"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-03-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-03.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 15929,
+      "sha256": "cece4d46176e76fd6b248ad285a7e9b310e327d587d1a689750503087bfbc8b5"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-04-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-04.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 16232,
+      "sha256": "ad4dea57285b07f93936adff7d0711d028b0a53b79f6d4ccdaad6f6db77724a5"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-05-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-05.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 17451,
+      "sha256": "4ba3d700fca65dd3fe9822d15bb87af159eb64bf6f441f63f249262db72fa791"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-06-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-06.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 16408,
+      "sha256": "ce0d3e8a467dc9df6a4868d2dea32b20d699f47bf6032881dcdad27046e2637e"
+    },
+    {
+      "path": "assets/runtime/pavel/walk-07-r18.png",
+      "kind": "R18 alpha-only sprite repair",
+      "source": "assets/runtime/pavel/walk-07.png",
+      "status": "R18 candidate; RGB and dimensions preserved; original retained",
+      "bytes": 20510,
+      "sha256": "5356b5e0a81559e42cdee686d4b6ca47238d6d5b31edee799fb95afb0601e68c"
     }
   ]
 }

@@ -151,3 +151,8 @@
 - Eight approved idle/transition sprites have only their enclosed dark background alpha repaired; original RGB/dimensions preserved. Original assets remain archived in place.
 - Approved Claude portrait animates the eleven ordinary rays and two graspers using dialogue time. During combat, nonmodal periodic speech reads exactly '404 / Vault not found!'.
 - PASS 63 playability + 5 migration checks. Physical iPhone/audio/full completion by hand not tested.
+
+### Test 05B r18 — complete alpha audit and eye tracking
+- All 47 original Pavel sprite files were individually inspected on a contrasting background. Eight R17 idle frame fixes remain. 28 additional frames receive strictly alpha-only cleanup of the verified opaque navy between-leg background (24 currently used, four archived/future frames). RGB values, dimensions, silhouette, clothing and animation order remain unchanged; original files are retained. Guard, punch, kick, run, walk, hurt, fall, jump and special frames are covered.
+- Approved Claude retains exact original facial geometry, eyebrows, mouth and rays. Original static pupil areas are covered only inside the traced eye whites; independently positioned new pupils follow Pavel's actual side and jump height, even while an attack locks Claude's movement direction. Dialogue continues using the existing live animated portrait.
+- PASS 65 playability + 5 migration checks. Real iOS remains for owner verification.

@@ -842,6 +842,70 @@
       "status": "TEST 05B R11 candidate; approved original art and prior bridge fallback retained",
       "bytes": 320286,
       "sha256": "c0010813df46ab5f3fc728cc435c5b5636929c36503a7f70d9cebef3ecb7ff92"
+    },
+    {
+      "path": "assets/references/generated/claude-01-r12.png",
+      "kind": "generated source crop",
+      "source": "ImageGen; Claude orange icon with irregular ivory starburst, no face; new original alternate boss artwork",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 321793,
+      "sha256": "40a528b3289652e79b7f9b7610a77d51449833cfba6d1f8cd10bf9b6fa8909ea"
+    },
+    {
+      "path": "assets/runtime/enemies/claude-01-r12.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/claude-01-r12.png (proportional size reduction; alpha and color preserved; lossless WebP)",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 194362,
+      "sha256": "172fd09d0d46a28669c2b2858d03290b042afbd5df1e0f77b9947c2d0b38a064"
+    },
+    {
+      "path": "assets/references/generated/claude-02-r12.png",
+      "kind": "generated source crop",
+      "source": "ImageGen; Claude orange icon with irregular ivory starburst, no face; new original alternate boss artwork",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 364145,
+      "sha256": "2cd674b5787b63a6c2a8ca399d330cb6eea5a60f5c9347dd26bbd8a73ff1c9f7"
+    },
+    {
+      "path": "assets/runtime/enemies/claude-02-r12.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/claude-02-r12.png (proportional size reduction; alpha and color preserved; lossless WebP)",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 215344,
+      "sha256": "9810efaf42f43d873e693b88c50be6ade852eb2f9afedeba99c2e922218385b0"
+    },
+    {
+      "path": "assets/references/generated/claude-03-r12.png",
+      "kind": "generated source crop",
+      "source": "ImageGen; Claude orange icon with irregular ivory starburst, no face; new original alternate boss artwork",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 322598,
+      "sha256": "ca4f847f2b35b5d026dd1b0acd23472f50495eeeb50e6e56adf3630e578e3c5f"
+    },
+    {
+      "path": "assets/runtime/enemies/claude-03-r12.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/claude-03-r12.png (proportional size reduction; alpha and color preserved; lossless WebP)",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 193804,
+      "sha256": "85cbd27ac9cfcc6e0eff184a72bd75d38b5bfec6d772d0fd7ca993752970883d"
+    },
+    {
+      "path": "assets/references/generated/clawd-r12.png",
+      "kind": "generated source crop",
+      "source": "ImageGen; small orange pixel Clawd mascot visual reference",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 10553,
+      "sha256": "0576be7b0687d73bf2c3174231b5c04327a8ffe56d7eaf1b56e0f2ddf413c593"
+    },
+    {
+      "path": "assets/runtime/enemies/clawd-r12.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/clawd-r12.png (proportional size reduction; alpha and color preserved; lossless WebP)",
+      "status": "TEST 05B R12 candidate; prior Claude art unchanged and selectable",
+      "bytes": 8044,
+      "sha256": "d01533b9dee065e2a501ebcae9e68659256400cff34a02571eb34055f5835626"
     }
   ]
 }

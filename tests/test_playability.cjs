@@ -294,4 +294,50 @@ test('bridge panorama renders full size without replacing weather or combat',()=
  assert.equal(calls.length,1);assert.equal(calls[0][0],run('bridgeArt'));
  assert.deepEqual(calls[0].slice(1),[0,0,960,420]);assert.equal(run('JSON.stringify({p,boss})'),before);
 });
+
+test('Claude has three independently selectable faceless designs and a Classic fallback',()=>{
+ setup();assert.equal(run('claudeForms.length'),4);
+ assert.equal(run('CLAUDE_DEFAULT_SKIN'),2);assert.equal(run('normalizeClaudeSkin(999)'),2);
+ assert.equal(run('new Set(claudeForms.map(form=>form.img)).size'),4);
+ run("menu('claudeForms')");assert.equal(run('menuItems.length'),6);
+ run('menuItems[0][1]()');assert.equal(run('boss.skin'),1);assert.equal(run('settings.claudeSkin'),1);
+ run('settings.claudeSkin=3');assert.equal(run('boss.skin'),1);
+ run('finishIntro();spawnBoss(false)');assert.equal(run('boss.skin'),3);
+ run('claudeForms[3].img.naturalWidth=0');assert.equal(run('activeClaudeImage(3)===claudeImg'),true);
+ run('claudeForms[3].img.naturalWidth=100;settings.claudeSkin=2;reset()');
+});
+test('faceless Claude uses articulated source rays without drawing facial overlays',()=>{
+ setup();run('settings.claudeSkin=2;spawnBoss(false)');
+ const oldDraw=ctx.drawImage,oldEllipse=ctx.ellipse,calls=[];let ellipses=0;
+ ctx.drawImage=(...args)=>calls.push(args);ctx.ellipse=()=>ellipses++;
+ try{
+   run('boss.st="strike";boss.stt=.22;claude(boss)');
+   assert.ok(calls.length>100);assert.ok(calls.every(a=>a[0]===run('claudeForms[2].img')));
+   assert.equal(ellipses,0);calls.length=0;
+   run('comicPortrait(false,"claude",0,0,300,200,true,1,true)');
+   assert.equal(ellipses,0);assert.equal(calls[0][0],run('claudeForms[2].img'));
+ }finally{ctx.drawImage=oldDraw;ctx.ellipse=oldEllipse;}
+});
+test('Claude victory shrinks, crossfades to Clawd, allows local gentle glow only, then preserves win flow',()=>{
+ setup();run('spawnBoss(false);hitBoss(boss.max)');
+ assert.equal(run('score'),1510);assert.equal(run('boss.hp'),0);
+ assert.equal(run('boss.st'),'defeated');assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
+ assert.ok(run('victoryPose(CLAUDE_OUTRO_SECONDS).scale>victoryPose(CLAUDE_OUTRO_SECONDS-1.35).scale'));
+ assert.equal(run('victoryPose(CLAUDE_OUTRO_SECONDS-2.2).mix'),1);
+ assert.equal(run('victoryPose(CLAUDE_OUTRO_SECONDS-1.5,true).flash'),0);
+ assert.equal(run('victoryPose(CLAUDE_OUTRO_SECONDS-2,true).hop'),0);
+ const before=run('JSON.stringify({hp:p.hp,x:p.x,score,t})');
+ run('press("right");jump();attack("x");start();hitBoss(999);for(let i=0;i<42;i++)update(.05)');
+ assert.equal(run('JSON.stringify({hp:p.hp,x:p.x,score,t})'),before);
+ assert.equal(run('mode'),'play');assert.ok(run('boss.dying>1'));
+ const oldDraw=ctx.drawImage,images=[];ctx.drawImage=(...args)=>images.push(args[0]);
+ try{run('claude(boss)');assert.deepEqual(images,[run('clawdImg')]);}finally{ctx.drawImage=oldDraw;}
+ run('for(let i=0;i<50;i++)if(mode==="play")update(.05)');
+ assert.equal(run('mode'),'win');assert.equal(run('bossDone'),true);assert.equal(run('boss'),null);
+ assert.equal(run('score'),1510);
+});
+test('dedicated transformation preview uses the same lethal hit and works from menu',()=>{
+ setup();run("settings.claudeSkin=2;menu('claudeForms');menuItems[4][1]()");
+ assert.equal(run('mode'),'play');assert.equal(run('boss.skin'),2);assert.equal(run('boss.dying'),run('CLAUDE_OUTRO_SECONDS'));
+});
 console.log(results.length+' playability checks passed');

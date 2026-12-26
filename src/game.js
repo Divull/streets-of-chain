@@ -69,7 +69,20 @@ const FRAMES = {
   ]
 };
 const $=s=>document.querySelector(s),c=$('#c'),g=c.getContext('2d');g.imageSmoothingEnabled=false;const images=a=>a.map(s=>{const i=new Image;i.src=s;return i});const hero=Object.fromEntries(Object.entries(FRAMES).map(([k,v])=>[k,images(v)]));const BG=["../assets/runtime/backgrounds/section-01.webp", "../assets/runtime/backgrounds/section-02.webp", "../assets/runtime/backgrounds/section-03.webp", "../assets/runtime/backgrounds/section-04.webp", "../assets/runtime/backgrounds/section-05.webp", "../assets/runtime/backgrounds/section-06.webp", "../assets/runtime/backgrounds/section-07.webp", "../assets/runtime/backgrounds/section-08.webp"],SP=["../assets/runtime/enemies/enemy-01.webp", "../assets/runtime/enemies/enemy-02.webp", "../assets/runtime/enemies/enemy-03.webp", "../assets/runtime/enemies/enemy-04.webp", "../assets/runtime/enemies/enemy-05.webp", "../assets/runtime/enemies/enemy-06.webp", "../assets/runtime/enemies/enemy-07.webp"];const bg=images(BG),sp=images(SP),claudeImg=new Image();claudeImg.src="../assets/references/characters/claude-v034.png";
-let settings={stick:false,sound:true,music:true,fx:true};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
+// Original character remains selectable. New icon-inspired variants are
+// faceless and use a texture-only tentacle animation rather than added eyes/mouth.
+const claudeForms=[
+  {name:'Классический',img:claudeImg},
+  {name:'A · Лучи',img:images(["../assets/runtime/enemies/claude-01-r12.webp"])[0]},
+  {name:'B · Иконка',img:images(["../assets/runtime/enemies/claude-02-r12.webp"])[0]},
+  {name:'C · Энергия',img:images(["../assets/runtime/enemies/claude-03-r12.webp"])[0]}
+];
+const clawdImg=images(["../assets/runtime/enemies/clawd-r12.webp"])[0];
+const CLAUDE_DEFAULT_SKIN=2;
+function normalizeClaudeSkin(value){return Number.isInteger(value)&&value>=0&&value<claudeForms.length?value:CLAUDE_DEFAULT_SKIN}
+function activeClaudeImage(skin){const image=claudeForms[normalizeClaudeSkin(skin)].img;return image?.naturalWidth&&image?.naturalHeight?image:claudeImg}
+
+let settings={stick:false,sound:true,music:true,fx:true,claudeSkin:CLAUDE_DEFAULT_SKIN};try{Object.assign(settings,JSON.parse(localStorage.getItem('soc-test05')||'{}'))}catch(e){}settings.claudeSkin=normalizeClaudeSkin(settings.claudeSkin);function save(){try{localStorage.setItem('soc-test05',JSON.stringify(settings))}catch(e){}$('#pad').style.display=settings.stick?'none':'grid';$('#stick').style.display=settings.stick?'block':'none';if(!settings.sound&&ac)ac.suspend().catch(()=>{});syncMusic();}
 let ac;
 const finalMusicSrc="../assets/music/Final_Resistance_Game_Mix.mp3";
 const musicTracks={
@@ -146,10 +159,19 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r11';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
-function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
-function jump(){if(mode!=='play'||intro||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
-function press(k){if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r12';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+  title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
+  menuItems=[...([1,2,3,0].map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;save();reset();spawnBoss();menu('play')},i])),
+    ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
+    ['Назад',()=>menu('menu')]];
+}else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';
+if(mode==='win'&&bossDone&&clawdImg.naturalWidth){const pet=document.createElement('img');pet.src=clawdImg.src;pet.alt='Clawd';pet.className='victory-pet';panel.append(pet);const caption=document.createElement('p');caption.textContent='CLAUDE → CLAWD';caption.className='victory-caption';panel.append(caption)}
+menuItems.forEach(([label,fn,art],i)=>{let b=document.createElement('button');b.textContent=label;
+if(art!==undefined){const thumb=document.createElement('img');thumb.src=(art==='pet'?clawdImg:claudeForms[art].img).src;thumb.alt='';thumb.className='form-thumb';b.classList?.add('form-option');b.append(thumb)}
+b.className=(art!==undefined?'form-option ':'')+(i===selection?'selected':'');b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
+function select(){if(boss?.dying&&mode==='play')return;if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(boss?.dying&&mode==='play')return;if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
+function jump(){if(mode!=='play'||intro||boss?.dying||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
+function press(k){if(boss?.dying&&mode==='play')return;if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
 let gp={},padName='';
 function hold(k,v){if(v&&!gp[k])press(k);else if(!v&&gp[k])release(k);gp[k]=v}
 function padReleaseAll(){for(let k of ['left','right','up','down','a','b','x','y','run'])if(gp[k])release(k);gp={}}
@@ -178,7 +200,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function hitEnemy(e, damage, dir 
   }
 }
 
-const BOSS_DROP_HITS=4;
+const BOSS_DROP_HITS=4,CLAUDE_OUTRO_SECONDS=4.3;
 function dropBossReward(){
   if(pickups.length>=2)return; // keep the arena clear; no endless piles
   const hpNeed=(100-p.hp)/20, energyNeed=(100-energy)/30;
@@ -191,7 +213,12 @@ function dropBossReward(){
 function hitBoss(d){
   if(!boss||boss.dying||boss.hp<=0||d<=0)return;
   boss.hp-=d;boss.hit=.2;score+=10;tone(300,.1,'square');
-  if(boss.hp<=0){boss.hp=0;boss.dying=.8;score+=1500;fx.push({x:boss.x,y:boss.y,life:.8,duration:.8,kind:'ring',dir:1});tone(150,.6,'triangle');return}
+  if(boss.hp<=0){
+    boss.hp=0;boss.dying=CLAUDE_OUTRO_SECONDS;boss.st='defeated';boss.stt=0;boss.chain=false;score+=1500;
+    keys={};stickX=stickY=runUntil=0;shots=[];
+    p.atk=null;p.z=p.vz=p.cd=p.at=p.hurt=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;p.anim='idle';
+    fx.push({x:boss.x,y:boss.y,life:.8,duration:.8,kind:'ring',dir:1});tone(150,.6,'triangle');return
+  }
   boss.dropHits++;
   if(boss.dropHits>=BOSS_DROP_HITS){boss.dropHits=0;dropBossReward()}
 }
@@ -199,7 +226,7 @@ function spawnBoss(withIntro=true){
   duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
   p.x=215;p.y=350;p.z=p.vz=p.cd=p.at=p.hurt=0;p.atk=null;p.anim='idle';p.dir=1;p.walkPhase=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;
   keys={};stickX=stickY=runUntil=0;
-  boss={x:730,y:350,hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0};
+  boss={x:730,y:350,skin:normalizeClaudeSkin(settings.claudeSkin),hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0};
   changeMusic('claude');tone(70,.5,'sawtooth');if(withIntro)beginIntro('claude')
 }const moves = {
   a: {anim:'punch', open:.12, duration:.34, range:77, lane:33, damage:17},
@@ -209,7 +236,7 @@ function spawnBoss(withIntro=true){
   hammer: {anim:'hammer', open:.32, duration:.72, range:144, lane:55, damage:62, cost:35},
 };
 function attack(kind) {
-  if (p.cd > 0 || p.hurt > .13 || p.guard) return;
+  if (boss?.dying||p.cd > 0 || p.hurt > .13 || p.guard) return;
   const name = kind === 'x' ? (weapon ? 'hammer' : 'boost') : kind;
   const move = moves[name];
   if ((move.cost && energy < move.cost) || (name === 'hammer' && p.z > 8)) return;
@@ -477,6 +504,13 @@ function updateGuard(){
 }
 function update(dt) {
   if(updateIntro(dt))return;
+  // The fight is over. Give the transformation a readable, input-safe
+  // interval without increasing the completion time, extra score or attacks.
+  if(boss?.dying){
+    p.at+=dt;
+    for(const effect of fx)effect.life-=dt;fx=fx.filter(effect=>effect.life>0);
+    bossAI(dt);return;
+  }
   t += dt;
   p.cd -= dt;
   p.hurt = Math.max(0,p.hurt-dt);
@@ -569,7 +603,7 @@ function prop(o) {
     rect(-3,-25,14,10,'#b69a66'); rect(0,-23,7,2,'#403943');
   }
 }
-function claude(b){let h=170,w=h*207/151;g.save();if(b.hit>0)g.globalAlpha=.6;g.translate(-w/2,-h+Math.sin(t*3)*4+(b.dying?(.8-b.dying)*40:0));g.scale(w/207,h/151*(b.dying?Math.max(.5,1-(.8-b.dying)*.7):1));
+function claudeClassic(b){let h=170,w=h*207/151;g.save();if(b.hit>0)g.globalAlpha=.6;g.translate(-w/2,-h+Math.sin(t*3)*4+(b.dying?(.8-b.dying)*40:0));g.scale(w/207,h/151*(b.dying?Math.max(.5,1-(.8-b.dying)*.7):1));
 if (claudeImg.naturalWidth) {
   const ease = value => { const u=clamp(value,0,1); return u*u*(3-2*u) };
   let extension=0;
@@ -593,6 +627,77 @@ let dx=p.x-b.x,dy=p.y-b.y,mag=Math.hypot(dx,dy)||1;
 for(const [ex,ey,rx] of [[69,69,6],[94,67,9]]){g.fillStyle='#fff8e9';g.beginPath();g.ellipse(ex,ey,rx,b.st==='strike'?8:5,0,0,7);g.fill();g.fillStyle='#24152b';g.beginPath();g.ellipse(ex+dx/mag*3,ey+dy/mag*2,2.6,3.5,0,0,7);g.fill();if(t%3.8<.09){g.fillStyle='#9e3517';g.fillRect(ex-rx,ey-5,rx*2,10)}}
 if(b.hp<b.max*.35){g.strokeStyle='#721e19';g.lineWidth=3;g.beginPath();g.moveTo(62,57);g.lineTo(76,64);g.moveTo(88,63);g.lineTo(108,53);g.stroke()}else{g.fillStyle='#24152b';g.beginPath();g.ellipse(86,91,13,10,0,0,7);g.fill()}
 g.restore();
+}
+
+const reduceMotion=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+function claudeArtDimensions(im){
+  const h=Math.min(170,250*im.naturalHeight/im.naturalWidth);
+  return {h,w:h*im.naturalWidth/im.naturalHeight};
+}
+// Animate radial arms in the new faceless artwork with anchored center.
+// Only texture slices deform; no extra face, eyes, mouth, or human features.
+function drawClaudeArt(b,im){
+  const {w,h}=claudeArtDimensions(im),iw=im.naturalWidth,ih=im.naturalHeight;
+  const restrained=reduceMotion();
+  let extension=0;
+  if(b.st==='wind')extension=-.14*smooth(b.stt/.45);
+  if(b.st==='strike')extension=-.14+1.14*smooth(b.stt/.22);
+  if(b.st==='recover')extension=1-smooth(b.stt/.35);
+  const cutL=Math.round(iw*.29),cutR=Math.round(iw*.71),middle=cutR-cutL;
+  const leftWidth=w*cutL/iw,midWidth=w*middle/iw,rightWidth=w*(iw-cutR)/iw;
+  const baseY=-h+(restrained?0:Math.sin(t*3)*2.4);
+  g.save();if(b.hit>0)g.globalAlpha=.65;
+  // Band size is ~2-3 logical pixels; at pixel-art scale no extra raster is drawn.
+  const step=Math.max(1,Math.ceil(ih/64));
+  for(let y=0;y<ih;y+=step){
+    const sh=Math.min(step,ih-y),dy=baseY+y*h/ih,dh=sh*h/ih;
+    const u=(y+sh*.5)/ih,tip=smooth((u-.34)/.42)*(1-.70*smooth((u-.83)/.17));
+    const sway=restrained?0:Math.sin(t*4.7+u*7.4)*tip*3;
+    const reach=tip*extension*Math.max(0,b.reach-w*.42);
+    const left=Math.max(-leftWidth*.38,b.dir<0?reach+sway:sway);
+    const right=Math.max(-rightWidth*.38,b.dir>0?reach-sway:-sway);
+    g.drawImage(im,0,y,cutL,sh,-w/2-left,dy,leftWidth+left,dh+.22);
+    g.drawImage(im,cutL,y,middle,sh,-w/2+leftWidth,dy,midWidth,dh+.22);
+    g.drawImage(im,cutR,y,iw-cutR,sh,-w/2+leftWidth+midWidth,dy,rightWidth+right,dh+.22);
+  }
+  g.restore();
+}
+function victoryPose(remaining,restrained=false){
+  const elapsed=clamp(CLAUDE_OUTRO_SECONDS-remaining,0,CLAUDE_OUTRO_SECONDS);
+  const shrink=smooth(elapsed/1.35),mix=smooth((elapsed-1.20)/.62);
+  const born=Math.max(0,elapsed-1.72),hop=restrained?0:born<.9?Math.max(0,Math.sin(born*Math.PI*2.2))*8:0;
+  const flash=restrained?0:Math.max(0,Math.sin(Math.PI*clamp((elapsed-1.23)/.66,0,1)))*.32;
+  return {elapsed,shrink,mix,scale:restrained?1:.98-.80*shrink,hop,flash,shadow:48*(1-(restrained?mix:shrink))+13*(restrained?mix:shrink)};
+}
+// A deliberate fold/shrink, one small local glow, then a square pixel pet.
+// Keep the glowing transition behind, not over, the pet's readable silhouette.
+function drawClaudeVictory(b,im){
+  const restrained=reduceMotion(),pose=victoryPose(b.dying,restrained);
+  const {w,h}=claudeArtDimensions(im);
+  if(pose.mix<1){
+    g.save();g.globalAlpha=1-pose.mix;
+    g.translate(0,-h*pose.scale*.52);g.rotate(restrained?0:Math.sin(pose.shrink*Math.PI)*.24);
+    g.scale(pose.scale*(1-.34*pose.shrink),pose.scale*(1+.12*pose.shrink));
+    g.drawImage(im,-w/2,-h*.48,w,h);g.restore();
+  }
+  if(pose.flash>0){
+    g.save();g.globalAlpha=pose.flash;g.fillStyle='#ffdba5';
+    g.beginPath();g.ellipse(0,-24,31+pose.flash*18,26+pose.flash*18,0,0,Math.PI*2);g.fill();
+    g.strokeStyle='#fff0bd';g.lineWidth=2;g.beginPath();g.ellipse(0,-24,43,35,0,0,Math.PI*2);g.stroke();g.restore();
+  }
+  if(pose.mix>0&&clawdImg.naturalWidth){
+    const H=Math.min(36,56*clawdImg.naturalHeight/clawdImg.naturalWidth),W=H*clawdImg.naturalWidth/clawdImg.naturalHeight;
+    g.save();g.globalAlpha=pose.mix;g.translate(0,-pose.hop);
+    g.drawImage(clawdImg,-W/2,-H,W,H);g.restore();
+    if(pose.mix>.8)text('CLAWD',-19,-H-pose.hop-13,'#ffd3ad',12);
+  }
+}
+function claude(b){
+  const im=activeClaudeImage(b.skin);
+  if(b.dying){drawClaudeVictory(b,im);return}
+  if(im===claudeImg){claudeClassic(b);return}
+  drawClaudeArt(b,im);
 }
 const parkedSedan=images(["../assets/runtime/props/parked-sedan.webp"])[0];
 // New imagegen raster assets: four different vehicle profiles, preserving the
@@ -1309,7 +1414,7 @@ function comicExpression(im,heroSide,kind,active,local,speaking){
   }
 }
 function comicPortrait(heroSide,kind,x,y,w,h,active,local,speaking){
-  const im=heroSide?pavelAvatar:kind==='pepe'?sp[6]:claudeImg;
+  const im=heroSide?pavelAvatar:kind==='pepe'?sp[6]:activeClaudeImage(boss?.skin??settings.claudeSkin);
   const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha=active?1:.66;
   rect(x,y,w,h,heroSide?'#10354f':'#422c51');
@@ -1324,7 +1429,7 @@ function comicPortrait(heroSide,kind,x,y,w,h,active,local,speaking){
     const react=reduced?1:active?1.018+Math.max(0,Math.sin(local*3))*.018:1;
     g.save();g.translate(x+w/2,y+h-6+nod);g.rotate(turn);g.scale(scale*react,scale*react);g.translate(-iw/2,-ih);
     g.drawImage(im,0,0);
-    if(!reduced)comicExpression(im,heroSide,kind,active,local,speaking);
+    if(!reduced&&(heroSide||kind==='pepe'||im===claudeImg))comicExpression(im,heroSide,kind,active,local,speaking);
     g.restore();
   }
   g.restore();
@@ -1369,7 +1474,7 @@ function draw() {
     if (x<-170||x>1130) continue;
     const scale=duel?(o.tag==='boss'||o.tag==='pickup'?1.15:1.48):depthScale(o.y);
     g.save();g.translate(Math.round(x),Math.round(o.y));g.scale(scale,scale);
-    if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?48:o.tag==='prop'?21:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
+    if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?(o.dying?victoryPose(o.dying,reduceMotion()).shadow:48):o.tag==='prop'?21:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
     if(o.tag==='car')drawParkedCar(o);
     else if(o.tag==='pickup')drawPickup(o);
     else if (o.tag==='prop') prop(o);
@@ -1393,7 +1498,7 @@ function draw() {
   for (const effect of fx) drawEffect(effect);
   if(duel)drawBridgeWeather(true);
   drawHud();
-  if(duel&&!intro)drawBridgeLightning();
+  if(duel&&!intro&&!boss?.dying)drawBridgeLightning();
   if(intro)drawIntro();
 }
 let last=0;function loop(n){let dt=Math.min(.05,(n-last)/1000||0);last=n;pollPad();if(mode==='play')update(dt);else if(mode==='lose')p.at+=dt;draw();requestAnimationFrame(loop)}menu('menu');requestAnimationFrame(loop);

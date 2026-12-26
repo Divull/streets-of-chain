@@ -168,3 +168,7 @@
 - User-approved comparison targets smaller upper arms, shoulder caps and slightly narrower chest, while keeping the existing face, height, clothes and movements.
 - A reversible, cached local sprite rendering profile covers all 53 gameplay frames, including combo variants, guard, falls/jumps and the three idle motions. Original art files, timing, frame dimensions, anchors, physics, audio and enemy behaviour are unchanged. The new default is athletic; settings can switch back to classic at any time.
 - NAPI Canvas QA verifies actual rendered pixels change on all 53 frames, each retains its original dimensions, and checks representative standing, running, punch, uppercut and idle poses visually. Browser/device playtest is separate.
+
+### Test 05B r21 — release the paper plane from Pavel’s hand
+- The Y throw now attaches the paper fold to the outstretched hand on punch frame 03 and follows the hero's actual facing, lane scale, bridge scale and scaled jump height. Travel is horizontal; original hit timing, target lane, 12 damage, duration and speed are preserved. No artwork, controls, music or character proportions changed.
+- PASS: 74 playability checks + 5 migration/build checks. Includes Y attack/update with bridge and two street depths, both directions, grounded/airborne and both character profiles, plus close-range and off-lane Claude checks. Lite and offline HTML built. Physical iPhone, physical controller and audible output NOT TESTED here.

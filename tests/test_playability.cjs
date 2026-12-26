@@ -604,4 +604,28 @@ test('R20 has a reversible, local render profile for every used Pavel frame',()=
  assert.ok(run('leanDisplacement(0,205,[],[[60,91]]).every(v=>v===0)'));
  assert.ok(run('leanDisplacement(70,90,[[50,75,50,105,50,125]],[[60,91]]).every(Number.isFinite)'));
 });
+// Exercise the real attack/update path. Coordinates below are independently measured
+// against punch-03-r18.png (96x127); the aircraft's -8px grip meets its fingers.
+test('R21: Y releases from the visible hand on bridge and near/far street, facing either way, grounded or airborne',()=>{
+ for(const arena of ['far','near','bridge'])for(const dir of [-1,1])for(const jumped of [false,true])for(const athletic of [false,true]){
+   setup();if(arena==='bridge')run('spawnBoss(false)');
+   const lane=arena==='bridge'?350:arena==='far'?232:370;
+   run(`es=[];props=[];p.x=252;p.y=${lane};p.dir=${dir};settings.athleticPavel=${athletic};hero.punch[2].naturalWidth=96;hero.punch[2].naturalHeight=127;
+      p.z=${jumped?75:0};p.vz=${jumped?220:0};attack("y");for(let i=0;i<3;i++)update(.05)`);
+   assert.equal(run('shots.length'),0);run('update(.01)');assert.equal(run('shots.length'),1);
+   const scale=arena==='bridge'?1.48:.80+(lane-232)/385;
+   assert.ok(Math.abs(run('shots[0].x')-dir*8-(252+dir*(92-96*.39)*.88*scale))<.001);
+   assert.ok(Math.abs(run('shots[0].y')-(lane-(run('p.z')+(127-32)*.88)*scale))<.001);
+   const x=run('shots[0].x'), y=run('shots[0].y');
+   run('update(.025)');assert.ok(Math.abs(run('shots[0].x')-x-dir*420*.025)<.001);assert.equal(run('shots[0].y'),y);
+   assert.equal(run('shots[0].ground'),lane);
+ }
+ run('settings.athleticPavel=true');
+});
+test('R21: visual launch does not change close-range Claude damage or off-lane immunity',()=>{
+ setup();run('spawnBoss(false);p.x=300;p.dir=1;boss.x=347;boss.y=p.y;boss.cd=10;attack("y");p.at=.155;update(.01)');
+ assert.equal(run('boss.max-boss.hp'),12);assert.equal(run('shots.length'),0);
+ setup();run('spawnBoss(false);p.x=300;p.dir=1;boss.x=347;boss.y=p.y-45;boss.cd=10;attack("y");p.at=.155;update(.01)');
+ assert.equal(run('boss.max-boss.hp'),0);assert.equal(run('shots.length'),1);
+});
 console.log(results.length+' playability checks passed');

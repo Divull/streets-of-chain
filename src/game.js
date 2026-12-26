@@ -436,7 +436,7 @@ function syncComboUI(){
 }
 
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(!visualAssetsReady){advanceAssetGate();return}if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':mode==='menu'?'main-menu-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r20';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: комбо',()=>{setupComboTraining();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':mode==='menu'?'main-menu-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r21';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: комбо',()=>{setupComboTraining();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
@@ -604,9 +604,24 @@ function comboPose(c){
   if(t<1.31)return [hero.kick[4],.39];
   return [hero.kick[5],.39];
 }
+// R21: attachment in the original punch-03 sprite, measured at the extended fingers.
+const PAVEL_FRAME_SCALE=.88, PAVEL_WIDE_ANCHOR=.39;
+function actorScale(y,tag) {
+  return duel?(tag==='boss'||tag==='pickup'?1.15:1.48):depthScale(y);
+}
+function paperRelease(dir) {
+  const frame=hero.punch[2], w=frame.naturalWidth||96, h=frame.naturalHeight||127;
+  const scale=actorScale(p.y,'hero'), k=scale*PAVEL_FRAME_SCALE;
+  // drawHero places its sprite above its ground anchor; jump offset is local too.
+  // Plane's folded grip is at (-8,0), so that point (not its centre) meets the hand.
+  return {x:p.x+dir*(k*w*(92/96-PAVEL_WIDE_ANCHOR)+8),
+          y:Math.round(p.y)-scale*p.z+k*h*(32/127-1)};
+}
 function strike(a) {
   if (a.name === 'y') {
-    shots.push({x:p.x+a.dir*40,y:p.y-p.z-65,ground:p.y,section:stage,dir:a.dir,life:1.1});
+    const hand=paperRelease(a.dir);
+    shots.push({...hand,hitX:p.x+a.dir*40,firstDt:Math.max(0,p.at-a.open),
+      ground:p.y,section:stage,dir:a.dir,life:1.1});
     physicalFX('paper');
     return;
   }
@@ -990,11 +1005,14 @@ function update(dt) {
   updatePickups(dt);
   if(!duel){for (const e of es) updateEnemy(e,dt);updateSmoke(dt);updateEnemyBolts(dt);}
   for (const shot of shots) {
-    shot.x+=shot.dir*420*dt;
+    // Register the original lane/hit timing; artwork starts at the hand at release.
+    shot.hitX+=shot.dir*420*dt;
+    shot.x+=shot.dir*420*Math.min(dt,shot.firstDt??dt);
+    shot.firstDt=null;
     shot.life-=dt;
-    const e=!duel&&es.find(e=>e.hp>0&&Math.abs(e.x-shot.x)<34&&Math.abs(e.y-shot.ground)<30);
+    const e=!duel&&es.find(e=>e.hp>0&&Math.abs(e.x-shot.hitX)<34&&Math.abs(e.y-shot.ground)<30);
     if (e) { hitEnemy(e,12,shot.dir); shot.life=0 }
-    else if (boss?.hp>0 && Math.abs(boss.x-shot.x)<55 && Math.abs(boss.y-shot.ground)<36) {
+    else if (boss?.hp>0 && Math.abs(boss.x-shot.hitX)<55 && Math.abs(boss.y-shot.ground)<36) {
       hitBoss(12); shot.life=0;
     }
   }
@@ -1621,8 +1639,8 @@ function drawHero() {
   g.scale(move?.dir||p.dir,1);
   if(anim==='walk'){drawWalk();return;}
   if (image?.naturalWidth) {
-    const k=.88, wide=['punch','kick','special','hammer'].includes(anim);
-    const anchor=wide?.39:.5;
+    const k=PAVEL_FRAME_SCALE, wide=['punch','kick','special','hammer'].includes(anim);
+    const anchor=wide?PAVEL_WIDE_ANCHOR:.5;
     g.drawImage(pavelRenderFrame(image),-image.naturalWidth*k*anchor,-image.naturalHeight*k,
       image.naturalWidth*k,image.naturalHeight*k);
   }
@@ -2164,7 +2182,7 @@ function draw() {
   for (const o of items) {
     const x=(o.tag==='pickup'&&o.bossDrop?o.originX+(o.x-o.originX)*clamp(o.age/.44,0,1):o.x)-cam;
     if (x<-170||x>1130) continue;
-    const scale=duel?(o.tag==='boss'||o.tag==='pickup'?1.15:1.48):depthScale(o.y);
+    const scale=actorScale(o.y,o.tag);
     g.save();g.translate(Math.round(x),Math.round(o.y));g.scale(scale,scale);
     if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?(o.dying?victoryPose(o.dying,reduceMotion()).shadow:48):o.tag==='prop'?21:o.plush?13:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
     if(o.tag==='car')drawParkedCar(o);

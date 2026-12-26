@@ -1,13 +1,13 @@
 
 const FRAMES = {
   "idle": [
-    "../assets/runtime/pavel/idle-01.png",
-    "../assets/runtime/pavel/idle-02.png",
-    "../assets/runtime/pavel/idle-03.png",
-    "../assets/runtime/pavel/idle-04.png",
-    "../assets/runtime/pavel/idle-05.png",
-    "../assets/runtime/pavel/idle-06.png",
-    "../assets/runtime/pavel/idle-07.png"
+    "../assets/runtime/pavel/idle-01-r17.png",
+    "../assets/runtime/pavel/idle-02-r17.png",
+    "../assets/runtime/pavel/idle-03-r17.png",
+    "../assets/runtime/pavel/idle-04-r17.png",
+    "../assets/runtime/pavel/idle-05-r17.png",
+    "../assets/runtime/pavel/idle-06-r17.png",
+    "../assets/runtime/pavel/idle-07-r17.png"
   ],
   "walk": [
     "../assets/runtime/pavel/walk-01.png",
@@ -15,7 +15,7 @@ const FRAMES = {
     "../assets/runtime/pavel/walk-03.png",
     "../assets/runtime/pavel/walk-04.png",
     "../assets/runtime/pavel/walk-06.png",
-    "../assets/runtime/pavel/idle-08.png"
+    "../assets/runtime/pavel/idle-08-r17.png"
   ],
   "run": [
     "../assets/runtime/pavel/walk-07.png",
@@ -131,6 +131,7 @@ const claudeForms=[
   {name:'D · Иконка · асимметрия',img:images(["../assets/runtime/enemies/claude-04-r13.webp"])[0]},
   {name:'F · Утверждённый Claude',img:images(["../assets/runtime/enemies/claude-approved-r14.webp"])[0]}
 ];
+const pepePlushImg=visualAsset("../assets/runtime/enemies/pepe-plush-r17.webp");
 const clawdImg=images(["../assets/runtime/enemies/clawd-square-r14.webp"])[0];
 const CLAUDE_DEFAULT_SKIN=5;
 const CLAUDE_FORM_ORDER=[5,1,2,3,4,0];
@@ -300,7 +301,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
     [4, 3, 2], [0, 4, 5], [5, 1, 3], [6],
   ][j];
   wave.forEach((type, k) => {
-    const hp = type === 6 ? 150 : 35 + j * 3;
+    const hp = type === 6 ? 340 : 35 + j * 3;
     es.push({x:j*L+(type===6?555:310+k*235), y:[275,335,247][k],
       type,hp,max:hp,cd:.35+k*.3,hit:0,dir:-1,section:j,step:0,motion:0,
       wind:0,recover:0,death:0,knock:0});
@@ -310,7 +311,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){if(!visualAssetsReady){advanceAssetGate();return}if(m!=='play')stopFightVoice();mode=m;keys={};stickX=stickY=0;selection=m==='claudeForms'?Math.max(0,CLAUDE_FORM_ORDER.indexOf(settings.claudeSkin)):0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r15';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
+function renderMenu(){const panel=$('#panel');panel.className=mode==='claudeForms'?'claude-form-panel':'';let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r17';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Образы Claude',()=>menu('claudeForms')],['Настройки',()=>menu('settings')]];else if(mode==='claudeForms'){
   title='ОБРАЗЫ CLAUDE';sub='Выбран: '+claudeForms[settings.claudeSkin].name+' · нажми образ для боя';
   menuItems=[...(CLAUDE_FORM_ORDER.map(i=>[claudeForms[i].name+(i===settings.claudeSkin?' · ✓':''),()=>{settings.claudeSkin=i;settings.claudeSkinExplicit=true;save();reset();spawnBoss();menu('play')},i])),
     ['Тест: превращение в Clawd',()=>{reset();spawnBoss(false);hitBoss(boss.max);menu('play')},'pet'],
@@ -336,15 +337,30 @@ let tb=on(9);if(tb&&!gp.st){gp.st=1;start()}else if(!tb)gp.st=0;break}
 if(!any&&padName){padName='';padReleaseAll()}}
 addEventListener('gamepadconnected',e=>{padName=e.gamepad?e.gamepad.id:'gamepad'});
 addEventListener('gamepaddisconnected',()=>{padName='';padReleaseAll()});
+const PEPE_OUTRO_SECONDS=2.7;
+function pepeBlocking(){return es.some(e=>e.type===6&&(e.hp>0||e.death>0))}
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));function hitEnemy(e, damage, dir = p.dir, heavy = false) {
+  if(e.hp<=0)return;
+  if(e.type===6&&e.evade>0&&!heavy){fx.push({kind:'reward',x:e.x,y:e.y-118,label:'УКЛОНЕНИЕ',color:'#b8e9cf',life:.48,duration:.48});return}
   e.hp = Math.max(0, e.hp - damage);
   e.hit = heavy ? .38 : .2;
   e.wind = 0;
   physicalFX(heavy?'heavy':'punch');
   e.knock = dir * (heavy ? 265 : 112);
+  if(e.type===6&&e.hp>0){
+    e.pepeHits=(e.pepeHits||0)+1;
+    if(e.pepeHits>=2||heavy){
+      e.pepeHits=0;e.retreat=.76;e.evade=.28;e.hit=.12;e.pepeDodgeLane=e.y<301?1:-1;
+      e.cd=Math.max(e.cd,.4);
+    }
+  }
   fx.push({kind:'hit', x:e.x, y:e.y-64, life:.21, duration:.21, dir});
   if (!e.hp) {
-    e.death = .48;
+    e.death = e.type===6?PEPE_OUTRO_SECONDS:.48;
+    if(e.type===6){
+      e.evade=e.retreat=e.wind=e.recover=e.knock=0;
+      e.plush=false;smokeClouds=[];enemyBolts=enemyBolts.filter(b=>b.type!==6);
+    }
     score += e.type === 6 ? 450 : 100;
     energy = Math.min(100, energy + 10);
     if (e.type === 6 || Math.random() < .25) p.hp = Math.min(100, p.hp + 10);
@@ -378,7 +394,7 @@ function spawnBoss(withIntro=true){
   stopFightVoice();intro=null;fightCue=null;duel=true;cam=0;stage=N-1;shots=[];pickups=[];fx=[];smokeClouds=[];enemyBolts=[];
   p.x=215;p.y=350;p.z=p.vz=p.cd=p.at=p.hurt=0;p.atk=null;p.anim='idle';p.dir=1;p.walkPhase=0;p.guard=false;p.guardRelease=false;p.guardFlash=0;
   keys={};stickX=stickY=runUntil=0;
-  boss={x:730,y:350,skin:normalizeClaudeSkin(settings.claudeSkin),hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0};
+  boss={x:730,y:350,skin:normalizeClaudeSkin(settings.claudeSkin),hp:520,max:520,dir:-1,cd:1.4,hit:0,st:'idle',stt:0,reach:210,double:0,dying:0,dropHits:0,dropNumber:0,chatLeft:0,chatNext:5.5};
   changeMusic('claude');tone(70,.5,'sawtooth');if(withIntro)beginIntro('claude')
 }const moves = {
   a: {anim:'punch', open:.12, duration:.34, range:77, lane:33, damage:17},
@@ -453,6 +469,12 @@ function bossAI(dt){
   b.hit-=dt;b.stt+=dt;b.y=350;
   if(b.dying){b.dying-=dt;if(b.dying<=0){boss=null;bossDone=true;menu('win')}return}
   const delta=p.x-b.x,dist=Math.abs(delta);
+  // Short in-world taunt, not a modal or a combat interruption.
+  b.chatLeft=Math.max(0,(b.chatLeft||0)-dt);
+  b.chatNext=(b.chatNext??5.5)-dt;
+  if(b.chatNext<=0&&b.st!=='strike'&&b.st!=='wind'){
+    b.chatLeft=2.4;b.chatNext=11.5;
+  }
   if(['idle','retreat','recover'].includes(b.st)&&dist>12)b.dir=Math.sign(delta);
   if(b.st==='idle'){
     // Stalk to striking distance; leave room to circle back after each swing.
@@ -505,6 +527,13 @@ function updateEnemy(e, dt) {
   const ranged=e.type===3||e.type===4;
   e.flash=Math.max(0,(e.flash||0)-dt);
   e.motion = Math.max(0,e.motion-dt*5);
+  if(e.type===6){
+    if(e.hp<=0){
+      if(e.death>0){e.death=Math.max(0,e.death-dt);if(!e.death)e.plush=true}
+      return;
+    }
+    e.evade=Math.max(0,(e.evade||0)-dt);
+  }
   if (e.hit > 0 || e.death > 0) {
     e.x = clamp(e.x+e.knock*dt,lo,hi);
     e.knock *= Math.pow(.023,dt);
@@ -519,8 +548,14 @@ function updateEnemy(e, dt) {
     e.wind -= dt;
     if (e.wind <= 0) {
       if(e.type===6){
-        smokeClouds.push({x:e.x+e.dir*48,y:e.y,visualY:e.y-93*depthScale(e.y),dir:e.dir,age:0,life:1.35,hit:false});
-        e.recover=.48;e.retreat=.82;e.cd=2.25;
+        const rage=e.hp<e.max*.5;
+        if(e.windKind==='coin'){
+          enemyBolts.push({x:e.x+e.dir*52,y:e.y,dir:e.dir,life:1.6,type:6,age:0});
+          physicalFX('swing');e.recover=.30;e.cd=rage?1.05:1.65;e.retreat=.32;
+        }else{
+          smokeClouds.push({x:e.x+e.dir*48,y:e.y,visualY:e.y-93*depthScale(e.y),dir:e.dir,age:0,life:1.35,hit:false,type:6});
+          e.recover=.38;e.retreat=.82;e.cd=rage?1.5:2.05;
+        }
       }else if(e.windKind==='bolt'){
         // Visible telegraph -> arcade energy projectile, fixed lane.
         enemyBolts.push({x:e.x+e.dir*53,y:e.y,dir:e.dir,life:1.8,type:e.type});
@@ -540,7 +575,8 @@ function updateEnemy(e, dt) {
   if(e.type===6&&e.retreat>0){
     const old=e.x;
     e.retreat=Math.max(0,e.retreat-dt);
-    if(Math.abs(p.x-e.x)<340)e.x=clamp(e.x-e.dir*104*dt,lo,hi);
+    if(Math.abs(p.x-e.x)<340)e.x=clamp(e.x-e.dir*(e.evade>0?186:116)*dt,lo,hi);
+    if(e.pepeDodgeLane){const ny=clamp(e.y+e.pepeDodgeLane*92*dt,232,370);if(parkingPlaces.every(o=>penetration(e.x,ny,o)<=penetration(e.x,e.y,o)))e.y=ny;if(e.retreat<=0)e.pepeDodgeLane=0}
     const moved=e.x-old;
     if(Math.abs(moved)>.01){e.step+=moved*e.dir*.13;e.motion=Math.min(1,e.motion+dt*12)}
     return;
@@ -551,11 +587,14 @@ function updateEnemy(e, dt) {
   if(ranged&&distance>82&&distance<range&&Math.abs(dy)<24&&e.cd<=0){
     e.windKind='bolt';e.wind=e.type===3?.48:.62;return;
   }
-  if (distance<(e.type===6?250:59) && Math.abs(dy)<(e.type===6?32:24) && e.cd<=0 && (e.type===6||p.z<24)) {
-    e.windKind='melee';e.wind=e.type===6?.65:.35;return;
+  if(e.type===6&&distance>=175&&distance<355&&Math.abs(dy)<28&&e.cd<=0){
+    e.windKind='coin';e.wind=e.hp<e.max*.5?.43:.68;return;
+  }
+  if (distance<(e.type===6?175:59) && Math.abs(dy)<(e.type===6?32:24) && e.cd<=0 && (e.type===6||p.z<24)) {
+    e.windKind='melee';e.wind=e.type===6?(e.hp<e.max*.5?.48:.65):.35;return;
   }
   const oldX=e.x, oldY=e.y;
-  const speed=e.type===1?112:e.type===6?76:67+e.type*5;
+  const speed=e.type===1?112:e.type===6?(e.hp<e.max*.5?112:88):67+e.type*5;
   const crowded=es.some(peer=>peer!==e && peer.hp>0 && peer.section===e.section &&
     Math.abs(peer.x-e.x)<32 && Math.abs(peer.y-e.y)<23 && (peer.x-e.x)*e.dir>0);
   const proposedX=Math.abs(dx)>(e.type===6?130:ranged&&Math.abs(dy)<35&&distance>82?(e.type===3?220:175):48)&&!crowded?clamp(e.x+e.dir*speed*dt,lo,hi):e.x;
@@ -578,14 +617,14 @@ function updateEnemy(e, dt) {
 function updateEnemyBolts(dt){
   for(const shot of enemyBolts){
     const old=shot.x;
-    shot.x+=shot.dir*(shot.type===3?326:250)*dt;
+    shot.x+=shot.dir*(shot.type===6?295:shot.type===3?326:250)*dt;shot.age=(shot.age||0)+dt;
     shot.life-=dt;
     const crossed=(x,margin)=>Math.min(old,shot.x)-margin<=x&&x<=Math.max(old,shot.x)+margin;
     if(parkingPlaces.some(car=>Math.abs(shot.y-car.y)<car.hy&&crossed(car.x,car.hx))){
       shot.life=0;continue;
     }
     if(shot.life>0&&crossed(p.x,16)&&Math.abs(shot.y-p.y)<25&&p.z<28){
-      hurtPlayer(shot.type===3?7:10,false,p.x-shot.dir*40);shot.life=0;
+      hurtPlayer(shot.type===6?11:shot.type===3?7:10,false,p.x-shot.dir*40);shot.life=0;
     }
   }
   enemyBolts=enemyBolts.filter(s=>s.life>0);
@@ -715,9 +754,9 @@ function update(dt) {
   cam=duel?0:clamp(p.x-310,0,N*L-W);
   const pepe=es.find(e=>e.type===6);
   if(!duel){
-    const visible=pepe?.hp>0&&pepe.x-cam>=-35&&pepe.x-cam<=W+35;
-    if(visible){pepeSeen=true;changeMusic('pepe');if(!pepeIntroSeen){pepeIntroSeen=true;beginIntro('pepe');return}}
-    else if(!pepe?.hp||!pepeSeen||pepe.x-cam < -180||pepe.x-cam>W+180){
+    const visible=(pepe?.hp>0||pepe?.death>0)&&pepe.x-cam>=-35&&pepe.x-cam<=W+35;
+    if(visible){pepeSeen=true;changeMusic('pepe');if(pepe.hp>0&&!pepeIntroSeen){pepeIntroSeen=true;beginIntro('pepe');return}}
+    else if((!pepe?.hp&&!pepe?.death)||!pepeSeen||pepe.x-cam < -180||pepe.x-cam>W+180){
       pepeSeen=false;changeMusic('street');
     }
   }
@@ -738,7 +777,7 @@ function update(dt) {
   fx=fx.filter(f=>f.life>0);
   if (boss) bossAI(dt);
   if (p.hp<=0) {p.at=0;menu('lose')}
-  else if (!duel&&bridgeEntryReached()&&!es.some(e=>e.type===6&&e.hp>0)&&!boss&&!bossDone) spawnBoss();
+  else if (!duel&&bridgeEntryReached()&&!pepeBlocking()&&!boss&&!bossDone) spawnBoss();
 }
 function rect(x,y,w,h,col) {
   g.fillStyle=col;
@@ -891,7 +930,7 @@ function approvedMasks(im){
   bc.globalCompositeOperation='source-over';approvedLayers={image:im,body,arms,rays};
   return approvedLayers;
 }
-function approvedArmMotion(b,a,u,w,h,restrained=false){
+function approvedArmMotion(b,a,u,w,h,restrained=false,poseTime=t){
   u=clamp(u,0,1);
   const active=b.dir===a.dir;
   let reach=0;
@@ -899,7 +938,7 @@ function approvedArmMotion(b,a,u,w,h,restrained=false){
   if(active&&b.st==='strike')reach=-.16+1.16*smooth(b.stt/.22);
   if(active&&b.st==='recover')reach=1-smooth(b.stt/.35);
   const phase=a.dir<0?0:2.1;
-  const idle=restrained?0:Math.sin(t*3.7+phase+u*4.1)*2.5*smooth(u);
+  const idle=restrained?0:Math.sin(poseTime*3.7+phase+u*4.1)*2.5*(h/204)*smooth(u);
   const tipX=(a.tip/1536-.5)*w;
   const tipY=(a.tipY/1024-1)*h;
   const strikeX=(a.dir*b.reach/1.15-tipX);
@@ -907,9 +946,9 @@ function approvedArmMotion(b,a,u,w,h,restrained=false){
   const strikeY=-h*.53-tipY;
   return {dx:u*u*reach*strikeX,dy:u*u*reach*strikeY+idle};
 }
-function drawApprovedClaude(b,im){
-  const {w,h}=claudeArtDimensions(im),iw=im.naturalWidth,ih=im.naturalHeight;
-  const restrained=reduceMotion(),baseY=-h+(restrained?0:Math.sin(t*3)*1.8);
+function drawApprovedClaude(b,im,poseTime=t,dimensions=null){
+  const {w,h}=dimensions||claudeArtDimensions(im),iw=im.naturalWidth,ih=im.naturalHeight;
+  const restrained=reduceMotion(),baseY=-h+(restrained?0:Math.sin(poseTime*3)*1.8);
   const layers=approvedMasks(im);
   g.save();if(b.hit>0)g.globalAlpha=.65;
   // Each column has its own bounded displacement, pinned to its attachment.
@@ -917,7 +956,7 @@ function drawApprovedClaude(b,im){
   const step=Math.max(1,Math.round(iw/110));
   approvedTentacles.forEach((a,i)=>{
     const layer=layers.arms[i],root=a.root*iw/1536,tip=a.tip*iw/1536;
-    const warp=x=>approvedArmMotion(b,a,(x-root)/(tip-root),w,h,restrained);
+    const warp=x=>approvedArmMotion(b,a,(x-root)/(tip-root),w,h,restrained,poseTime);
     for(let x=0;x<iw;x+=step){
       const sw=Math.min(step,iw-x),a0=warp(x),a1=warp(x+sw);
       const dx=-w/2+x*w/iw+a0.dx,dx1=-w/2+(x+sw)*w/iw+a1.dx;
@@ -926,7 +965,7 @@ function drawApprovedClaude(b,im){
     }
   });
   approvedRays.forEach((a,i)=>{
-    const r=layers.rays[i],pose=approvedRayPose(i,t,restrained);
+    const r=layers.rays[i],pose=approvedRayPose(i,poseTime,restrained);
     const rx=(a.root[0]/1536-.5)*w,ry=baseY+a.root[1]/1024*h;
     const vx=(a.tip[0]-a.root[0])*w/1536,vy=(a.tip[1]-a.root[1])*h/1024;
     const d=Math.hypot(vx,vy),ux=vx/d,uy=vy/d,k=pose.length-1;
@@ -1233,7 +1272,7 @@ function drawStreet() {
   rect(0,394,960,26,edgeShade);
 }
 function drawBridgeEntrance(){
-  if(duel||es.some(e=>e.type===6&&e.hp>0))return;
+  if(duel||pepeBlocking())return;
   const x=bridgeGate.x-cam;if(x<-100||x>W+100)return;
   g.save();g.translate(x,bridgeGate.y);
   g.fillStyle='rgba(76,210,236,.13)';g.beginPath();g.ellipse(0,0,55,18,0,0,Math.PI*2);g.fill();
@@ -1335,7 +1374,7 @@ function drawEnemyLegacy(e) {
   const stride=Math.sin(e.step)*e.motion, lift=Math.cos(e.step*2)*1.6*e.motion;
   const width=art.height*sw/sh;
   const wind=e.wind>0, strike=e.recover>.19;
-  const tilt=wind?-.12:strike?.16:e.hit>0?-.10:0;
+  const tilt=e.type===6&&e.evade>0?-.25:wind?-.12:strike?.16:e.hit>0?-.10:0;
   const forward=FACE[e.type];
   if (e.type===5) {
     g.translate(0,-42+Math.sin(t*5+e.x*.01)*6);
@@ -1380,14 +1419,14 @@ function drawEnemyLegacy(e) {
     g.beginPath();g.ellipse(forward*width*.53,-art.height*.39,13,8,-forward*.15,0,Math.PI*2);g.fill();
   }
   g.restore();
-  if (e.death || !(e.hit>0||e.wind>0||e.type===6)) return;
+  if (e.transforming||e.death || !(e.hit>0||e.wind>0||e.type===6)) return;
   if (e.wind>0) {
     g.strokeStyle='#ffbc7977';g.lineWidth=2;
     g.beginPath();g.ellipse(e.dir*16,1,e.type===6?46:30,9,0,0,Math.PI*2);g.stroke();
   }
   rect(-22,shoulders-13,44,4,'#25182e');
   rect(-22,shoulders-13,44*e.hp/e.max,4,'#ef7891');
-  if (e.type===6) {text('BOSS PEPE',-32,shoulders-19,'#ffd5a3',11);if(e.wind>0)text('ДЫМ!',-18,shoulders-32,'#ffb26c',10)}
+  if (e.type===6) {text('BOSS PEPE',-32,shoulders-19,'#ffd5a3',11);if(e.wind>0)text(e.windKind==='coin'?'БРОСОК!':'ДЫМ!',-23,shoulders-32,'#ffb26c',10);else if(e.evade>0)text('УКЛОНЕНИЕ',-32,shoulders-32,'#b8e9cf',10)}
 }
 
 // Clean whole-body art, separately cropped from the source sheet. The old
@@ -1407,7 +1446,27 @@ const enemyR11Shapes=[
 // Each source leg is articulated separately around the pelvis, using the new
 // original texture instead of painting generic legs. The stance foot stays
 // on the pavement while the other lifts, and sides alternate during movement.
+function pepeVictoryPose(e,restrained=false){
+  const elapsed=clamp(PEPE_OUTRO_SECONDS-(e.death||0),0,PEPE_OUTRO_SECONDS);
+  const shrink=smooth(elapsed/.94),mix=smooth((elapsed-.64)/.58);
+  const hop=restrained?0:Math.max(0,Math.sin(Math.PI*clamp((elapsed-1.23)/.52,0,1)))*13;
+  return {elapsed,scale:restrained?1:1-.78*shrink,mix,hop};
+}
+function drawPepeVictory(e){
+  const pose=pepeVictoryPose(e,reduceMotion());
+  if(pose.mix<1){
+    g.save();g.globalAlpha=1-pose.mix;g.scale(pose.scale,pose.scale);
+    drawEnemyLegacy({...e,death:0,hit:0,hp:1,wind:0,recover:0,motion:0,transforming:true});g.restore();
+  }
+  if(pose.mix>0&&pepePlushImg.naturalWidth){
+    const H=Math.min(45,54*pepePlushImg.naturalHeight/pepePlushImg.naturalWidth),W=H*pepePlushImg.naturalWidth/pepePlushImg.naturalHeight;
+    g.save();g.globalAlpha=pose.mix;g.translate(0,-pose.hop);
+    g.drawImage(pepePlushImg,-W/2,-H,W,H);g.restore();
+    if(pose.mix>.88)text('PLUSH PEPE',-35,-H-pose.hop-8,'#ffb6d9',10);
+  }
+}
 function drawEnemy(e){
+  if(e.type===6&&(e.death>0||e.plush)){drawPepeVictory(e);return}
   const img=enemyR11[e.type],shape=enemyR11Shapes[e.type];
   if(!shape||!img?.naturalWidth||!img?.naturalHeight){drawEnemyLegacy(e);return;}
   const H=shape.height,sw=img.naturalWidth,sh=img.naturalHeight,k=H/sh,W=sw*k;
@@ -1521,7 +1580,7 @@ function drawHud(){
     text(weapon?'BAN HAMMER':'TON BOOST',758,24,energy>=35?'#ffe0a2':'#8998a8',13);
     text(Math.floor(t/60)+':'+String(Math.floor(t)%60).padStart(2,'0'),897,24,'#dce3f0',13);
     if(mode==='play'&&stage===N-1){
-      const locked=es.some(e=>e.type===6&&e.hp>0);
+      const locked=pepeBlocking();
       text(locked?'PEPE ОХРАНЯЕТ МОСТ':'НА МОСТ ↑',locked?710:773,51,locked?'#ffb26c':'#aff1bc',11);
     }
   }
@@ -1722,7 +1781,15 @@ function comicPortrait(heroSide,kind,x,y,w,h,active,local,speaking){
     const turn=reduced?0:heroSide?-.009*nod:kind==='pepe'?.012*nod:.013*nod;
     const react=reduced?1:active?1.018+Math.max(0,Math.sin(local*3))*.018:1;
     g.save();g.translate(x+w/2,y+h-6+nod);g.rotate(turn);g.scale(scale*react,scale*react);g.translate(-iw/2,-ih);
-    g.drawImage(im,0,0);
+    if(!heroSide&&kind==='claude'&&im===claudeForms[CLAUDE_DEFAULT_SKIN].img){
+      // Use the actual independently articulated artwork, with local dialogue
+      // time because gameplay time is frozen during the comic.
+      g.save();g.translate(iw/2,ih);
+      // Inset a little to accommodate extending tips without clipping.
+      g.translate(0,-ih*.04);g.scale(.90,.90);
+      drawApprovedClaude({st:'idle',stt:0,dir:-1,reach:210,hit:0},im,intro?.elapsed??local,{w:iw,h:ih});
+      g.restore();
+    }else g.drawImage(im,0,0);
     if(!reduced&&(heroSide||kind==='pepe'||im===claudeImg))comicExpression(im,heroSide,kind,active,local,speaking);
     g.restore();
   }
@@ -1770,13 +1837,21 @@ function drawFightCue(){
   fill.addColorStop(0,'#ff5250');fill.addColorStop(.36,'#e11c26');fill.addColorStop(.65,'#b90b1a');fill.addColorStop(1,'#680611');
   g.fillStyle=fill;g.fillText('FIGHT!',0,0);g.restore();
 }
+function drawClaudeTaunt(b){
+  if(!b||b.dying||!b.chatLeft||intro||fightCue)return;
+  const width=165,height=44,x=clamp(b.x-width/2,14,W-width-14),y=74;
+  g.save();g.globalAlpha=clamp(b.chatLeft/.25,0,1);
+  rect(x-2,y-2,width+4,height+4,'#152132');rect(x,y,width,height,'#edf3f0');
+  g.fillStyle='#edf3f0';g.beginPath();g.moveTo(b.x-9,y+height-2);g.lineTo(b.x+9,y+height-2);g.lineTo(b.x,y+height+10);g.closePath();g.fill();
+  g.textAlign='center';text('404',x+width/2,y+17,'#bf283d',15);text('Vault not found!',x+width/2,y+34,'#12223a',13);g.restore();
+}
 function draw() {
   if(duel){drawBridge();drawBridgeWeather(false)}else{drawStreet();drawBridgeEntrance()}
   const items=[
     ...(duel?[]:props.filter(o=>o.hp>0).map(o=>({...o,tag:'prop'}))),
     ...(duel?[]:parkingPlaces.map(o=>({...o,tag:'car'}))),
     ...pickups.map(o=>({...o,tag:'pickup'})),
-    ...(duel?[]:es.filter(e=>e.hp>0||e.death>0).map(e=>({...e,tag:'enemy'}))),
+    ...(duel?[]:es.filter(e=>e.hp>0||e.death>0||e.plush).map(e=>({...e,tag:'enemy'}))),
     ...(boss?[{...boss,tag:'boss'}]:[]), {...p,tag:'hero'}
   ].sort((a,b)=>a.y-b.y);
   for (const o of items) {
@@ -1784,7 +1859,7 @@ function draw() {
     if (x<-170||x>1130) continue;
     const scale=duel?(o.tag==='boss'||o.tag==='pickup'?1.15:1.48):depthScale(o.y);
     g.save();g.translate(Math.round(x),Math.round(o.y));g.scale(scale,scale);
-    if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?(o.dying?victoryPose(o.dying,reduceMotion()).shadow:48):o.tag==='prop'?21:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
+    if(o.tag!=='car'&&o.tag!=='pickup')shadow(o.tag==='boss'?(o.dying?victoryPose(o.dying,reduceMotion()).shadow:48):o.tag==='prop'?21:o.plush?13:26,5,o.tag==='hero'?clamp(.55-p.z*.003,0,.55):.57);
     if(o.tag==='car')drawParkedCar(o);
     else if(o.tag==='pickup')drawPickup(o);
     else if (o.tag==='prop') prop(o);
@@ -1800,6 +1875,16 @@ function draw() {
   }
   if(!duel)for(const shot of enemyBolts){
     g.save();g.translate(shot.x-cam,shot.y-65*depthScale(shot.y));g.scale(shot.dir,1);
+    if(shot.type===6){
+      // Three gold counterfeit tokens fly as a tumbling bundle. Visually distinct
+      // from real Gram pickups and clearly telegraphed before launch.
+      g.rotate((shot.age||0)*13);
+      for(let i=-1;i<=1;i++){
+        g.fillStyle='#70431c';g.beginPath();g.ellipse(i*5,0,10,6,.35,0,7);g.fill();
+        g.fillStyle='#ffc352';g.beginPath();g.ellipse(i*5-1,-2,8,5,.35,0,7);g.fill();
+        text('G',i*5-3,1,'#90501b',8);
+      }g.restore();continue;
+    }
     const col=shot.type===3?'#65ecff':'#ff9b56';
     g.fillStyle=col;g.globalAlpha=.28;g.beginPath();g.ellipse(-7,0,21,7,0,0,7);g.fill();g.globalAlpha=1;
     rect(-18,-2,27,4,col);rect(-4,-1,12,2,'#edffff');g.restore();
@@ -1808,7 +1893,7 @@ function draw() {
   for (const effect of fx) drawEffect(effect);
   if(duel)drawBridgeWeather(true);
   drawHud();
-  if(duel&&!intro&&!fightCue&&!boss?.dying)drawBridgeLightning();
+  if(duel&&!intro&&!fightCue&&!boss?.dying){drawBridgeLightning();drawClaudeTaunt(boss)}
   if(intro)drawIntro();
   else if(fightCue)drawFightCue();
 }

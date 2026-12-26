@@ -144,3 +144,10 @@
 - Physical-sounding synthesized punch/heavy impact/guard, swing and paper-plane rustle replace oscillator-only hits; effects use cached buffers and honor FX/mute.
 - Future design idea (not implemented): Gram-funded multi-hit combo with new sprites, separate from the two existing specials; balance and activation still to agree.
 - PASS 58 playability + 5 migration checks. Physical iPhone, hardware audio and full playthrough not verified.
+
+### Test 05B r17 — boss Pepe and animated Claude comic
+- Boss Pepe now has 340 HP, visible close-range cigar-smoke windup, medium-range counterfeit coin throws, bounded dodge/retreat after successive hits, lane sidestep and faster windup under half health. Projectiles can be dodged or guarded; smoke remains a lane/jump hazard. The original pose/art and soundtrack remain.
+- Defeat clears remaining attacks, plays a 2.7 second shrink-to-plush transition using the new green Plush Pepe with pink heart; pet remains harmless until the bridge. No real NFT or on-chain action.
+- Eight approved idle/transition sprites have only their enclosed dark background alpha repaired; original RGB/dimensions preserved. Original assets remain archived in place.
+- Approved Claude portrait animates the eleven ordinary rays and two graspers using dialogue time. During combat, nonmodal periodic speech reads exactly '404 / Vault not found!'.
+- PASS 63 playability + 5 migration checks. Physical iPhone/audio/full completion by hand not tested.

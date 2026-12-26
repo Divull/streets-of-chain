@@ -449,8 +449,8 @@ test('enemy attack windup renders with valid canvas ellipse signature',()=>{
 });
 test('startup waits for every required visual and cannot start combat prematurely',()=>{
  run("for(const entry of visualAssets.values()){entry.image.naturalWidth=100;entry.image.naturalHeight=100;entry.image.complete=true;entry.failed=false;} visualAssetsReady=false;loadingFingerprint='';const slowEntry=visualAssets.values().next().value;slowEntry.image.complete=false;slowEntry.image.naturalWidth=0;slowEntry.image.naturalHeight=0;advanceAssetGate()");
- assert.equal(run('visualAssets.size'),76);
- assert.equal(run('visualAssetStatus().ready'),75);
+ assert.equal(run('visualAssets.size'),77);
+ assert.equal(run('visualAssetStatus().ready'),76);
  assert.equal(run('mode'),'loading');
  const before=run('t');
  run("start();select();press('right');loop(5000);menu('play')");
@@ -467,7 +467,7 @@ test('failed image reloads individually without discarding successful assets',()
  run("brokenEntry.image.complete=true;brokenEntry.image.naturalWidth=100;brokenEntry.image.naturalHeight=100;brokenEntry.image.onload();advanceAssetGate()");
  assert.equal(run('visualAssetsReady'),true);assert.equal(run('mode'),'menu');
 });
-console.log(results.length+' playability checks passed');
+
 
 test('all eleven ordinary Claude rays are separately layered, pulse independently and honor reduced motion',()=>{
  setup();run('settings.claudeSkin=5;spawnBoss(false);claude(boss)');
@@ -488,3 +488,41 @@ test('physical impact and paper sounds produce different cached samples and resp
  run('settings.fx=false;physicalFX("punch")'); assert.equal(run('fxStarts'),5);
  run('ac=undefined;settings.sound=false');
 });
+
+test('Pepe is tougher, dodges after successive hits, and throws telegraphed counterfeit coins at range',()=>{
+ setup();run('let pe17=es.find(e=>e.type===6);p.x=pe17.x-60;p.y=pe17.y;hitEnemy(pe17,24,1);hitEnemy(pe17,24,1)');
+ assert.equal(run('pe17.max'),340);assert.equal(run('pe17.hp'),292);assert.ok(run('pe17.evade>0&&pe17.retreat>0'));
+ run('hitEnemy(pe17,17,1)');assert.equal(run('pe17.hp'),292);
+ const x=run('pe17.x');run('for(let i=0;i<20;i++)updateEnemy(pe17,.05)');assert.ok(run('pe17.x')>x+20);
+ run('p.x=pe17.x-250;p.y=pe17.y;pe17.cd=0;pe17.wind=pe17.recover=pe17.retreat=pe17.hit=pe17.evade=0;updateEnemy(pe17,.05)');
+ assert.equal(run('pe17.windKind'),'coin');assert.ok(run('pe17.wind>.4'));assert.equal(run('enemyBolts.length'),0);
+ run('for(let i=0;i<16;i++)updateEnemy(pe17,.05)');assert.ok(run('enemyBolts.some(s=>s.type===6)'));
+ run('p.hurt=0;p.z=0;for(let i=0;i<40;i++)updateEnemyBolts(.05)');assert.equal(run('p.hp'),89);
+});
+test('Pepe rage shortens both windups; projectile can be jumped',()=>{
+ setup();run('let pr17=es.find(e=>e.type===6);pr17.hp=150;p.x=pr17.x-250;p.y=pr17.y;pr17.cd=0;updateEnemy(pr17,.05)');assert.equal(run('pr17.windKind'),'coin');assert.ok(run('pr17.wind<.5'));
+ run('p.x=pr17.x-100;pr17.wind=0;pr17.cd=0;updateEnemy(pr17,.05)');assert.equal(run('pr17.windKind'),'melee');assert.ok(run('pr17.wind<.5'));
+ run('p.z=55;enemyBolts=[{type:6,dir:1,x:p.x-12,y:p.y,life:1}];updateEnemyBolts(.1)');assert.equal(run('p.hp'),100);
+});
+test('defeated Pepe transforms before opening bridge, stays as harmless plush, removes outgoing attacks and scores once',()=>{
+ setup();run('let pet17=es.find(e=>e.type===6);smokeClouds=[{life:1}];enemyBolts=[{type:6,life:1}];hitEnemy(pet17,pet17.max,1,true)');
+ assert.equal(run('pet17.death'),2.7);assert.equal(run('pepeBlocking()'),true);assert.equal(run('score'),450);assert.equal(run('smokeClouds.length+enemyBolts.length'),0);
+ run('hitEnemy(pet17,100,1);for(let i=0;i<54;i++)updateEnemy(pet17,.05)');assert.equal(run('score'),450);
+ run('updateEnemy(pet17,.05)');assert.equal(run('pet17.plush'),true);assert.equal(run('pepeBlocking()'),false);
+ assert.ok(run("pepePlushImg.src.endsWith('pepe-plush-r17.webp')"));run('drawEnemy(pet17)');
+});
+test('Claude intro uses the same animated rays with dialogue time and taunts periodically without blocking play',()=>{
+ setup();run('settings.claudeSkin=5;spawnBoss();intro.elapsed=1.1');
+ const old=ctx.drawImage,calls=[];ctx.drawImage=(...a)=>calls.push(a[0]);
+ try{run('comicPortrait(false,"claude",503,65,402,207,true,1.1,true)');assert.ok(calls.includes(run('approvedLayers.rays[0].layer')));assert.ok(calls.includes(run('approvedLayers.arms[0]')));}
+ finally{ctx.drawImage=old}
+ run('finishIntro();finishFightCue();boss.chatNext=0;boss.st="idle";bossAI(.01)');
+ assert.ok(run('boss.chatLeft>2'));assert.equal(run('mode'),'play');assert.equal(run('intro'),null);assert.equal(run('fightCue'),null);
+ const textOld=ctx.fillText,lines=[];ctx.fillText=(s)=>lines.push(s);
+ try{run('drawClaudeTaunt(boss)');assert.deepEqual(lines,['404','Vault not found!']);}finally{ctx.fillText=textOld}
+});
+test('all eight repaired idle frames are used, including the walking transition',()=>{
+ assert.ok(run("FRAMES.idle.every(p=>p.endsWith('-r17.png'))"));
+ assert.ok(run("FRAMES.walk.some(p=>p.endsWith('idle-08-r17.png'))"));
+});
+console.log(results.length+' playability checks passed');

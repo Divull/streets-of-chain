@@ -986,6 +986,86 @@
       "status": "R16 test",
       "bytes": 7244,
       "sha256": "0ea5a5af317048eff5827d0a7150b72926ac363068bf288ec7d95180a1de5749"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-01-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17984,
+      "sha256": "807c6bddd0995dfe4a6d0d2e2e2d2d65bd7a60d5e7dfa781dfad9b1a4b573113"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-02-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 18261,
+      "sha256": "4f5b6082479da901b9f7b3cf43f158ce9ad66e43375b8c6ee3dae7f6cbc13a4b"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-03-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17165,
+      "sha256": "cae7e2aa188b5bc888201d3be2df493ab95907b71f3256f09a1fb6c91b98116e"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-04-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17313,
+      "sha256": "478a3839a4f3bba13df0822b9b5c19bca0d9e6c0056d943fe7106ac77569eeed"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-05-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17988,
+      "sha256": "af6d61e436c57d0b35263a8f6e16f84e1961c44b0dc1ef0e42f4b3cd88ab1100"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-06-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17523,
+      "sha256": "f9cf2a66f5db346849f410616bf357a02e299defc1ab5996c728b0f23e5576c8"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-07-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17337,
+      "sha256": "22de3ef71a213644131cfd54f56417bf8ebc899c8932d783b24f96543c65c021"
+    },
+    {
+      "path": "assets/runtime/pavel/idle-08-r17.png",
+      "kind": "R17 game art",
+      "source": "alpha-only repair of approved idle frame; original RGB and dimensions preserved",
+      "status": "R17 test",
+      "bytes": 17378,
+      "sha256": "65d38b95553cdefe86ca0cbc7258f258c2fe60369b85e6cbbc10eb08e21b7120"
+    },
+    {
+      "path": "assets/runtime/enemies/pepe-plush-r17.webp",
+      "kind": "R17 game art",
+      "source": "Original generated transparent pseudo-3D game adaptation of Telegram Plush Pepe gift reference, https://zemno.io/assets/plush-pepe.png",
+      "status": "R17 test",
+      "bytes": 63702,
+      "sha256": "25ac582da716f50a1a454a81e2774cd469439dae96112cf24bd75fdf8853e50c"
+    },
+    {
+      "path": "assets/references/generated/pepe-plush-r17.png",
+      "kind": "R17 game art",
+      "source": "ImageGen original source mascot, derived from visual reference",
+      "status": "R17 test",
+      "bytes": 1485841,
+      "sha256": "95edacbd626193670143613deac2ea804d1dabdc4ed463a1c27c0f1d033d3d9b"
     }
   ]
 }

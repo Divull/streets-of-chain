@@ -870,7 +870,7 @@ const carPictures=Object.fromEntries(Object.entries({
 // reaches his shoulders, while an SUV or van is nearly his standing height.
 const depthScale=y=>.80+(y-232)/385;
 const carModels={
-  sedan:{w:224,h:96}, hatch:{w:192,h:94,body:'#8e394e',light:'#ce627d',dark:'#451e36'},
+  sedan:{w:224,h:96,body:'#465968',light:'#8ca4b0',dark:'#263743'}, hatch:{w:192,h:94,body:'#8e394e',light:'#ce627d',dark:'#451e36'},
   suv:{w:232,h:114,body:'#496170',light:'#7895a1',dark:'#243b4e'},
   wagon:{w:238,h:101,body:'#786b49',light:'#c3ac6e',dark:'#413e36'},
   van:{w:241,h:119,body:'#596278',light:'#9ba8c5',dark:'#303848'}

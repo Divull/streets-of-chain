@@ -90,3 +90,5 @@ html,body,body *,body *::before,body *::after{
  #panel.main-menu-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:7px}
  #panel.main-menu-panel h1,#panel.main-menu-panel p,#panel.main-menu-panel small,#panel.main-menu-panel>div,#panel.main-menu-panel>button:first-of-type{grid-column:1/-1}
 }
+
+.chapter-intro-panel{width:min(94%,850px);max-height:96%;overflow:auto}.chapter-intro-video{display:block;width:100%;max-height:66vh;background:#07101c;border-radius:10px;object-fit:contain}.chapter-intro-panel button{margin:8px auto 0;display:block}.chapter-intro-panel p{margin:4px 0 10px}

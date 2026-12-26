@@ -172,3 +172,8 @@
 ### Test 05B r21 — release the paper plane from Pavel’s hand
 - The Y throw now attaches the paper fold to the outstretched hand on punch frame 03 and follows the hero's actual facing, lane scale, bridge scale and scaled jump height. Travel is horizontal; original hit timing, target lane, 12 damage, duration and speed are preserved. No artwork, controls, music or character proportions changed.
 - PASS: 74 playability checks + 5 migration/build checks. Includes Y attack/update with bridge and two street depths, both directions, grounded/airborne and both character profiles, plus close-range and off-lane Claude checks. Lite and offline HTML built. Physical iPhone, physical controller and audible output NOT TESTED here.
+
+### R22 — independent Chapter I playtest
+- Five user-approved bot designs and First Bug in a gated 4-wave street route, one continuous dawn city image. Individual speed, hit points, attack wind-up, melee/ranged virus, boss retreat. New level scene toggles do not change the existing city/bridge modes.
+- No Gram economy/specials/charge/coin idle for the 2013 chapter. Existing attack, movement, block, jump and corrected paper-plane launch reused. Original First Connection music. Intro V3 is a skippable silent animated candidate; no fight time accrues while it plays.
+- PASS 78 playability + 5 migration/build checks. Physical iOS/device controller/audio not verified.

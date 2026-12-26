@@ -1418,6 +1418,94 @@
       "status": "R19 test",
       "bytes": 730122,
       "sha256": "2f8efb764d9b74920a3ce30b0b6187ed277f6ee0d8ba44826f29ac8d721cddd8"
+    },
+    {
+      "path": "assets/runtime/level01/spam-bot.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 71808,
+      "sha256": "f34876a342a57b92d81c462aac1ab1bdd84c4af5d079b852c6a8a3cbdc278b00"
+    },
+    {
+      "path": "assets/runtime/level01/first-bug.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 53874,
+      "sha256": "a994b54a2f7815de3b7529a422ff4ea53b857a83b68447db2290d5e78920f2d6"
+    },
+    {
+      "path": "assets/runtime/level01/glitch-bot.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 63356,
+      "sha256": "9410e8941a568d934e4f579e070ffea23a7604bd63d26fcf0cdc0173d169853f"
+    },
+    {
+      "path": "assets/runtime/level01/virus.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 76574,
+      "sha256": "83a72baf3c21d2bef0cefcd2fc2aab40a082c7b706f021c0f7bd12790589cd24"
+    },
+    {
+      "path": "assets/runtime/level01/panorama.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 332494,
+      "sha256": "73c904af8f609276813de45dcee538f488aa7394920f9e0ac9774f9e9754c9cb"
+    },
+    {
+      "path": "assets/runtime/level01/office-heavy.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 91990,
+      "sha256": "27321456b9e43b02622bb7501a12a635ad270e2d61488b69ba494949836334d1"
+    },
+    {
+      "path": "assets/runtime/level01/server-guard.webp",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 72680,
+      "sha256": "72bca8dc1ebd589ea8efe5dcc52236b5ca1a831705f328241b450da0b016f173"
+    },
+    {
+      "path": "assets/references/generated/level01-panorama.png",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "source preserved",
+      "bytes": 1280887,
+      "sha256": "679dea6736ac2d916886e9b8c818a113b47a32d262b31e47421c1f29936dab94"
+    },
+    {
+      "path": "assets/references/generated/level01-enemies.png",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "source preserved",
+      "bytes": 1637718,
+      "sha256": "78f146662404b961b9fa4b108f563c3df64d8df0ea8f51dbdd772073ee701129"
+    },
+    {
+      "path": "assets/references/generated/level01-first-bug.png",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "source preserved",
+      "bytes": 1592138,
+      "sha256": "bee8abe236726c111a3c59a2a4c5a8be6283fc5aaf1abf24b2703f5111776718"
+    },
+    {
+      "path": "assets/story/level01-intro-v3.mp4",
+      "kind": "Chapter I original candidate",
+      "source": "user-approved Level 01 concept assets / R22",
+      "status": "runtime test",
+      "bytes": 1002281,
+      "sha256": "5cfc38948e82caffd1cb0f55176a6541fbcc2c9f4c7f93d2824982ed336188dd"
     }
   ]
 }

@@ -449,8 +449,8 @@ test('enemy attack windup renders with valid canvas ellipse signature',()=>{
 });
 test('startup waits for every required visual and cannot start combat prematurely',()=>{
  run("for(const entry of visualAssets.values()){entry.image.naturalWidth=100;entry.image.naturalHeight=100;entry.image.complete=true;entry.failed=false;} visualAssetsReady=false;loadingFingerprint='';const slowEntry=visualAssets.values().next().value;slowEntry.image.complete=false;slowEntry.image.naturalWidth=0;slowEntry.image.naturalHeight=0;advanceAssetGate()");
- assert.equal(run('visualAssets.size'),89);
- assert.equal(run('visualAssetStatus().ready'),88);
+ assert.equal(run('visualAssets.size'),96);
+ assert.equal(run('visualAssetStatus().ready'),95);
  assert.equal(run('mode'),'loading');
  const before=run('t');
  run("start();select();press('right');loop(5000);menu('play')");
@@ -627,5 +627,44 @@ test('R21: visual launch does not change close-range Claude damage or off-lane i
  assert.equal(run('boss.max-boss.hp'),12);assert.equal(run('shots.length'),0);
  setup();run('spawnBoss(false);p.x=300;p.dir=1;boss.x=347;boss.y=p.y-45;boss.cd=10;attack("y");p.at=.155;update(.01)');
  assert.equal(run('boss.max-boss.hp'),0);assert.equal(run('shots.length'),1);
+});
+
+test('R22 chapter 1 is isolated, all five bot kinds plus First Bug, no Gram or superattacks',()=>{
+ run("setupChapterOne();menu('play');settings.sound=false;settings.music=false");
+ assert.equal(run('chapterOne'),true);assert.equal(run('es.length'),12);
+ assert.equal(run('new Set(es.map(e=>e.type)).size'),6);assert.equal(run('musicKey'),'first');
+ assert.ok(run("props.every(x=>x.drop==='health')"));assert.equal(run('grams'),0);
+ assert.equal(run('energy'),0);assert.equal(run("startCombo()"),false);
+ run("attack('x');press('x');press('combo');update(.02)");assert.equal(run('p.atk'),null);assert.equal(run('keys.x'),undefined);
+ run("setWeapon();attack('y');for(let i=0;i<6;i++)update(.04)");
+ assert.equal(run('shots.length'),1);assert.equal(run('energy'),0);
+ assert.equal(run("idleMotionPose(19).kind"),'plane');
+ run("draw();reset();menu('play')");
+ assert.equal(run('chapterOne'),false);assert.equal(run('es.filter(e=>e.type===6).length'),1);
+ assert.equal(run('musicKey'),'street');
+});
+test('R22 chapter gates prevent passing enemies, open when cleared and end on bug defeat',()=>{
+ run("setupChapterOne();menu('play');p.x=ch1RightLimit()-2;keys.right=true;for(let i=0;i<5;i++)update(.05)");
+ assert.equal(run('p.x'),run('ch1RightLimit()'));assert.equal(run('ch1Wave'),0);
+ for(let n=0;n<4;n++){
+  run("es.filter(e=>e.section===ch1Wave).forEach(e=>{e.hp=0;e.death=e.hit=0});chapterWaveUpdate()");
+  assert.equal(run('ch1Wave'),n+1);
+ }
+ assert.equal(run('es.find(e=>e.type===12).hp'),230);
+ run("const bug01=es.find(e=>e.type===12);hitEnemy(bug01,230,1,true);bug01.death=bug01.hit=0;chapterWaveUpdate()");
+ assert.equal(run('mode'),'win');assert.equal(run('ch1Complete'),true);assert.ok(run('score>=1000'));
+});
+test('R22 five enemy archetypes move, attack, damage, and use actual new assets',()=>{
+ run("setupChapterOne();menu('play');p.x=500;p.y=300;const scout01=es[0];scout01.x=p.x-30;scout01.y=p.y;scout01.cd=0;updateEnemy(scout01,.05)");
+ assert.ok(run('scout01.wind>0'));run("for(let i=0;i<10;i++)updateEnemy(scout01,.05)");
+ assert.ok(run('p.hp<100'));
+ run("ch1Wave=2;const virus01=es.find(e=>e.type===10);virus01.x=2100;virus01.y=300;p.x=1940;p.y=300;virus01.cd=0;updateEnemy(virus01,.05)");
+ assert.equal(run('virus01.windKind'),'bolt');run("for(let i=0;i<15;i++)updateEnemy(virus01,.05)");
+ assert.ok(run('enemyBolts.some(b=>b.type===10)'));run("es.forEach(e=>{e.wind=.1;drawEnemy(e)});drawChapterOne()");
+ assert.equal(run('ch1Art.length'),6);
+});
+test('R22 chapter intro can be skipped, no gameplay time elapses before video',()=>{
+ run("startChapterOne(true)");assert.equal(run('mode'),'chapterIntro');assert.equal(run('t'),0);
+ run("start()");assert.equal(run('mode'),'play');assert.equal(run('t'),0);
 });
 console.log(results.length+' playability checks passed');

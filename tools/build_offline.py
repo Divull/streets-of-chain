@@ -10,7 +10,7 @@ def build():
     html = (ROOT/'src/index.html').read_bytes().decode('utf-8')
     css = (ROOT/'src/style.css').read_bytes().decode('utf-8')
     js = (ROOT/'src/game.js').read_bytes().decode('utf-8')
-    types = {'.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.gif':'image/gif'}
+    types = {'.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg','.gif':'image/gif','.mp4':'video/mp4'}
     for asset in manifest['assets']:
         path = asset['path']
         mime = types.get(Path(path).suffix)

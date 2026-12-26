@@ -146,7 +146,7 @@ const L=1160,N=8,W=960,names=['Набережная','Магазины','Под�
 }
 keys={};stickX=stickY=0;runUntil=0;}reset();save();
 function setWeapon(){weapon=1-weapon;$('#weapon').textContent=weapon?'BAN HAMMER':'TON BOOST';tone(500,.08,'sine')}function menu(m){mode=m;keys={};stickX=stickY=0;selection=0;$('#overlay').style.display=m==='play'?'none':'grid';if(m==='play'){audio();syncMusic();return}syncMusic();renderMenu()}
-function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r10';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
+function renderMenu(){const panel=$('#panel');let title='STREETS OF CHAIN',sub='Уровень 10 · Город игроков · Test 05B r11';if(mode==='menu')menuItems=[['Играть',()=>{reset();menu('play')}],['Тест: парковка',()=>{reset();stage=5;p.x=5*L+165;p.y=324;cam=clamp(p.x-310,0,N*L-W);menu('play')}],['Тест: Pepe',()=>{reset();stage=N-1;p.x=(N-1)*L+250;p.y=305;cam=clamp(p.x-310,0,N*L-W);changeMusic('pepe');menu('play')}],['Тест: Claude',()=>{reset();spawnBoss();menu('play')}],['Настройки',()=>menu('settings')]];else if(mode==='pause'){title='ПАУЗА';menuItems=[['Продолжить',()=>menu('play')],['Настройки',()=>menu('settingsPause')],['Главное меню',()=>menu('menu')]]}else if(mode.startsWith('settings')){title='НАСТРОЙКИ';menuItems=[['Управление: '+(settings.stick?'ДЖОЙСТИК':'КРЕСТОВИНА'),()=>{settings.stick=!settings.stick;save();renderMenu()}],['Общий звук: '+(settings.sound?'ВКЛ':'ВЫКЛ'),()=>{settings.sound=!settings.sound;save();audio();renderMenu()}],['Музыка: '+(settings.sound&&settings.music?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.music=!settings.music;save();renderMenu()}],['Эффекты: '+(settings.sound&&settings.fx?'ВКЛ':'ВЫКЛ'),()=>{if(settings.sound)settings.fx=!settings.fx;save();renderMenu()}],['Назад',()=>menu(mode==='settingsPause'?'pause':'menu')]]}else{title=mode==='win'?'МОСТ ОТКРЫТ!':'GAME OVER';sub='Очки: '+score+' · '+Math.floor(t)+' сек.';menuItems=[['Повторить',()=>{reset();menu('play')}],['Главное меню',()=>menu('menu')]]}panel.innerHTML='<h1>'+title+'</h1><p>'+sub+'</p>';menuItems.forEach(([label,fn],i)=>{let b=document.createElement('button');b.textContent=label;b.className=i===selection?'selected':'';b.onclick=()=>{audio();fn()};panel.append(b)});let small=document.createElement('small');small.textContent='SELECT — выбор · START — подтверждение';panel.append(small);let nav=document.createElement('div');nav.style.cssText='display:flex;gap:10px';for(const [label,fn] of [['SELECT',select],['START',start]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;nav.append(b)}panel.append(nav)}
 function select(){if(mode==='play')setWeapon();else{selection=(selection+1)%menuItems.length;renderMenu()}}function start(){audio();if(intro){finishIntro();return}if(mode==='play')menu('pause');else menuItems[selection]?.[1]()}$('#select').onclick=select;$('#start').onclick=start; // menu overlay has equivalent buttons for touch
 function jump(){if(mode!=='play'||intro||p.vz||p.z||p.atk||p.guard||p.hurt>.13)return;p.vz=430;tone(320,.12,'triangle')}
 function press(k){if(intro){if(k==='a'||k==='b')finishIntro();return}if(!keys[k]&&(k==='left'||k==='right')){let n=performance.now();if(lastDir===k&&n-lastTap<350)runUntil=t+10;lastDir=k;lastTap=n}if(!keys[k]&&k==='up'&&(duel||performance.now()-lastUpTap<350))jump();if(k==='up')lastUpTap=performance.now();keys[k]=true}function release(k){keys[k]=false;if(k==='left'||k==='right')runUntil=0}document.querySelectorAll('[data-k]').forEach(b=>{b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);b.dataset.k==='jump'?jump():press(b.dataset.k)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>release(b.dataset.k)});let stick=$('#stick');function drag(e){let r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/(r.width*.35),y=(e.clientY-r.top-r.height/2)/(r.height*.35),d=Math.max(1,Math.hypot(x,y));stickX=x/d;stickY=y/d;$('#knob').style.transform=`translate(calc(-50% + ${stickX*r.width*.24}px),calc(-50% + ${stickY*r.height*.24}px))`}stick.onpointerdown=e=>{e.preventDefault();stick.setPointerCapture(e.pointerId);drag(e)};stick.onpointermove=e=>{if(stick.hasPointerCapture(e.pointerId))drag(e)};stick.onpointerup=stick.onpointercancel=stick.onlostpointercapture=()=>{stickX=stickY=0;$('#knob').style.transform='translate(-50%,-50%)'};const km={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down',j:'a',k:'b',u:'x',i:'y',Shift:'run',' ':'jump',Space:'jump'};onkeydown=e=>{if(e.key==='Enter'&&!e.repeat){start();return}if((e.key==='Tab'||e.key==='q')&&!e.repeat){e.preventDefault();select();return}if(e.key===' '&&mode==='play')e.preventDefault();const kmv=km[e.key];if(kmv){e.preventDefault();if(!e.repeat)(kmv==='jump'?jump():press(kmv))}};onkeyup=e=>{if(km[e.key]&&km[e.key]!=='jump')release(km[e.key])};onblur=()=>{keys={};stickX=stickY=0};
@@ -595,6 +595,15 @@ if(b.hp<b.max*.35){g.strokeStyle='#721e19';g.lineWidth=3;g.beginPath();g.moveTo(
 g.restore();
 }
 const parkedSedan=images(["../assets/runtime/props/parked-sedan.webp"])[0];
+// New imagegen raster assets: four different vehicle profiles, preserving the
+// approved sedan as-is. All are tightly cropped to tire contact.
+const carPictures=Object.fromEntries(Object.entries({
+  hatch:"../assets/runtime/props/hatch-r11.webp",
+  suv:"../assets/runtime/props/suv-r11.webp",
+  wagon:"../assets/runtime/props/wagon-r11.webp",
+  van:"../assets/runtime/props/van-r11.webp"
+}).map(([name,url])=>[name,images([url])[0]]));
+
 // World-space dimensions share Pavel's depth scale; the roof of a sedan
 // reaches his shoulders, while an SUV or van is nearly his standing height.
 const depthScale=y=>.80+(y-232)/385;
@@ -616,6 +625,14 @@ const parkingPlaces=[
 const vehicleCache={};
 function drawVehicleModel(car){
   const m=carModels[car.model],w=m.w,h=m.h;
+  const raster=carPictures[car.model];
+  if(raster?.naturalWidth&&raster?.naturalHeight){
+    // Preserve the generated car's real proportions. Fit within existing
+    // world dimensions; lowest visible tire meets the established road plane.
+    const k=Math.min(w/raster.naturalWidth,h/raster.naturalHeight);
+    const rw=raster.naturalWidth*k,rh=raster.naturalHeight*k;
+    g.drawImage(raster,-rw/2,-rh,rw,rh);return;
+  }
   if(car.model==='sedan'&&parkedSedan.naturalWidth){
     // The transparent tail of the source sprite must end below wheel contact.
     g.drawImage(parkedSedan,-w/2,-h+h*(6/181),w,h);return;
@@ -908,7 +925,7 @@ function drawLeg(hipX,hipY,kneeX,kneeY,footX,footY,art,front) {
   rect(footX-5,footY-6,3,2,'#a1a4aa');
   rect(kneeX-2,kneeY,4,5,front?'#293146':'#20263a');
 }
-function drawEnemy(e) {
+function drawEnemyLegacy(e) {
   const art=enemyArt[e.type], image=sp[e.type], [sx,sy,sw,sh]=art.crop;
   g.save();
   if (e.death>0) {
@@ -972,6 +989,72 @@ function drawEnemy(e) {
   rect(-22,shoulders-13,44,4,'#25182e');
   rect(-22,shoulders-13,44*e.hp/e.max,4,'#ef7891');
   if (e.type===6) {text('BOSS PEPE',-32,shoulders-19,'#ffd5a3',11);if(e.wind>0)text('ДЫМ!',-18,shoulders-32,'#ffb26c',10)}
+}
+
+// Clean whole-body art, separately cropped from the source sheet. The old
+// portraits remain intact, including Pepe and his cigar alignment.
+const enemyR11=images([
+  "../assets/runtime/enemies/gangster-r11.webp",
+  "../assets/runtime/enemies/dog-r11.webp",
+  "../assets/runtime/enemies/zombie-r11.webp",
+  "../assets/runtime/enemies/pixelverse-r11.webp",
+  "../assets/runtime/enemies/mech-r11.webp",
+  "../assets/runtime/enemies/meme-r11.webp"
+]);
+const enemyR11Shapes=[
+  {height:107,pelvis:.61},{height:119,pelvis:.65},{height:115,pelvis:.67},
+  {height:117,pelvis:.64},{height:116,pelvis:.61},{height:90,pelvis:.65}
+];
+// Each source leg is articulated separately around the pelvis, using the new
+// original texture instead of painting generic legs. The stance foot stays
+// on the pavement while the other lifts, and sides alternate during movement.
+function drawEnemy(e){
+  const img=enemyR11[e.type],shape=enemyR11Shapes[e.type];
+  if(!shape||!img?.naturalWidth||!img?.naturalHeight){drawEnemyLegacy(e);return;}
+  const H=shape.height,sw=img.naturalWidth,sh=img.naturalHeight,k=H/sh,W=sw*k;
+  const advance=Math.sin(e.step)*e.motion;
+  const wind=e.wind>0,strike=e.recover>.19,tilt=wind?-.07:strike?.10:e.hit>0?-.05:0;
+  g.save();
+  if(e.death>0){g.globalAlpha=clamp(e.death/.35,0,1);g.rotate(-(1-e.death/.48)*e.dir*1.25);}
+  g.scale(e.dir===FACE[e.type]?1:-1,1);
+  if(e.hit>0)g.globalAlpha*=.77;
+  if(e.type===5){
+    g.translate(0,-42+Math.sin(t*5+e.x*.01)*6);g.rotate(tilt);
+    if(wind)rect(-29,-48,58,1,'#ffad76');
+    g.drawImage(img,-W/2,-H,W,H);
+    g.restore();return;
+  }
+  const cut=Math.round(sh*shape.pelvis),upper=cut*k,lower=H-upper,hip=-lower;
+  // Left and right source leg areas are drawn with a slight shear around
+  // the unchanged hip. Draw the upper body last to cover the join.
+  const mid=Math.round(sw/2);
+  for(const [side,sx,partW] of [[-1,0,mid],[1,mid,sw-mid]]){
+    const dx=advance*side*8,up=Math.max(0,advance*side*6);
+    g.save();g.translate(0,hip);
+    g.transform(1,0,dx/lower,(lower-up)/lower,0,0);
+    g.drawImage(img,sx,cut-1,partW,sh-cut+1,sx*k-W/2,-k,partW*k,lower+k);
+    g.restore();
+  }
+  g.save();g.translate(0,hip);
+  g.rotate(tilt);
+  g.drawImage(img,0,0,sw,cut+2,-W/2,-upper,W,(cut+2)*k);
+  g.restore();
+  // The existing attack logic is untouched. Match effects to the new
+  // artwork's visible forward weapon/hand, without moving hitboxes.
+  if((e.type===3||e.type===4)&&(e.windKind==='bolt'||e.flash>0)){
+    const muzzleX=W*(e.type===3?.46:.36),muzzleY=-H*(e.type===3?.51:.40);
+    if(e.wind>0){g.fillStyle='#6feeff';g.beginPath();g.arc(muzzleX,muzzleY,2.5+2*Math.sin(t*18)**2,0,7);g.fill()}
+    if(e.flash>0){g.fillStyle=e.type===3?'#affcff':'#ffbd78';g.beginPath();g.moveTo(muzzleX-3,muzzleY-5);g.lineTo(muzzleX+21,muzzleY);g.lineTo(muzzleX-3,muzzleY+5);g.closePath();g.fill()}
+  }
+  if(strike&&e.windKind!=='bolt'){
+    g.fillStyle=enemyArt[e.type].light;g.globalAlpha*=.75;
+    g.beginPath();g.ellipse(W*.48,-H*.54,12,7,-.12,0,Math.PI*2);g.fill();
+  }
+  g.restore();
+  if(e.death||!(e.hit>0||e.wind>0))return;
+  if(e.wind>0){g.strokeStyle='#ffbc7977';g.lineWidth=2;g.beginPath();g.ellipse(e.dir*16,1,30,9,0,Math.PI*2);g.stroke();}
+  rect(-22,-H-13,44,4,'#25182e');
+  rect(-22,-H-13,44*e.hp/e.max,4,'#ef7891');
 }
 function drawPickup(prize){
   const age=prize.age, u=clamp(age/.44,0,1), hop=prize.bossDrop&&u<1?54*(1-u)+Math.sin(u*Math.PI)*28:age<.28?Math.sin(age/.28*Math.PI)*23:2+Math.sin(age*4)*2;
@@ -1046,6 +1129,7 @@ function drawHud(){
   text('GRAM '+grams,268,54,'#ffcb5d',12);
   if(p.guard)text('БЛОК',duel?538:408,54,'#a5e3ff',12);
 }
+const bridgeArt=images(["../assets/runtime/backgrounds/bridge-r11.webp"])[0];
 let harborBackdrop;
 function makeHarborBackdrop(){
   const el=document.createElement('canvas');el.width=W;el.height=420;
@@ -1094,6 +1178,11 @@ function makeHarborBackdrop(){
   return el;
 }
 function drawBridge(){
+  if(bridgeArt?.naturalWidth&&bridgeArt?.naturalHeight){
+    // The new panorama contains the actual near rail and wet playable deck.
+    // Dynamic rain, litter and flash still render in the usual separate layers.
+    g.drawImage(bridgeArt,0,0,W,420);return;
+  }
   if(!harborBackdrop)harborBackdrop=makeHarborBackdrop();
   g.drawImage(harborBackdrop,0,0);
   for(let i=0;i<32;i++){
@@ -1187,13 +1276,12 @@ function comicExpression(im,heroSide,kind,active,local,speaking){
   const mouth=active&&speaking?Math.max(0,Math.sin(local*19)*.75+.25*Math.sin(local*31)):0;
   const blink=(local+(heroSide?.38:.81))%2.2>.0&&((local+(heroSide?.38:.81))%2.2)<.10;
   if(heroSide){
-    // Pavel: a short squint, a measured mouth movement and a raised brow.
+    // Pavel: preserve the painted mouth and use the eyes and whole portrait for expression.
     if(blink){
       g.strokeStyle='#523122';g.lineWidth=.9;g.beginPath();g.moveTo(33,44);g.lineTo(44,44.5);g.moveTo(52,43);g.lineTo(62,43.1);g.stroke();
     }
     if(active){
       g.strokeStyle='#38251f';g.lineWidth=.65;g.beginPath();g.moveTo(34,41);g.lineTo(43,39.5-Math.sin(local*3)*.4);g.stroke();
-      if(mouth>.06){g.fillStyle='rgba(64,33,28,.76)';g.beginPath();g.ellipse(48,66,6.2,1.15+mouth*.75,0,0,Math.PI*2);g.fill();}
     }
   }else if(kind==='pepe'){
     // Pepe: lower lip moves around the painted cigar, glint in the glasses,
@@ -1231,7 +1319,7 @@ function comicPortrait(heroSide,kind,x,y,w,h,active,local,speaking){
   if(im?.naturalWidth){
     const iw=im.naturalWidth,ih=im.naturalHeight,scale=Math.min((w-18)/iw,(h-20)/ih);
     // Individual reaction: Pavel steady nod, Pepe smug lean, Claude annoyed shudder.
-    const nod=reduced?0:active?Math.sin(local*(heroSide?3.2:kind==='pepe'?4.5:7))* (heroSide?1.1:kind==='pepe'?1.5:2.5):Math.sin(local*2)*.8;
+    const nod=reduced?0:active?Math.sin(local*(heroSide?2.3:kind==='pepe'?4.5:7))* (heroSide?1.5:kind==='pepe'?1.5:2.5):Math.sin(local*2)*.8;
     const turn=reduced?0:heroSide?-.009*nod:kind==='pepe'?.012*nod:.013*nod;
     const react=reduced?1:active?1.018+Math.max(0,Math.sin(local*3))*.018:1;
     g.save();g.translate(x+w/2,y+h-6+nod);g.rotate(turn);g.scale(scale*react,scale*react);g.translate(-iw/2,-ih);

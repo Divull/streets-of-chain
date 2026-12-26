@@ -730,6 +730,118 @@
       "status": "runtime",
       "bytes": 14467,
       "sha256": "449b775a8811be28b4bce331a1bfd94002bd3d843e8508ad6752d580b746ced0"
+    },
+    {
+      "path": "assets/references/generated/cars-r11.png",
+      "kind": "generated source atlas",
+      "source": "ImageGen; visual reference assets/runtime/props/parked-sedan.webp",
+      "status": "TEST 05B R11 candidate artwork; non-destructive",
+      "bytes": 1884718,
+      "sha256": "fe2cadd388376232e7b6c2b801c1d1803534aea5a52f7c1c1348aed23e08127e"
+    },
+    {
+      "path": "assets/references/generated/enemies-r11.png",
+      "kind": "generated source atlas",
+      "source": "ImageGen; visual reference assets/references/characters/level10-enemy-designs.png",
+      "status": "TEST 05B R11 candidate artwork; non-destructive",
+      "bytes": 2273901,
+      "sha256": "d67a6bc38ba5ee00eac5926716fe122b2b46e7ecda20bbc816cf632b40ce70f5"
+    },
+    {
+      "path": "assets/runtime/props/hatch-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/cars-r11.png (exact crop (82, 21, 858, 400); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 109846,
+      "sha256": "46bba0b7fa285999a77a9be9f8e69519df5aaf6ff7a61fed5c51d7aefdd462bc"
+    },
+    {
+      "path": "assets/runtime/props/suv-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/cars-r11.png (exact crop (1015, 14, 1870, 406); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 106102,
+      "sha256": "5f99ba4a3e94aa08986b60e725c0929c1974516c9f996e3e937dc21b414e2ec0"
+    },
+    {
+      "path": "assets/runtime/props/wagon-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/cars-r11.png (exact crop (38, 457, 930, 807); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 97560,
+      "sha256": "d8e1466dab2053962f1f56aede030a6bae83de7ae2cfb5a025765d836bf11b70"
+    },
+    {
+      "path": "assets/runtime/props/van-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/cars-r11.png (exact crop (1008, 433, 1869, 819); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 106742,
+      "sha256": "b1b087681149ada7e3a6705eaaba42535567692620f292083b9d4d77b584c064"
+    },
+    {
+      "path": "assets/runtime/enemies/gangster-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (66, 39, 422, 487); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 90858,
+      "sha256": "f66a4b284e939ab6d24d8258d326a98efae21e8ef0a9f793a8e933974918fbae"
+    },
+    {
+      "path": "assets/runtime/enemies/dog-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (564, 34, 950, 487); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 100974,
+      "sha256": "8e9693c9626a135b08f2308a8b02c9205be6f90a80e4c42e844131a4ab0ffebc"
+    },
+    {
+      "path": "assets/runtime/enemies/zombie-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (1070, 60, 1476, 487); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 119436,
+      "sha256": "4d2c33ef5056139abf842307c678bab487e9a026624520a3612d97608d9b2151"
+    },
+    {
+      "path": "assets/runtime/enemies/pixelverse-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (65, 569, 464, 993); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 101330,
+      "sha256": "d3622befe76276a7375a6765baf2114a7627f82037605a2d16c42cb319ec1b0e"
+    },
+    {
+      "path": "assets/runtime/enemies/mech-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (519, 545, 1027, 996); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 117112,
+      "sha256": "9311e16c2e5a35f453c1ae9b571b253932db7e9aeb5316ba2adadb5f3f63f171"
+    },
+    {
+      "path": "assets/runtime/enemies/meme-r11.webp",
+      "kind": "generated runtime sprite",
+      "source": "assets/references/generated/enemies-r11.png (exact crop (1070, 531, 1498, 996); alpha retained; lossless WebP)",
+      "status": "TEST 05B R11 candidate; legacy original unchanged",
+      "bytes": 118188,
+      "sha256": "dae2d463fa8e59e395a902fa749309856db19879b2cbd45f19fc7b73f57a664b"
+    },
+    {
+      "path": "assets/references/generated/bridge-r11.png",
+      "kind": "generated source panorama",
+      "source": "ImageGen; style reference assets/runtime/backgrounds/section-08.webp",
+      "status": "TEST 05B R11 candidate; approved original art and prior bridge fallback retained",
+      "bytes": 2713157,
+      "sha256": "73fc79546a4e7760340b0fbff0670167ab1f19ed7b11dc93ace6b1bb3c316727"
+    },
+    {
+      "path": "assets/runtime/backgrounds/bridge-r11.webp",
+      "kind": "generated runtime panorama",
+      "source": "assets/references/generated/bridge-r11.png (center panoramic crop (0, 35, 1817, 830); downscaled 1440x630)",
+      "status": "TEST 05B R11 candidate; approved original art and prior bridge fallback retained",
+      "bytes": 320286,
+      "sha256": "c0010813df46ab5f3fc728cc435c5b5636929c36503a7f70d9cebef3ecb7ff92"
     }
   ]
 }

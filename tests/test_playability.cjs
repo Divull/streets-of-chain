@@ -114,7 +114,7 @@ test('five distinct vehicles keep the same depth scale as Pavel',()=>{
   run('parkingPlaces.forEach(drawParkedCar)');
 });
 test('harbor backdrop and bridge render independently of street background',()=>{
-  setup();run('spawnBoss(false);drawBridge()');assert.ok(run('harborBackdrop.width===W'));
+  setup();run('spawnBoss(false);bridgeArt.naturalWidth=0;drawBridge();bridgeArt.naturalWidth=100');assert.ok(run('harborBackdrop.width===W'));
 });
 test('robot winds up, releases moving bolt, threatens Pavel from distance',()=>{
   setup();run('let robot=es.find(e=>e.type===3);robot.x=3*L+500;robot.y=310;robot.cd=0;p.x=robot.x-220;p.y=310;updateEnemy(robot,.05)');
@@ -251,5 +251,47 @@ test('Claude reward flies to bridge floor, can be collected on the duel lane and
 test('Claude drops are bounded and cleared when arena resets',()=>{
  setup();run('spawnBoss(false);p.hp=60;for(let i=0;i<12;i++)hitBoss(1)');
  assert.equal(run('pickups.length'),2);run('spawnBoss(false)');assert.equal(run('pickups.length'),0);assert.equal(run('boss.dropHits'),0);
+});
+
+test('Pavel dialogue never stretches, paints or warps the existing mouth',()=>{
+  const oldEllipse=ctx.ellipse, oldDrawImage=ctx.drawImage;
+  let ellipses=0,overlays=0;
+  ctx.ellipse=()=>ellipses++;ctx.drawImage=()=>overlays++;
+  try{for(let i=0;i<90;i++)run('comicExpression(pavelAvatar,true,"pepe",true,'+(i/31)+',true)');}
+  finally{ctx.ellipse=oldEllipse;ctx.drawImage=oldDrawImage;}
+  assert.equal(ellipses,0);assert.equal(overlays,0);
+});
+
+test('new generated cars render tightly at the shared floor baseline',()=>{
+  const saved=ctx.drawImage,calls=[];ctx.drawImage=(...args)=>calls.push(args);
+  try{run('parkingPlaces.filter(c=>c.model!=="sedan").forEach(drawVehicleModel)');}
+  finally{ctx.drawImage=saved;}
+  assert.equal(calls.length,4);
+  assert.equal(new Set(calls.map(a=>a[0])).size,4);
+  assert.ok(calls.every(a=>Math.abs(a[2]+a[4])<1e-8));
+});
+test('generated enemies have distinct art, alternating leg motion and preserved Pepe art',()=>{
+  setup();const savedDraw=ctx.drawImage,savedTransform=ctx.transform,calls=[],transforms=[];
+  ctx.drawImage=(...args)=>calls.push(args[0]);ctx.transform=(...args)=>transforms.push(args);
+  try{
+    run('for(let i=0;i<6;i++)drawEnemy({type:i,dir:1,step:Math.PI/2,motion:1,hp:30,max:30,wind:0,recover:0,hit:0,death:0})');
+    const imgs=calls.slice();assert.equal(new Set(imgs).size,6);
+    assert.ok(transforms.length>=10);
+    assert.ok(transforms[0][2]<0&&transforms[1][2]>0);
+    transforms.length=0;
+    run('drawEnemy({type:0,dir:1,step:Math.PI*1.5,motion:1,hp:30,max:30,wind:0,recover:0,hit:0,death:0})');
+    assert.ok(transforms[0][2]>0&&transforms[1][2]<0);
+    calls.length=0;
+    run('drawEnemy({type:6,dir:1,step:0,motion:0,hp:150,max:150,wind:0,recover:0,hit:0,death:0,x:0})');
+    assert.equal(calls[0],run('sp[6]'));
+  }finally{ctx.drawImage=savedDraw;ctx.transform=savedTransform;}
+});
+test('bridge panorama renders full size without replacing weather or combat',()=>{
+ setup();run('spawnBoss(false)');
+ const before=run('JSON.stringify({p,boss})'),saved=ctx.drawImage,calls=[];
+ ctx.drawImage=(...args)=>calls.push(args);
+ try{run('drawBridge()')}finally{ctx.drawImage=saved}
+ assert.equal(calls.length,1);assert.equal(calls[0][0],run('bridgeArt'));
+ assert.deepEqual(calls[0].slice(1),[0,0,960,420]);assert.equal(run('JSON.stringify({p,boss})'),before);
 });
 console.log(results.length+' playability checks passed');

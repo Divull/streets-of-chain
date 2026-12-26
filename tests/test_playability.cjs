@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const nodes=new Map(),documentListeners=new Map();
-const ctx=new Proxy({}, {get(t,k){if(k==='createLinearGradient')return ()=>({addColorStop(_offset,color){assert.match(color,/^#[0-9a-f]{3,8}$/i,'invalid canvas gradient color')}});return t[k]??(()=>{})}});
+const ctx=new Proxy({}, {get(t,k){if(k==='ellipse')return (...args)=>assert.ok(args.length>=7,'ellipse requires seven arguments');if(k==='createLinearGradient')return ()=>({addColorStop(_offset,color){assert.match(color,/^#[0-9a-f]{3,8}$/i,'invalid canvas gradient color')}});return t[k]??(()=>{})}});
 function node(){return {style:{},children:[],textContent:'',naturalWidth:100,naturalHeight:100,getContext:()=>ctx,append(n){this.children.push(n)},addEventListener(){},setPointerCapture(){},getBoundingClientRect(){return {left:0,top:0,width:100,height:100}}}}
 function get(id){if(!nodes.has(id))nodes.set(id,node());return nodes.get(id)}
 class Audio {constructor(src){this.src=src;this.paused=true;this.currentTime=0}play(){this.paused=false;return Promise.resolve()}pause(){this.paused=true}}
@@ -444,4 +444,7 @@ test('original FIGHT voice is gated by the unlocked FX context, once per encount
  test('vehicle fallback can render before any images arrive',()=>{
   run("for(const image of Object.values(carPictures)){image.naturalWidth=0;image.naturalHeight=0} parkedSedan.naturalWidth=0;parkedSedan.naturalHeight=0;for(const c of parkingPlaces)drawVehicleModel(c)");
  });
+test('enemy attack windup renders with valid canvas ellipse signature',()=>{
+ setup();run("for(const e of es){e.wind=0.5;drawEnemy(e)}");
+});
 console.log(results.length+' playability checks passed');
